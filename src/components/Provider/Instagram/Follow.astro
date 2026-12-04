@@ -1,6 +1,7 @@
 ---
 import { Image } from "astro:assets";
 import MinecraftGildeLogo from "../../../assets/mg-logo-full.png";
+import GamingGildeLogo from "../../../assets/logo.svg";
 ---
 
 <div class="container pb-10 m-auto">
@@ -9,8 +10,8 @@ import MinecraftGildeLogo from "../../../assets/mg-logo-full.png";
       <div class="grid grid-cols-12">
         <div class="col-span-12 hidden lg:block lg:col-span-6 pb-1 h-72">
           <Image
-            src={MinecraftGildeLogo}
-            alt="Minecraft Gilde"
+            src={GamingGildeLogo}
+            alt="Gaming Gilde"
             width="1000"
             class="w-[85%] h-108 px-7 relative bottom-32"
             style="object-fit: contain"
@@ -23,9 +24,12 @@ import MinecraftGildeLogo from "../../../assets/mg-logo-full.png";
           </p>
           <h2 class="text-xl lg:text-3xl font-semibold mb-2 lg:mb-3">Gameserver an</h2>
           <p class="primary-text text-xs lg:text-base mb-1 lg:mb-2">
+            Wir betreiben eigene und wechselnde Gameserver für verschiedene Spiele.
+            {/* Auskommentiert – später wieder aktivierbar:
             Wir betreiben eigene und wechselnde Gameserver für verschiedene Spiele. Dazu gehört
             auch unser fest etablierter Minecraft-Server der Minecraft Gilde, auf dem du gemeinsam
             mit anderen bauen, erkunden und langfristige Projekte umsetzen kannst.
+            */}
           </p>
           <a class="text-yellow-400 hover:text-yellow-300 hover:underline" href="/gameserver/">
             Mehr erfahren

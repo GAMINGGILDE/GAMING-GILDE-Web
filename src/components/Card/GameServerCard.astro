@@ -13,6 +13,7 @@ interface Props {
   cornerLabelClassName?: string;
   copyValue?: string;
   modalId?: string;
+  hideImage?: boolean;
 }
 
 const {
@@ -27,6 +28,7 @@ const {
   cornerLabelClassName,
   copyValue,
   modalId = `gameserver-${title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`,
+  hideImage = false,
 } = Astro.props;
 
 const cardHref = externalUrl ?? "#!";
@@ -63,17 +65,21 @@ const cardAttributes = externalUrl
       </div>
 
       <div class="grid grid-cols-12">
-        <div class="col-span-12 lg:col-span-6 mx-auto lg:hidden block mb-7">
-          <Image
-            src={image}
-            alt="gameserver preview"
-            class={imageClassName ?? "w-[20rem] object-contain rounded-lg"}
-            width="640"
-            loading={imageLoading}
-          />
-        </div>
+        {
+          !hideImage && (
+            <div class="col-span-12 lg:col-span-6 mx-auto lg:hidden block mb-7">
+              <Image
+                src={image}
+                alt="gameserver preview"
+                class={imageClassName ?? "w-[20rem] object-contain rounded-lg"}
+                width="640"
+                loading={imageLoading}
+              />
+            </div>
+          )
+        }
 
-        <div class="col-span-12 lg:col-span-6 text-xm">
+        <div class={hideImage ? "col-span-12 text-xm" : "col-span-12 lg:col-span-6 text-xm"}>
           <div class="flex justify-between items-center mb-3 lg:block hidden">
             <h2 class="text-lg lg:text-xl font-semibold uppercase wrap-break-word">{title}</h2>
           </div>
@@ -93,15 +99,19 @@ const cardAttributes = externalUrl
           </div>
         </div>
 
-        <div class="col-span-12 lg:col-span-6 mx-auto lg:block hidden my-auto">
-          <Image
-            src={image}
-            alt="gameserver preview"
-            class={imageClassName ?? "w-70 object-contain rounded-lg"}
-            width="640"
-            loading={imageLoading}
-          />
-        </div>
+        {
+          !hideImage && (
+            <div class="col-span-12 lg:col-span-6 mx-auto lg:block hidden my-auto">
+              <Image
+                src={image}
+                alt="gameserver preview"
+                class={imageClassName ?? "w-70 object-contain rounded-lg"}
+                width="640"
+                loading={imageLoading}
+              />
+            </div>
+          )
+        }
       </div>
     </div>
   </a>

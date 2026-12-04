@@ -75,66 +75,6 @@ const previews = [
         </h2>
 
         <GameServerCard
-          title="Minecraft Gilde"
-          image={MinecraftGildeLogo}
-          externalUrl="https://minecraft-gilde.de"
-          colorVariant="yellow"
-          cornerLabel="Langzeitserver"
-          cornerLabelClassName="absolute top-3 right-3 rounded-full bg-yellow-400/20 px-3 py-1 text-[10px] font-semibold uppercase tracking-wide text-white ring-1 ring-yellow-300/70"
-          imageClassName="w-[24rem] object-contain rounded-lg"
-          imageLoading="eager"
-          buttonClassName="bg-yellow-500 hover:bg-yellow-400 px-5 text-center py-0.5 rounded-full flex items-center transition duration-300"
-        >
-          <Fragment slot="button">
-            <p class="text-sm font-light text-white">Webseite öffnen</p>
-          </Fragment>
-
-          <Fragment slot="cardText">
-            <p>
-              Dein deutschsprachiger Minecraft Vanilla SMP Server für Survival und Freebuild auf
-              einer Langzeitwelt ohne Reset.
-            </p>
-            <p class="mt-4">
-              Die Minecraft Gilde ist ein deutschsprachiger Minecraft Vanilla-SMP für Survival und
-              Freebuild, mit einer beständigen Langzeitwelt für deine langfristigen Projekte. Statt
-              Minigames oder Citybuild findest du bei uns einen ruhigen Server, auf dem große
-              Projekte in ihrem eigenen Tempo wachsen dürfen.
-            </p>
-          </Fragment>
-
-          <p class="text-base leading-relaxed text-gray-500">
-            Dein gemütlicher Minecraft-Vanilla-Server - ohne Minigames, ohne Citybuild, nur pures
-            Minecraft!
-          </p>
-          <p class="text-base leading-relaxed text-gray-500">
-            Die <a
-              class="text-primary hover:underline"
-              href="https://minecraft-gilde.de"
-              target="_blank">Minecraft Gilde</a
-            > ist ein deutscher Vanilla-Server, der sich ganz auf das pure Survival- und
-            Freebuild-Erlebnis konzentriert. Hier gibt es keine Minigames, kein Citybuild und keine
-            anderen Ablenkungen - du spielst Minecraft in seiner ursprünglichsten Form. Der Fokus
-            liegt auf echtem Vanilla-Survival-Gameplay. Als neuer Spieler erhältst du ein
-            Starter-Kit, das dir den Einstieg erleichtert. Gespielt wird auf einer einzigen Welt
-            (inklusive separater Farmwelten). Ein World-Reset hat bisher nicht stattgefunden und ist
-            auch in Zukunft nicht geplant. Der Server ist auf Langzeit ausgelegt - deine Bauwerke
-            bleiben dauerhaft erhalten.
-          </p>
-          <p class="text-base leading-relaxed text-gray-500">
-            Seit Mai 2025 ist die Minecraft Gilde der erste deutschsprachige Server auf <a
-              class="text-primary hover:underline"
-              href="https://papermc.io/software/folia"
-              target="_blank">Folia</a
-            >-Basis. Durch die Verlagerung von Aufgaben in parallele Threads bietet Folia eine
-            deutlich bessere Performance - besonders bei vielen Spielern oder Entitäten. Lag ist
-            nicht mehr global, sondern regional begrenzt. So laufen Redstone-Maschinen, Farmen und
-            auch die Spawnraten nahezu wie im Singleplayer. Auch bei hoher Serverlast bleibt das
-            Gameplay flüssig - mit hohen Sichtweiten, stabilen Tickraten und ohne Einschränkungen für
-            Technik oder Bauprojekte.
-          </p>
-        </GameServerCard>
-
-        <GameServerCard
           title="Valheim Plus"
           image={ValheimImage}
           colorVariant="magenta"
@@ -202,6 +142,93 @@ const previews = [
             Vorreiter der Zombie-Survival-Sandbox-RPGs.
           </p>
         </GameServerCard>
+
+        <GameServerCard
+          title="Minecraft Gilde"
+          image={MinecraftGildeLogo}
+          hideImage
+          externalUrl=""
+          colorVariant="yellow"
+          cornerLabel="Pausiert"
+          cornerLabelClassName="absolute top-3 right-3 rounded-full bg-yellow-400/20 px-3 py-1 text-[10px] font-semibold uppercase tracking-wide text-white ring-1 ring-yellow-300/70"
+          imageClassName="w-[24rem] object-contain rounded-lg"
+          imageLoading="eager"
+          buttonClassName="bg-yellow-500 hover:bg-yellow-400 px-5 text-center py-0.5 rounded-full flex items-center transition duration-300"
+        >
+          <!--
+          <Fragment slot="button">
+            <p class="text-sm font-light text-white">Webseite öffnen</p>
+          </Fragment>
+          -->
+          <Fragment slot="cardText">
+            <p>
+              Die Minecraft Gilde macht Pause.
+            </p>
+            <p class="mt-4">
+              Informationen zu Hintergründen und Zukunft findest du auf unserem{" "}
+              <a
+                class="text-primary hover:underline"
+                href="https://discord.com/channels/1219625244906754093/1219651063968174110/1577413174234456256"
+                target="_blank"
+                rel="noopener noreferrer">Discord-Server</a
+              >.
+            </p>
+            <p>
+              Der Minecraft Server geht also nur, um später wieder zu kommen.
+            </p>
+            <p>
+              Die Geschichte der Minecraft Gilde ist noch nicht zu Ende geschrieben.
+            </p>
+          </Fragment>
+          <!--
+          <Fragment slot="cardText">
+            <p>
+              Dein deutschsprachiger Minecraft Vanilla SMP Server für Survival und Freebuild auf
+              einer Langzeitwelt ohne Reset.
+            </p>
+            <p class="mt-4">
+              Die Minecraft Gilde ist ein deutschsprachiger Minecraft Vanilla-SMP für Survival und
+              Freebuild, mit einer beständigen Langzeitwelt für deine langfristigen Projekte. Statt
+              Minigames oder Citybuild findest du bei uns einen ruhigen Server, auf dem große
+              Projekte in ihrem eigenen Tempo wachsen dürfen.
+            </p>
+          </Fragment>
+          -->
+          <p class="text-base leading-relaxed text-gray-500">
+            Die Minecraft Gilde macht Pause.
+          </p>
+          <!--
+          <p class="text-base leading-relaxed text-gray-500">
+            Die <a
+              class="text-primary hover:underline"
+              href="https://minecraft-gilde.de"
+              target="_blank">Minecraft Gilde</a
+            > ist ein deutscher Vanilla-Server, der sich ganz auf das pure Survival- und
+            Freebuild-Erlebnis konzentriert. Hier gibt es keine Minigames, kein Citybuild und keine
+            anderen Ablenkungen - du spielst Minecraft in seiner ursprünglichsten Form. Der Fokus
+            liegt auf echtem Vanilla-Survival-Gameplay. Als neuer Spieler erhältst du ein
+            Starter-Kit, das dir den Einstieg erleichtert. Gespielt wird auf einer einzigen Welt
+            (inklusive separater Farmwelten). Ein World-Reset hat bisher nicht stattgefunden und ist
+            auch in Zukunft nicht geplant. Der Server ist auf Langzeit ausgelegt - deine Bauwerke
+            bleiben dauerhaft erhalten.
+          </p>
+          <p class="text-base leading-relaxed text-gray-500">
+            Seit Mai 2025 ist die Minecraft Gilde der erste deutschsprachige Server auf <a
+              class="text-primary hover:underline"
+              href="https://papermc.io/software/folia"
+              target="_blank">Folia</a
+            >-Basis. Durch die Verlagerung von Aufgaben in parallele Threads bietet Folia eine
+            deutlich bessere Performance - besonders bei vielen Spielern oder Entitäten. Lag ist
+            nicht mehr global, sondern regional begrenzt. So laufen Redstone-Maschinen, Farmen und
+            auch die Spawnraten nahezu wie im Singleplayer. Auch bei hoher Serverlast bleibt das
+            Gameplay flüssig - mit hohen Sichtweiten, stabilen Tickraten und ohne Einschränkungen für
+            Technik oder Bauprojekte.
+          </p>
+          -->
+        </GameServerCard>
+
+
+
 
       </div>
     </div>
