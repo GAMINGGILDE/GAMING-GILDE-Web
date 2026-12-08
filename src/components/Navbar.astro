@@ -50,6 +50,47 @@
             aria-current="page">Startseite</a
           >
         </li>
+        <li class="relative">
+          <details id="minecraft-menu" class="minecraft-menu">
+            <summary
+              class="block cursor-pointer list-none py-2 px-3 text-primary rounded-sm hover:bg-transparent md:border-0 hover:text-primaryHover p-0 bg-transparent"
+              onclick="window.location.href='/minecraft/'"
+              >MINECRAFT</summary
+            >
+            <ul
+              class="mt-2 min-w-44 rounded-lg bg-neutral-900/95 p-2 shadow-lg lg:absolute lg:left-1/2 lg:top-full lg:mt-3 lg:-translate-x-1/2"
+            >
+              <li>
+                <a
+                  href="/minecraft/tutorial/"
+                  class="block rounded px-3 py-2 text-primary hover:bg-primary/10 hover:text-primaryHover"
+                  >Tutorial</a
+                >
+              </li>
+              <li>
+                <a
+                  href="/minecraft/regeln/"
+                  class="block rounded px-3 py-2 text-primary hover:bg-primary/10 hover:text-primaryHover"
+                  >Regeln</a
+                >
+              </li>
+              <li>
+                <a
+                  href="/minecraft/statistiken/"
+                  class="block rounded px-3 py-2 text-primary hover:bg-primary/10 hover:text-primaryHover"
+                  >Statistiken</a
+                >
+              </li>
+              <li>
+                <a
+                  href="/minecraft/voten/"
+                  class="block rounded px-3 py-2 text-primary hover:bg-primary/10 hover:text-primaryHover"
+                  >Voten</a
+                >
+              </li>
+            </ul>
+          </details>
+        </li>
         <li>
           <a
             href="/gameserver/"
@@ -108,9 +149,42 @@
       menu.querySelectorAll("a").forEach((link) => {
         link.addEventListener("click", () => {
           isOpen = false;
+          document.getElementById("minecraft-menu")?.removeAttribute("open");
           updateNavbarState();
         });
       });
+
+      const minecraftMenu = document.getElementById("minecraft-menu");
+      if (minecraftMenu instanceof HTMLDetailsElement) {
+        let closeTimer;
+        const minecraftMenuItem = minecraftMenu.parentElement;
+
+        const openOnDesktop = () => {
+          if (window.matchMedia("(min-width: 1024px)").matches) {
+            window.clearTimeout(closeTimer);
+            minecraftMenu.open = true;
+          }
+        };
+        const closeOnDesktop = () => {
+          if (window.matchMedia("(min-width: 1024px)").matches) {
+            window.clearTimeout(closeTimer);
+            closeTimer = window.setTimeout(() => {
+              if (!minecraftMenuItem?.matches(":hover")) {
+                minecraftMenu.open = false;
+              }
+            }, 150);
+          }
+        };
+
+        minecraftMenuItem?.addEventListener("mouseenter", openOnDesktop);
+        minecraftMenuItem?.addEventListener("mouseleave", closeOnDesktop);
+        minecraftMenu.querySelector("summary")?.addEventListener("click", (event) => {
+          if (window.matchMedia("(min-width: 1024px)").matches) {
+            event.preventDefault();
+            window.location.href = "/minecraft/";
+          }
+        });
+      }
 
       window.addEventListener("scroll", updateNavbarState, { passive: true });
       updateNavbarState();
