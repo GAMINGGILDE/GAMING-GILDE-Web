@@ -1,0 +1,46 @@
+---
+import Button from '../../ui/Button.astro';
+import HomeSection from '../HomeSection.astro';
+import { minecraftGilde } from '../../../config/minecraftGilde';
+import { ArrowRight, Info } from '@lucide/astro';
+
+const STATUS_URL = minecraftGilde.statusUrl;
+---
+
+<HomeSection id="live" size="normal" tone="muted">
+  <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between" data-motion="reveal">
+    <div>
+      <h2 class="text-3xl font-semibold tracking-tight">Live auf dem Server</h2>
+      <p class="text-muted mt-3 max-w-2xl">
+        Minecraft- und Discord-Livezahlen werden hier angezeigt, sobald die Live-API für diese
+        Website eingebunden ist.
+      </p>
+    </div>
+  </div>
+
+  <div class="mt-10" data-motion="reveal" data-motion-delay="100">
+    <article class="home-live-shell flex flex-col gap-5 px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-6 sm:py-6 lg:px-8 lg:py-8">
+      <div class="flex items-start gap-4">
+        <span class="home-live-status-icon mt-0.5" aria-hidden="true">
+          <Info size={18} />
+        </span>
+        <div>
+          <h3 class="text-lg font-semibold">Live-Daten aktuell nicht verfügbar</h3>
+          <p class="text-muted mt-2 max-w-2xl text-sm">
+            Die Live-Zähler der ursprünglichen Minecraft-Website benötigen eine API, die in diesem
+            statischen Projekt noch nicht eingerichtet ist.
+          </p>
+        </div>
+      </div>
+      <Button
+        href={STATUS_URL}
+        external
+        variant="secondary"
+        size="sm"
+        class="shrink-0 gap-2"
+      >
+        Statusseite öffnen <ArrowRight size={16} />
+      </Button>
+    </article>
+  </div>
+</HomeSection>

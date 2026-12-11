@@ -1,13 +1,71 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import Card from "../../components/ui/Card.astro";
+import DividerList from "../../components/ui/DividerList.astro";
+import Callout from "../../components/ui/Callout.astro";
+import Button from "../../components/ui/Button.astro";
+import { minecraftGilde } from "../../config/minecraftGilde";
+import { ArrowRight, Shield } from "@lucide/astro";
+import rules from "../../data/minecraft-rules.json";
+import "../../styles/minecraft-home.css";
+
+const { warning, minecraft: minecraftRules } = rules;
+const discordUrl = minecraftGilde.discord.url;
 ---
 
 <BaseLayout
-  title="Minecraft-Regeln | GAMING GILDE"
-  description="Die Regeln für die Minecraft Gilde."
+  title="Minecraft Gilde - Serverregeln"
+  description="Serverregeln der Minecraft Gilde zu Griefing, Farmwelten, Mods, AFK-Farmen, Redstone, Handel, Exploits und Community-Verhalten."
 >
-  <section class="mx-auto mt-40 max-w-[1280px] px-5 text-white md:px-10 xl:px-0">
-    <h1 class="text-3xl font-semibold uppercase tracking-widest lg:text-6xl">Regeln</h1>
-    <p class="mt-6 max-w-3xl font-light">Die Regeln für die Minecraft Gilde werden hier veröffentlicht.</p>
-  </section>
+  <div data-home class="min-h-dvh">
+    <section class="mg-container pt-40 pb-6">
+      <h1 class="text-3xl font-semibold tracking-tight" data-motion="reveal">Regeln</h1>
+      <p class="text-muted mt-2 max-w-3xl" data-motion="reveal" data-motion-delay="70">
+        Damit alle entspannt miteinander spielen können, findest du hier die wichtigsten Regeln für
+        Server, Builds, Farmen und Community.
+      </p>
+
+      <Callout variant="warning" title="Wichtiger Hinweis" class="mt-6" data-motion="reveal">
+        <p>{warning}</p>
+      </Callout>
+
+      <div class="mt-6 flex flex-wrap gap-3" data-motion="reveal" data-motion-delay="120">
+        <Button href="/minecraft/tutorial/" variant="secondary" class="gap-2">
+          <ArrowRight size={18} /> Tutorial
+        </Button>
+        <Button href={discordUrl} external variant="ghost" class="gap-2">
+          Fragen? Komm zu Discord <ArrowRight size={18} />
+        </Button>
+      </div>
+    </section>
+
+    <section class="mg-container pb-16">
+      <div class="grid gap-4" data-motion-stagger="80">
+        <Card class="p-6 sm:p-7" reveal>
+          <div class="flex items-center gap-4 sm:gap-5">
+            <div class="border-border/70 bg-accent/10 text-accent flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border sm:h-14 sm:w-14">
+              <Shield class="h-7 w-7" />
+            </div>
+            <h2 class="text-xl leading-tight font-semibold tracking-tight sm:text-2xl">
+              {minecraftRules.title}
+            </h2>
+          </div>
+
+          <div class="sm:ml-[4.75rem]">
+            <DividerList as="ol" class="mt-5 list-decimal !pl-7 sm:!pl-8">
+              {minecraftRules.items.map((item) => (
+                <li class="mg-list-item">
+                  <div class="text-sm font-semibold">{item.title}</div>
+                  <div
+                    class="mg-prose text-muted mt-2 text-sm leading-relaxed"
+                    set:html={item.html}
+                  />
+                </li>
+              ))}
+            </DividerList>
+          </div>
+        </Card>
+      </div>
+    </section>
+  </div>
 </BaseLayout>

@@ -1,0 +1,65 @@
+---
+import Button from '../../ui/Button.astro';
+import HomeSection from '../HomeSection.astro';
+import { minecraftGilde } from '../../../config/minecraftGilde';
+import { ArrowRight, BadgeCheck, CircleQuestionMark } from '@lucide/astro';
+
+const MC_SERVER_EU_VOTE = minecraftGilde.voting.minecraftServerEuVoteUrl;
+const DISCORD_URL = minecraftGilde.discord.url;
+---
+
+<HomeSection id="support" size="normal" divider>
+  <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between" data-motion="reveal">
+    <div>
+      <h2 class="text-2xl font-semibold tracking-tight">Voting & Hilfe</h2>
+      <p class="text-muted mt-3 max-w-2xl text-sm">
+        Unterstütze den Server mit einem Vote und finde schnelle Antworten, wenn du neu bist.
+      </p>
+    </div>
+  </div>
+
+  <div class="mt-12 grid gap-14 lg:grid-cols-2">
+    <div class="flex items-start gap-5" data-motion="reveal">
+      <div class="bg-accent/10 text-accent mt-0.5 flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl">
+        <BadgeCheck class="h-7 w-7" />
+      </div>
+      <div class="min-w-0">
+        <h3 class="text-lg font-semibold tracking-tight">Voten & Belohnungen</h3>
+        <p class="text-muted mt-2 text-sm leading-relaxed">
+          Jeder Vote hilft uns beim Ranking und bringt dir Ingame-Belohnungen. Zusätzlich sammelst
+          du Vote-Punkte für den Vote-Shop.
+        </p>
+        <div class="mt-5 flex flex-wrap gap-2">
+          <Button href="/voten" variant="primary" size="sm" class="gap-2">
+            Zum Voting <ArrowRight size={16} />
+          </Button>
+          <Button href={MC_SERVER_EU_VOTE} external variant="secondary" size="sm" class="gap-2">
+            minecraft-server.eu <ArrowRight size={16} />
+          </Button>
+        </div>
+      </div>
+    </div>
+
+    <div
+      class="flex items-start gap-5"
+      data-motion="reveal"
+      data-motion-direction="right"
+      data-motion-delay="80"
+    >
+      <div class="bg-accent/10 text-accent mt-0.5 flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl">
+        <CircleQuestionMark class="h-7 w-7" />
+      </div>
+      <div class="min-w-0">
+        <h3 class="text-lg font-semibold tracking-tight">Fragen & Community</h3>
+        <p class="text-muted mt-2 text-sm leading-relaxed">
+          Für Fragen rund um den Server erreichst du die Community direkt auf Discord.
+        </p>
+        <div class="mt-5">
+          <Button href={DISCORD_URL} external variant="secondary" size="sm" class="gap-2">
+            Zum Discord <ArrowRight size={16} />
+          </Button>
+        </div>
+      </div>
+    </div>
+  </div>
+</HomeSection>

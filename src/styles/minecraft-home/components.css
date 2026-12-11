@@ -1,0 +1,1841 @@
+@layer utilities {
+  [data-home] .mg-page-bg {
+    position: relative;
+    isolation: isolate;
+    background:
+      radial-gradient(128% 82% at 50% -22%, var(--ambient-1) 0%, transparent 61%),
+      radial-gradient(88% 70% at 112% 14%, var(--ambient-2) 0%, transparent 64%),
+      radial-gradient(76% 62% at -16% 88%, var(--ambient-3) 0%, transparent 61%),
+      radial-gradient(
+        60% 48% at 22% 28%,
+        color-mix(in oklab, var(--accent) 14%, var(--ambient-1) 86%) 0%,
+        transparent 74%
+      ),
+      radial-gradient(
+        54% 42% at 78% 66%,
+        color-mix(in oklab, var(--accent2) 10%, var(--ambient-2) 90%) 0%,
+        transparent 76%
+      ),
+      linear-gradient(
+        180deg,
+        color-mix(in oklab, var(--bg) 58%, var(--ambient-2) 42%) 0%,
+        color-mix(in oklab, var(--bg) 82%, var(--ambient-1) 18%) 44%,
+        var(--bg) 100%
+      );
+  }
+
+  [data-home] .mg-mesh-bg {
+    background:
+      radial-gradient(700px at 20% 15%, var(--mesh-glow-a), transparent 60%),
+      radial-gradient(900px at 85% 25%, var(--mesh-glow-b), transparent 55%),
+      radial-gradient(800px at 50% 100%, var(--mesh-glow-c), transparent 55%), var(--bg);
+  }
+
+  [data-home] .mg-page-bg::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(
+        to right,
+        color-mix(in oklab, var(--fg) 8%, transparent) 1px,
+        transparent 1px
+      ),
+      linear-gradient(
+        to bottom,
+        color-mix(in oklab, var(--fg) 7%, transparent) 1px,
+        transparent 1px
+      );
+    background-size: 130px 130px;
+    mask-image: radial-gradient(100% 65% at 50% 0%, black 0%, transparent 100%);
+    opacity: 0.2;
+  }
+
+  [data-home] .mg-page-bg::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to bottom,
+      transparent 0%,
+      color-mix(in oklab, var(--bg) 70%, black 30%) 100%
+    );
+    opacity: 0.2;
+  }
+
+  /*
+    Glass-Regel:
+    - Standard-Content: solid (keine Transparenz / kein Blur).
+    - Glass nur gezielt fuer Hero, Modal, Navbar und Overlays einsetzen.
+  */
+  .mg-glass,
+  .glass,
+  .mg-card--glass,
+  .mg-glass--strong,
+  .mg-modal-panel,
+  .glass-strong,
+  .site-nav-shell,
+  .mg-glass-overlay {
+    background: var(--mg-glass-bg);
+    border: 1px solid var(--mg-glass-border);
+    box-shadow: var(--mg-glass-shadow);
+    -webkit-backdrop-filter: blur(var(--mg-glass-blur));
+    backdrop-filter: blur(var(--mg-glass-blur));
+  }
+
+  .mg-glass,
+  .glass,
+  .mg-card--glass {
+    --mg-glass-blur: var(--glass-blur);
+    --mg-glass-bg: var(--glass-bg);
+    --mg-glass-bg-fallback: var(--glass-bg-fallback);
+    --mg-glass-border: var(--glass-border);
+    --mg-glass-shadow: var(--glass-shadow);
+  }
+
+  .mg-glass--strong,
+  .mg-modal-panel,
+  .glass-strong {
+    --mg-glass-blur: var(--glass-strong-blur);
+    --mg-glass-bg: var(--glass-strong-bg);
+    --mg-glass-bg-fallback: var(--glass-strong-bg-fallback);
+    --mg-glass-border: var(--glass-strong-border);
+    --mg-glass-shadow: var(--glass-strong-shadow);
+  }
+
+  .site-nav-shell {
+    --mg-glass-blur: var(--glass-nav-blur);
+    --mg-glass-bg: var(--glass-nav-bg);
+    --mg-glass-bg-fallback: var(--glass-nav-bg-fallback);
+    --mg-glass-border: var(--glass-nav-border);
+    --mg-glass-shadow: var(--glass-nav-shadow);
+    isolation: isolate;
+    -webkit-transform: translateZ(0);
+    transform: translateZ(0);
+    backface-visibility: hidden;
+    -webkit-backdrop-filter: saturate(150%) blur(var(--mg-glass-blur));
+    backdrop-filter: saturate(150%) blur(var(--mg-glass-blur));
+    border-top: 0;
+    border-left: 0;
+    border-right: 0;
+    border-bottom: 0.1px solid var(--mg-glass-border);
+  }
+
+  .mg-glass-overlay {
+    --mg-glass-blur: var(--glass-overlay-blur);
+    --mg-glass-bg: var(--glass-overlay-bg);
+    --mg-glass-bg-fallback: var(--glass-overlay-bg-fallback);
+    --mg-glass-border: var(--glass-overlay-border);
+    --mg-glass-shadow: var(--glass-overlay-shadow);
+  }
+
+  .mg-overlay-scrim {
+    background: color-mix(in oklab, var(--bg) 52%, black 48%);
+  }
+
+  .mg-modal-panel {
+    @apply flex min-h-0 w-full flex-col overflow-hidden rounded-[var(--radius)] shadow-2xl outline-none;
+  }
+
+  .mg-modal-header {
+    @apply border-border/80 bg-surface-solid z-20 flex shrink-0 items-center justify-between gap-3 border-b px-4 py-3 sm:px-6 sm:py-4;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .mg-modal-title {
+    @apply text-fg text-base font-semibold tracking-tight sm:text-xl;
+  }
+
+  .mg-modal-close {
+    @apply focus-visible:ring-offset-bg text-fg hover:text-accent inline-flex h-10 w-10 items-center justify-center rounded-md bg-transparent transition-colors hover:bg-transparent focus-visible:ring-2 focus-visible:ring-[color:var(--ring)] focus-visible:ring-offset-2 focus-visible:outline-none;
+  }
+
+  .mg-modal-body {
+    @apply min-h-0 flex-1 overflow-y-auto overscroll-contain p-3 sm:p-5;
+  }
+
+  .mg-scrollbar,
+  .mg-modal-body {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in oklab, var(--fg) 42%, var(--surface-solid) 58%)
+      color-mix(in oklab, var(--surface-solid) 82%, var(--bg) 18%);
+  }
+
+  .mg-scrollbar::-webkit-scrollbar,
+  .mg-modal-body::-webkit-scrollbar {
+    width: 0.72rem;
+    height: 0.72rem;
+  }
+
+  .mg-scrollbar::-webkit-scrollbar-track,
+  .mg-modal-body::-webkit-scrollbar-track {
+    background: color-mix(in oklab, var(--surface-solid) 82%, var(--bg) 18%);
+    border-radius: 999px;
+  }
+
+  .mg-scrollbar::-webkit-scrollbar-thumb,
+  .mg-modal-body::-webkit-scrollbar-thumb {
+    background-color: color-mix(in oklab, var(--fg) 42%, var(--surface-solid) 58%);
+    border: 2px solid transparent;
+    border-radius: 999px;
+    background-clip: content-box;
+  }
+
+  .mg-scrollbar:hover::-webkit-scrollbar-thumb,
+  .mg-modal-body:hover::-webkit-scrollbar-thumb {
+    background-color: color-mix(in oklab, var(--fg) 55%, var(--surface-solid) 45%);
+  }
+
+  .mg-scrollbar::-webkit-scrollbar-button,
+  .mg-modal-body::-webkit-scrollbar-button {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+
+  .mg-scrollbar::-webkit-scrollbar-corner,
+  .mg-modal-body::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+
+  .mg-ios-scroll-gutter {
+    scrollbar-gutter: stable;
+  }
+
+  @supports (-webkit-touch-callout: none) {
+    @media (hover: none) and (pointer: coarse) {
+      .mg-ios-scroll-gutter {
+        padding-inline-end: calc(0.55rem + env(safe-area-inset-right));
+      }
+    }
+  }
+
+  @media (max-width: 47.99rem) {
+    .mg-scrollbar-mobile-hidden {
+      scrollbar-width: none;
+    }
+
+    .mg-scrollbar-mobile-hidden::-webkit-scrollbar {
+      display: none;
+      width: 0;
+      height: 0;
+    }
+  }
+
+  .mg-modal-footer {
+    @apply border-border/80 bg-surface/70 border-t px-4 py-4 sm:px-6;
+  }
+
+  @supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+    .mg-glass,
+    .glass,
+    .mg-card--glass,
+    .mg-glass--strong,
+    .mg-modal-panel,
+    .glass-strong,
+    .site-nav-shell,
+    .mg-glass-overlay {
+      background: var(--mg-glass-bg-fallback);
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+  }
+
+  /* Top-Navigation: dezente Links + animierte Unterstreichung ohne Layout-Shift */
+  .site-nav-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.5rem 0.75rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: color-mix(in oklab, var(--fg) 88%, transparent);
+    text-decoration: none;
+    background: transparent;
+    transition: color 150ms ease;
+  }
+
+  .site-nav-link::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -0.06rem;
+    width: calc(100% - 1.4rem);
+    height: 2px;
+    border-radius: 999px;
+    background: var(--nav-underline-muted);
+    opacity: 0;
+    transform: translateX(-50%) scaleX(0.35);
+    transform-origin: center;
+    will-change: transform, opacity;
+    transition:
+      transform 190ms ease,
+      opacity 190ms ease,
+      background-color 190ms ease;
+  }
+
+  .site-nav-link:hover {
+    color: var(--fg);
+  }
+
+  .site-nav-link:hover::after {
+    opacity: 1;
+    transform: translateX(-50%) scaleX(1);
+  }
+
+  .site-nav-link.is-active {
+    color: var(--accent);
+  }
+
+  html[data-theme="light"] .site-nav-link.is-active {
+    color: color-mix(in oklab, var(--accent) 42%, var(--fg) 58%);
+  }
+
+  @media (prefers-color-scheme: light) {
+    html:not([data-theme="dark"]) .site-nav-link.is-active {
+      color: color-mix(in oklab, var(--accent) 42%, var(--fg) 58%);
+    }
+  }
+
+  .site-nav-link.is-active::after {
+    opacity: 1;
+    transform: translateX(-50%) scaleX(1);
+    background: var(--accent);
+  }
+
+  .site-nav-link:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+    border-radius: 999px;
+  }
+
+  .site-nav-link:focus-visible::after {
+    opacity: 1;
+    transform: translateX(-50%) scaleX(1);
+  }
+
+  .site-nav-row {
+    min-height: 4rem;
+  }
+
+  .site-nav-controls {
+    gap: 0.35rem;
+    min-width: 0;
+  }
+
+  .site-nav-social-link,
+  .site-nav-controls .site-nav-control-button {
+    --site-nav-icon-color: rgb(255 255 255 / 0.9);
+    --site-nav-icon-hover: var(--accent);
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    min-width: 2.5rem;
+    min-height: 2.5rem;
+    border-radius: 0.65rem;
+    color: var(--site-nav-icon-color);
+    text-decoration: none;
+    background: transparent;
+    box-shadow: none;
+    transition:
+      color 150ms ease,
+      background-color 150ms ease;
+  }
+
+  .site-nav-social-link svg {
+    width: 1.18rem;
+    height: 1.18rem;
+    fill: currentColor;
+  }
+
+  .site-nav-social-link:hover,
+  .site-nav-controls .site-nav-control-button:hover {
+    color: var(--site-nav-icon-hover);
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .site-nav-social-link:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+  }
+
+  .site-nav-separator {
+    display: block;
+    flex: 0 0 0;
+    width: 0;
+    height: 2rem;
+    margin-inline: 0.25rem;
+    border-left: 1px solid rgb(255 255 255 / 0.14);
+    background: transparent;
+  }
+
+  .site-nav-separator--desktop {
+    display: none;
+  }
+
+  @media (min-width: 64rem) {
+    .site-nav-separator--desktop {
+      display: block;
+    }
+  }
+
+  html[data-theme="light"] .site-nav-social-link,
+  html[data-theme="light"] .site-nav-controls .site-nav-control-button {
+    --site-nav-icon-color: color-mix(in oklab, var(--fg) 76%, transparent);
+  }
+
+  html[data-theme="light"] .site-nav-separator {
+    border-left-color: color-mix(in oklab, var(--fg) 18%, transparent);
+  }
+
+  @media (prefers-color-scheme: light) {
+    html:not([data-theme="dark"]) .site-nav-social-link,
+    html:not([data-theme="dark"]) .site-nav-controls .site-nav-control-button {
+      --site-nav-icon-color: color-mix(in oklab, var(--fg) 76%, transparent);
+    }
+
+    html:not([data-theme="dark"]) .site-nav-separator {
+      border-left-color: color-mix(in oklab, var(--fg) 18%, transparent);
+    }
+  }
+
+  .site-nav-toggle {
+    position: relative;
+    flex: none;
+  }
+
+  .site-nav-toggle-icon {
+    position: relative;
+    display: inline-flex;
+    width: 1.125rem;
+    height: 1.125rem;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+  }
+
+  .site-nav-toggle-line {
+    position: absolute;
+    left: 50%;
+    width: 1.125rem;
+    height: 1.8px;
+    border-radius: 999px;
+    background: currentColor;
+    transform-origin: center;
+    transform: translate(-50%, var(--site-nav-toggle-y, 0)) rotate(0deg) scaleX(1);
+    transition:
+      transform 220ms cubic-bezier(0.25, 0.85, 0.22, 1),
+      opacity 180ms ease;
+    will-change: transform, opacity;
+  }
+
+  .site-nav-toggle-line--top {
+    --site-nav-toggle-y: -0.34rem;
+  }
+
+  .site-nav-toggle-line--middle {
+    --site-nav-toggle-y: 0;
+  }
+
+  .site-nav-toggle-line--bottom {
+    --site-nav-toggle-y: 0.34rem;
+  }
+
+  [data-nav-toggle][aria-expanded="true"] .site-nav-toggle-line--top {
+    transform: translate(-50%, 0) rotate(45deg) scaleX(1);
+  }
+
+  [data-nav-toggle][aria-expanded="true"] .site-nav-toggle-line--middle {
+    opacity: 0;
+    transform: translate(-50%, 0) rotate(0deg) scaleX(0.2);
+  }
+
+  [data-nav-toggle][aria-expanded="true"] .site-nav-toggle-line--bottom {
+    transform: translate(-50%, 0) rotate(-45deg) scaleX(1);
+  }
+
+  .site-brand-copy {
+    inline-size: 10.5rem;
+  }
+
+  .site-brand-copy > span,
+  .site-brand-copy > div {
+    display: block;
+    white-space: nowrap;
+  }
+
+  .site-nav-solid-card.mg-card {
+    background: color-mix(in oklab, var(--surface-solid) 90%, var(--bg) 10%);
+    border-color: color-mix(in oklab, var(--border) 96%, transparent);
+    box-shadow:
+      inset 0 1px 0 color-mix(in oklab, var(--glass-highlight) 50%, transparent),
+      0 14px 30px -24px color-mix(in oklab, var(--fg) 36%, transparent);
+  }
+
+  /* Projekt-Designsystem-Aliasse ("mg" = Minecraft Gilde). */
+  .mg-container {
+    @apply mx-auto max-w-6xl px-4;
+  }
+
+  /*
+    Surface-Level-System:
+    - S0: Seitenhintergrund (Basis + mg-page-bg).
+    - S1: Section-Banding fuer Rhythmus zwischen grossen Bereichen.
+    - S2: Panel-/Datenflaeche innerhalb einer Section.
+    Nutzung:
+    - S1 nur fuer grosse Layout-Bloecke (z. B. Section tone="muted").
+    - S2 fuer inhaltliche Gruppierung ohne Default-Border/Shadow.
+  */
+  .mg-surface-1 {
+    background:
+      radial-gradient(
+        120% 120% at 0% 0%,
+        color-mix(in oklab, var(--accent) 12%, transparent) 0%,
+        transparent 55%
+      ),
+      color-mix(in oklab, var(--surface-solid) 84%, var(--bg) 16%);
+  }
+
+  .mg-surface-2 {
+    background: color-mix(in oklab, var(--surface-solid) 82%, var(--bg) 18%);
+    border: 1px solid color-mix(in oklab, var(--border) 92%, transparent);
+    box-shadow:
+      inset 0 1px 0 color-mix(in oklab, var(--glass-highlight) 60%, transparent),
+      0 20px 34px -26px var(--glass-shadow-color);
+    border-radius: var(--radius);
+  }
+
+  .mg-notice {
+    --mg-notice-tone: var(--info);
+    @apply mt-4 flex items-start gap-3 rounded-[var(--radius)] px-4 py-3 text-sm;
+    background: color-mix(in oklab, var(--mg-notice-tone) 10%, var(--surface-solid) 90%);
+    border: 1px solid color-mix(in oklab, var(--mg-notice-tone) 40%, var(--border) 60%);
+    box-shadow: inset 3px 0 0 color-mix(in oklab, var(--mg-notice-tone) 62%, transparent);
+  }
+
+  .mg-notice__content {
+    @apply min-w-0 flex-1 leading-relaxed;
+    color: color-mix(in oklab, var(--fg) 94%, transparent);
+  }
+
+  .mg-notice__icon {
+    @apply inline-flex h-7 w-7 flex-none items-center justify-center self-start rounded-lg;
+    margin-inline-start: auto;
+    background: color-mix(in oklab, var(--mg-notice-tone) 24%, var(--surface-solid) 76%);
+    color: color-mix(in oklab, var(--mg-notice-tone) 78%, var(--fg) 22%);
+  }
+
+  .mg-notice__icon--start {
+    margin-inline-start: 0;
+  }
+
+  .mg-notice[data-variant="warning"] {
+    --mg-notice-tone: var(--warning);
+  }
+
+  .mg-notice[data-variant="neutral"] {
+    background: color-mix(in oklab, var(--surface-solid) 84%, var(--bg) 16%);
+    border: 1px solid color-mix(in oklab, var(--border) 84%, transparent);
+    box-shadow: none;
+  }
+
+  .mg-notice[data-variant="neutral"] .mg-notice__icon {
+    background: color-mix(in oklab, var(--accent) 15%, var(--surface-solid) 85%);
+    color: color-mix(in oklab, var(--accent) 76%, var(--fg) 24%);
+  }
+
+  .mg-error-message {
+    @apply flex items-start gap-3 rounded-[var(--radius)] border px-4 py-3 text-sm;
+    background: color-mix(in oklab, var(--warning) 11%, var(--surface-solid) 89%);
+    border-color: color-mix(in oklab, var(--warning) 44%, var(--border) 56%);
+    color: color-mix(in oklab, var(--fg) 94%, transparent);
+  }
+
+  .mg-error-message__icon {
+    @apply inline-flex h-6 w-6 flex-none items-center justify-center rounded-lg;
+    background: color-mix(in oklab, var(--warning) 24%, var(--surface-solid) 76%);
+    color: color-mix(in oklab, var(--warning) 82%, var(--fg) 18%);
+  }
+
+  .mg-section {
+    @apply py-10;
+  }
+
+  .mg-section-panel {
+    @apply p-5 sm:p-6 lg:p-7;
+    background: color-mix(in oklab, var(--surface-solid) 78%, var(--bg) 22%);
+    border: 1px solid color-mix(in oklab, var(--border) 76%, transparent);
+    border-radius: var(--radius);
+    box-shadow:
+      inset 0 1px 0 color-mix(in oklab, var(--glass-highlight) 48%, transparent),
+      0 14px 28px -26px var(--glass-shadow-color);
+  }
+
+  .mg-section-panel--outlined {
+    border: 1px solid color-mix(in oklab, var(--border) 86%, transparent);
+  }
+
+  .mg-card {
+    background:
+      linear-gradient(
+        160deg,
+        color-mix(in oklab, var(--accent) 7%, transparent) 0%,
+        transparent 62%
+      ),
+      color-mix(in oklab, var(--surface-solid) 94%, var(--bg) 6%);
+    border-radius: var(--radius);
+    box-shadow:
+      inset 0 1px 0 color-mix(in oklab, var(--glass-highlight) 62%, transparent),
+      0 18px 34px -28px var(--glass-shadow-color);
+  }
+
+  .mg-card--soft {
+    background: color-mix(in oklab, var(--surface-solid) 22%, transparent);
+    border: 1px solid color-mix(in oklab, var(--border) 70%, transparent);
+    border-radius: var(--radius);
+    box-shadow: none;
+  }
+
+  .mg-card--soft.mg-card--hover {
+    transition:
+      transform 180ms ease,
+      border-color 180ms ease;
+  }
+
+  .mg-card--soft.mg-card--hover:hover {
+    transform: translateY(-2px);
+    border-color: color-mix(in oklab, var(--border) 86%, transparent);
+  }
+
+  /*
+    App-Layout-Helfer fuer Statistik/Sheets:
+    - flachere, einheitliche Flaechen statt mehrfach verschachtelter "Cards"
+    - zentrale Nutzung in Tabellen, Filtern, mobilen Sheets
+  */
+  .mg-app-panel {
+    border: 1px solid color-mix(in oklab, var(--border) 78%, transparent);
+    border-radius: var(--radius);
+    background: color-mix(in oklab, var(--surface-solid) 74%, var(--bg) 26%);
+  }
+
+  .mg-app-panel--soft {
+    background: color-mix(in oklab, var(--surface-solid) 68%, var(--bg) 32%);
+  }
+
+  .mg-app-panel--strong {
+    background: color-mix(in oklab, var(--surface-solid) 80%, var(--bg) 20%);
+    border-color: color-mix(in oklab, var(--border) 88%, transparent);
+  }
+
+  .mg-app-divider {
+    border-color: color-mix(in oklab, var(--border) 76%, transparent);
+    border-top-width: 1px;
+  }
+
+  .mg-app-field {
+    border: 1px solid color-mix(in oklab, var(--border) 82%, transparent);
+    border-radius: var(--radius);
+    background: color-mix(in oklab, var(--surface-solid) 56%, transparent);
+    transition:
+      border-color 150ms ease,
+      background-color 150ms ease,
+      box-shadow 150ms ease;
+  }
+
+  .mg-app-field:hover {
+    border-color: color-mix(in oklab, var(--border) 82%, transparent);
+  }
+
+  .mg-app-field:focus-within {
+    border-color: color-mix(in oklab, var(--accent) 52%, var(--border) 48%);
+    box-shadow: inset 0 1px 0 color-mix(in oklab, var(--glass-highlight) 42%, transparent);
+  }
+
+  .mg-app-field--muted-focus:focus-within {
+    border-color: color-mix(in oklab, var(--border) 82%, transparent);
+  }
+
+  .mg-app-field:focus-within:has(input[type="search"]),
+  .mg-app-field:focus-within:has(input[type="search"]:focus),
+  .mg-app-field:focus-within:has(input[type="search"]:focus-visible) {
+    border-color: color-mix(in oklab, var(--border) 82%, transparent);
+  }
+
+  .mg-app-search-field {
+    @apply flex w-full items-center gap-2 px-3;
+    height: 2.5rem;
+  }
+
+  .mg-app-chip {
+    border: 1px solid color-mix(in oklab, var(--border) 80%, transparent);
+    border-radius: 999px;
+    background: color-mix(in oklab, var(--surface-solid) 34%, transparent);
+    color: color-mix(in oklab, var(--fg) 92%, transparent);
+  }
+
+  .mg-app-chip--accent {
+    border-color: color-mix(in oklab, var(--accent) 48%, var(--border) 52%);
+    background: color-mix(in oklab, var(--accent) 16%, var(--surface-solid) 84%);
+    color: var(--fg);
+  }
+
+  .mg-app-sheet {
+    border: 1px solid color-mix(in oklab, var(--border) 90%, transparent);
+    background: color-mix(in oklab, var(--surface-solid) 95%, var(--bg) 5%);
+    box-shadow:
+      inset 0 1px 0 color-mix(in oklab, var(--glass-highlight) 40%, transparent),
+      0 24px 46px -30px var(--glass-shadow-color);
+  }
+
+  .mg-app-table {
+    border: 1px solid color-mix(in oklab, var(--border) 82%, transparent);
+    border-radius: var(--radius);
+    background: color-mix(in oklab, var(--surface-solid) 28%, transparent);
+    overflow: visible;
+  }
+
+  .mg-card--raised {
+    @apply border shadow-sm;
+    border-color: color-mix(in oklab, var(--border) 94%, transparent);
+    transition:
+      border-color 160ms ease,
+      box-shadow 160ms ease;
+  }
+
+  .mg-list {
+    @apply m-0 p-0;
+  }
+
+  .mg-list > :where(.mg-list-item, .mg-row) {
+    border-bottom-width: 1px;
+    border-color: color-mix(in oklab, var(--border) 84%, transparent);
+  }
+
+  .mg-list > :where(.mg-list-item, .mg-row):last-child {
+    border-bottom-width: 0;
+  }
+
+  .mg-list > .mg-list-item {
+    @apply py-3 sm:py-4;
+  }
+
+  .mg-list--straight > :where(.mg-list-item, .mg-row) {
+    border-radius: 0;
+  }
+
+  .mg-row {
+    @apply flex min-w-0 items-start justify-between gap-4 py-3 sm:py-4;
+  }
+
+  /* Globale Button-Basis fuer Astro-Seiten und React-Islands. */
+  .mg-btn {
+    @apply focus-visible:ring-offset-bg inline-flex items-center justify-center gap-2 rounded-lg font-semibold transition-colors focus-visible:ring-2 focus-visible:ring-[color:var(--ring)] focus-visible:ring-offset-2;
+  }
+
+  .mg-btn--sm {
+    @apply h-9 px-3 text-sm;
+  }
+
+  .mg-btn--md {
+    @apply h-10 px-4 text-sm;
+  }
+
+  .mg-btn--xs {
+    @apply px-3 py-1.5 text-xs;
+  }
+
+  .mg-btn--primary {
+    border: 1px solid var(--accent);
+    background: var(--accent);
+    color: #ffffff;
+    box-shadow: none;
+    transition: background-color 300ms ease;
+  }
+
+  .mg-btn--primary:hover {
+    border-color: var(--accent2);
+    background: var(--accent2);
+    color: #ffffff;
+    box-shadow: none;
+  }
+
+  .mg-btn--secondary {
+    border: 1px solid color-mix(in oklab, var(--accent) 54%, var(--border) 46%);
+    background: color-mix(in oklab, var(--surface-solid) 62%, var(--bg) 38%);
+    color: var(--fg);
+    box-shadow:
+      inset 0 1px 0 color-mix(in oklab, white 14%, transparent),
+      0 10px 22px -20px color-mix(in oklab, black 80%, transparent);
+  }
+
+  .mg-btn--secondary:hover {
+    background: color-mix(in oklab, var(--surface-solid) 82%, var(--accent) 18%);
+    border-color: color-mix(in oklab, var(--accent) 68%, var(--border) 32%);
+  }
+
+  .mg-btn--ghost {
+    border: 1px solid color-mix(in oklab, var(--accent) 40%, var(--border) 60%);
+    background: color-mix(in oklab, var(--surface-solid) 52%, var(--bg) 48%);
+    color: color-mix(in oklab, var(--fg) 92%, transparent);
+  }
+
+  .mg-btn--ghost:hover {
+    background: color-mix(in oklab, var(--surface-solid) 62%, var(--bg) 38%);
+    border-color: color-mix(in oklab, var(--accent) 56%, var(--border) 44%);
+    color: var(--fg);
+  }
+
+  .mg-btn--surface {
+    @apply bg-surface border-border text-fg border shadow-sm backdrop-blur-md;
+  }
+
+  .mg-btn--surface:hover {
+    background: color-mix(in oklab, var(--surface-solid) 72%, transparent);
+    border-color: color-mix(in oklab, var(--accent) 32%, var(--border) 68%);
+  }
+
+  .mg-btn:disabled,
+  .mg-btn[aria-disabled="true"] {
+    @apply pointer-events-none cursor-not-allowed opacity-60;
+  }
+
+  .mg-copy-ip-btn {
+    @apply focus-visible:ring-offset-bg border-border bg-surface text-fg inline-flex items-center justify-center border transition-colors focus-visible:ring-2 focus-visible:ring-[color:var(--ring)] focus-visible:ring-offset-2;
+    border-radius: var(--radius);
+  }
+
+  .mg-copy-ip-btn:hover {
+    border-color: color-mix(in oklab, var(--accent) 60%, var(--border) 40%);
+    background: var(--accent-soft);
+  }
+
+  .mg-copy-ip-btn[data-copied="true"],
+  .mg-copy-ip-btn[data-copied="true"]:hover {
+    border-color: rgb(74 222 128 / 0.7);
+    background: rgb(16 185 129 / 0.1);
+    color: rgb(110 231 183);
+  }
+
+  button[data-copy-ip-inline][data-copied="true"],
+  button[data-copy-ip-inline][data-copied="true"]:hover {
+    border-color: rgb(74 222 128 / 0.7);
+    background: rgb(16 185 129 / 0.1);
+    color: rgb(110 231 183);
+  }
+
+  .mg-copy-ip-btn--modal {
+    @apply h-9 min-w-[7.75rem] px-3 text-xs font-medium;
+  }
+
+  .mg-pill {
+    @apply border-border bg-surface hover:bg-surface-solid/70 text-fg/90 hover:text-fg focus-visible:ring-offset-bg inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm transition-colors focus-visible:ring-2 focus-visible:ring-[color:var(--ring)] focus-visible:ring-offset-2;
+  }
+
+  .mg-text-accent-strong {
+    color: var(--accent);
+  }
+
+  html[data-theme="light"] .mg-text-accent-strong {
+    color: color-mix(in oklab, var(--accent) 46%, var(--fg) 54%);
+  }
+
+  @media (prefers-color-scheme: light) {
+    html:not([data-theme="dark"]) .mg-text-accent-strong {
+      color: color-mix(in oklab, var(--accent) 46%, var(--fg) 54%);
+    }
+  }
+
+  .mg-prose {
+    line-height: 1.75;
+  }
+
+  .mg-prose h2 {
+    font-size: 1.25rem;
+    margin-top: 1.75rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .mg-prose h3 {
+    font-size: 1.05rem;
+    margin-top: 1.25rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .mg-prose p {
+    margin: 0.75rem 0;
+    color: color-mix(in oklab, var(--fg) 92%, transparent);
+  }
+
+  .mg-prose ul,
+  .mg-prose ol {
+    margin: 0.75rem 0;
+    padding-left: 1.75rem;
+    color: color-mix(in oklab, var(--fg) 92%, transparent);
+  }
+
+  .mg-prose ul {
+    list-style: disc;
+  }
+
+  .mg-prose ol {
+    list-style: decimal;
+  }
+
+  .mg-prose li {
+    margin: 0.35rem 0;
+  }
+
+  .mg-prose .tutorial-roles {
+    display: grid;
+    align-items: stretch;
+    gap: 0.75rem;
+    margin: 0.95rem 0 1.1rem;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  }
+
+  .mg-prose .tutorial-role {
+    --tutorial-role-color: var(--accent);
+    display: flex;
+    position: relative;
+    isolation: isolate;
+    flex-direction: column;
+    overflow: hidden;
+    min-height: 7.8rem;
+    border: 1px solid color-mix(in oklab, var(--border) 86%, transparent);
+    border-radius: 1rem;
+    padding: 0.82rem 0.92rem 0.74rem;
+    background:
+      radial-gradient(
+        140% 120% at 100% 0%,
+        color-mix(in oklab, var(--tutorial-role-color) 12%, transparent) 0%,
+        transparent 70%
+      ),
+      linear-gradient(
+        165deg,
+        color-mix(in oklab, var(--tutorial-role-color) 6%, var(--surface-solid) 94%) 0%,
+        color-mix(in oklab, var(--surface-solid) 98%, var(--fg) 2%) 58%,
+        color-mix(in oklab, var(--surface-solid) 96%, var(--fg) 4%) 100%
+      );
+    box-shadow:
+      inset 0 1px 0 color-mix(in oklab, #ffffff 7%, transparent),
+      0 8px 22px color-mix(in oklab, #000000 15%, transparent);
+    transition:
+      border-color 180ms ease,
+      box-shadow 180ms ease,
+      background 220ms ease,
+      transform 180ms ease;
+  }
+
+  .mg-prose .tutorial-role::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: 0;
+    height: 3px;
+    border-radius: 1rem 1rem 0 0;
+    background: linear-gradient(
+      90deg,
+      color-mix(in oklab, var(--tutorial-role-color) 82%, #ffffff 18%) 0%,
+      color-mix(in oklab, var(--tutorial-role-color) 24%, transparent) 100%
+    );
+    opacity: 0.88;
+  }
+
+  .mg-prose .tutorial-role::after {
+    content: "";
+    position: absolute;
+    top: -4.2rem;
+    right: -3.4rem;
+    z-index: 0;
+    width: 12.4rem;
+    height: 12.4rem;
+    border-radius: 999px;
+    pointer-events: none;
+    background: radial-gradient(
+      circle,
+      color-mix(in oklab, var(--tutorial-role-color) 14%, transparent) 0%,
+      transparent 78%
+    );
+  }
+
+  .mg-prose .tutorial-role[data-role="admin"] {
+    --tutorial-role-color: #e74c3c;
+  }
+
+  .mg-prose .tutorial-role[data-role="moderator"] {
+    --tutorial-role-color: #e67e22;
+  }
+
+  .mg-prose .tutorial-role[data-role="streamer"] {
+    --tutorial-role-color: #9b59b6;
+  }
+
+  .mg-prose .tutorial-role[data-role="spieler"] {
+    --tutorial-role-color: #3498db;
+  }
+
+  .mg-prose .tutorial-role:hover {
+    border-color: color-mix(in oklab, var(--tutorial-role-color) 28%, var(--border) 72%);
+    background:
+      radial-gradient(
+        140% 120% at 100% 0%,
+        color-mix(in oklab, var(--tutorial-role-color) 16%, transparent) 0%,
+        transparent 70%
+      ),
+      linear-gradient(
+        165deg,
+        color-mix(in oklab, var(--tutorial-role-color) 10%, var(--surface-solid) 90%) 0%,
+        color-mix(in oklab, var(--tutorial-role-color) 4%, var(--surface-solid) 96%) 52%,
+        color-mix(in oklab, var(--surface-solid) 98%, var(--fg) 2%) 100%
+      );
+    box-shadow:
+      inset 0 1px 0 color-mix(in oklab, #ffffff 10%, transparent),
+      0 12px 28px color-mix(in oklab, #000000 18%, transparent);
+    transform: translateY(-2px);
+  }
+
+  .mg-prose .tutorial-role__head {
+    display: flex;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+    gap: 0.58rem;
+    margin: 0;
+    min-height: 1.85rem;
+  }
+
+  .mg-prose .tutorial-role__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.82rem;
+    height: 1.82rem;
+    border-radius: 0.6rem;
+    border: 1px solid color-mix(in oklab, var(--tutorial-role-color) 56%, transparent);
+    background: linear-gradient(
+      160deg,
+      color-mix(in oklab, var(--tutorial-role-color) 24%, transparent) 0%,
+      color-mix(in oklab, var(--tutorial-role-color) 12%, transparent) 100%
+    );
+    color: var(--tutorial-role-color);
+    box-shadow: 0 3px 10px color-mix(in oklab, var(--tutorial-role-color) 26%, transparent);
+  }
+
+  .mg-prose .tutorial-role__icon svg {
+    width: 0.94rem;
+    height: 0.94rem;
+  }
+
+  .mg-prose .tutorial-role__icon svg * {
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    fill: none;
+  }
+
+  .mg-prose .tutorial-role__name {
+    margin: 0;
+    font-size: 1.08rem;
+    font-weight: 700;
+    letter-spacing: -0.012em;
+    line-height: 1.2;
+    color: var(--tutorial-role-color);
+  }
+
+  html[data-theme="light"] .mg-prose .tutorial-role__name {
+    color: color-mix(in oklab, var(--tutorial-role-color) 56%, var(--fg) 44%);
+  }
+
+  @media (prefers-color-scheme: light) {
+    html:not([data-theme="dark"]) .mg-prose .tutorial-role__name {
+      color: color-mix(in oklab, var(--tutorial-role-color) 56%, var(--fg) 44%);
+    }
+  }
+
+  .mg-prose .tutorial-role__text {
+    margin: 0.46rem 0 0;
+    position: relative;
+    z-index: 1;
+    font-size: 0.95rem;
+    line-height: 1.52;
+    color: color-mix(in oklab, var(--fg) 92%, transparent);
+  }
+
+  .mg-prose a,
+  a.mg-link {
+    color: color-mix(in oklab, var(--accent) 85%, var(--fg) 15%);
+    text-decoration: underline;
+    text-decoration-color: color-mix(in oklab, var(--accent) 45%, transparent);
+    transition:
+      color 150ms ease,
+      text-decoration-color 150ms ease;
+  }
+
+  .mg-prose a:hover,
+  a.mg-link:hover {
+    color: color-mix(in oklab, var(--accent2) 92%, var(--fg) 8%);
+    text-decoration-color: color-mix(in oklab, var(--accent) 70%, transparent);
+  }
+
+  .mg-prose a:focus-visible,
+  a.mg-link:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+    border-radius: 8px;
+  }
+
+  /* Akkordeon */
+  .mg-accordion {
+    @apply bg-surface-solid border-border rounded-[var(--radius)] border p-4;
+  }
+
+  .mg-accordion summary {
+    list-style: none;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .mg-accordion summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .mg-accordion[open] {
+    box-shadow: none;
+  }
+
+  .mg-accordion[data-motion-accordion] > [data-motion-accordion-content] {
+    overflow: hidden;
+  }
+
+  /* Einfaches Callout */
+  .mg-callout {
+    --mg-callout-tone: var(--info);
+    @apply p-4;
+    background: color-mix(in oklab, var(--mg-callout-tone) 12%, var(--surface-solid) 88%);
+    border-radius: var(--radius);
+    border: 1px solid color-mix(in oklab, var(--mg-callout-tone) 46%, var(--border) 54%);
+    box-shadow: inset 3px 0 0 color-mix(in oklab, var(--mg-callout-tone) 70%, transparent);
+  }
+
+  .mg-callout__icon {
+    @apply mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl;
+    background: color-mix(in oklab, var(--mg-callout-tone) 30%, var(--surface-solid) 70%);
+    color: color-mix(in oklab, var(--mg-callout-tone) 78%, var(--fg) 22%);
+  }
+
+  .mg-callout__title {
+    color: var(--fg);
+  }
+
+  .mg-callout__content {
+    color: color-mix(in oklab, var(--fg) 94%, transparent);
+  }
+
+  .mg-callout[data-variant="warning"] {
+    --mg-callout-tone: var(--warning);
+  }
+
+  .mg-callout[data-variant="info"] {
+    --mg-callout-tone: var(--info);
+  }
+
+  /* Tutorial: Schnellstart als klarer, kontrastreicher Einstiegspanel. */
+  .mg-tutorial-quickstart {
+    @apply rounded-[var(--radius)] p-6;
+    border: 1px solid color-mix(in oklab, var(--border) 82%, transparent);
+    background:
+      radial-gradient(
+        130% 120% at 0% 0%,
+        color-mix(in oklab, var(--accent) 10%, transparent) 0%,
+        transparent 62%
+      ),
+      color-mix(in oklab, var(--surface-solid) 82%, var(--bg) 18%);
+  }
+
+  .mg-tutorial-quickstart__steps {
+    color: color-mix(in oklab, var(--fg) 80%, var(--muted) 20%);
+  }
+
+  .mg-tutorial-quickstart__steps :where(strong, b) {
+    color: var(--fg);
+  }
+
+  /* Ranglisten: Medaillen fuer Platz 1-3 (minimalistisch) */
+  .mg-rank-medal {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 999px;
+    border: 1px solid color-mix(in oklab, var(--fg) 14%, var(--border) 86%);
+    background: color-mix(in oklab, var(--surface-solid) 92%, transparent);
+    font-size: 0.7rem;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--fg) 4%, transparent);
+  }
+
+  .mg-rank-medal--1 {
+    background: color-mix(in oklab, var(--accent) 22%, var(--surface-solid) 78%);
+    border-color: color-mix(in oklab, var(--accent) 55%, var(--border) 45%);
+    color: color-mix(in oklab, var(--accent) 80%, var(--fg) 20%);
+  }
+
+  .mg-rank-medal--2 {
+    background: color-mix(in oklab, var(--fg) 6%, var(--surface-solid) 94%);
+    border-color: color-mix(in oklab, var(--fg) 18%, var(--border) 82%);
+    color: color-mix(in oklab, var(--fg) 80%, var(--muted) 20%);
+  }
+
+  .mg-rank-medal--3 {
+    background: color-mix(in oklab, var(--warning) 18%, var(--surface-solid) 82%);
+    border-color: color-mix(in oklab, var(--warning) 50%, var(--border) 50%);
+    color: color-mix(in oklab, var(--warning) 72%, var(--fg) 28%);
+  }
+
+  .mg-pagination-control {
+    width: 1.875rem;
+    min-width: 1.875rem;
+    height: 1.875rem;
+    padding: 0;
+    line-height: 1;
+  }
+
+  .mg-pagination-load-more {
+    height: 1.875rem;
+    padding-block: 0;
+    line-height: 1;
+  }
+
+  .mg-pagination-page--active,
+  .mg-pagination-page--active:hover {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: color-mix(in oklab, black 90%, var(--accent) 10%);
+    box-shadow:
+      0 0 0 1px color-mix(in oklab, var(--accent) 38%, transparent),
+      0 8px 18px -14px color-mix(in oklab, var(--accent) 82%, black 18%);
+  }
+
+  /* Einheitlicher, schmaler Range-Slider im Projekt-Stil */
+  .mg-range {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 1.1rem;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .mg-range:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+
+  .mg-range::-webkit-slider-runnable-track {
+    height: 0.28rem;
+    border-radius: 999px;
+    background: color-mix(in oklab, var(--accent) 35%, var(--surface-solid) 65%);
+    border: 1px solid color-mix(in oklab, var(--accent) 22%, var(--border) 78%);
+  }
+
+  .mg-range::-moz-range-track {
+    height: 0.28rem;
+    border-radius: 999px;
+    background: color-mix(in oklab, var(--accent) 35%, var(--surface-solid) 65%);
+    border: 1px solid color-mix(in oklab, var(--accent) 22%, var(--border) 78%);
+  }
+
+  .mg-range::-moz-range-progress {
+    height: 0.28rem;
+    border-radius: 999px;
+    background: color-mix(in oklab, var(--accent) 78%, var(--accent2) 22%);
+  }
+
+  .mg-range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    margin-top: -0.38rem;
+    width: 1rem;
+    height: 1rem;
+    border-radius: 999px;
+    border: 1px solid color-mix(in oklab, var(--accent) 60%, var(--border) 40%);
+    background: var(--accent);
+    box-shadow:
+      0 0 0 1px color-mix(in oklab, var(--bg) 50%, transparent),
+      0 5px 10px -7px color-mix(in oklab, var(--accent) 65%, black 35%);
+    transition:
+      transform 140ms ease,
+      box-shadow 140ms ease,
+      background-color 140ms ease;
+  }
+
+  .mg-range::-moz-range-thumb {
+    width: 1rem;
+    height: 1rem;
+    border-radius: 999px;
+    border: 1px solid color-mix(in oklab, var(--accent) 60%, var(--border) 40%);
+    background: var(--accent);
+    box-shadow:
+      0 0 0 1px color-mix(in oklab, var(--bg) 50%, transparent),
+      0 5px 10px -7px color-mix(in oklab, var(--accent) 65%, black 35%);
+    transition:
+      transform 140ms ease,
+      box-shadow 140ms ease,
+      background-color 140ms ease;
+  }
+
+  .mg-range:hover:not(:disabled)::-webkit-slider-thumb {
+    transform: scale(1.06);
+  }
+
+  .mg-range:hover:not(:disabled)::-moz-range-thumb {
+    transform: scale(1.06);
+  }
+
+  .mg-range:focus-visible {
+    outline: none;
+  }
+
+  .mg-range:focus-visible::-webkit-slider-thumb {
+    box-shadow:
+      0 0 0 1px color-mix(in oklab, var(--bg) 50%, transparent),
+      0 0 0 4px color-mix(in oklab, var(--ring) 82%, transparent);
+  }
+
+  .mg-range:focus-visible::-moz-range-thumb {
+    box-shadow:
+      0 0 0 1px color-mix(in oklab, var(--bg) 50%, transparent),
+      0 0 0 4px color-mix(in oklab, var(--ring) 82%, transparent);
+  }
+
+  /* Skin-Viewer: einheitliche Toggle-Buttons mit klarer Hover/Active-Rueckmeldung */
+  .mg-viewer-option {
+    border: 1px solid color-mix(in oklab, var(--accent) 34%, var(--border) 66%);
+    border-radius: 0.7rem;
+    background: color-mix(in oklab, var(--surface-solid) 24%, transparent);
+    color: color-mix(in oklab, var(--fg) 88%, transparent);
+    transition:
+      background-color 150ms ease,
+      border-color 150ms ease,
+      color 150ms ease,
+      box-shadow 150ms ease;
+    cursor: pointer;
+  }
+
+  .mg-viewer-option:hover:not(:disabled) {
+    background: color-mix(in oklab, var(--accent) 16%, var(--surface-solid) 84%);
+    border-color: color-mix(in oklab, var(--accent) 56%, var(--border) 44%);
+    box-shadow: 0 8px 18px -16px color-mix(in oklab, var(--fg) 35%, transparent);
+  }
+
+  .mg-viewer-option[data-active="true"] {
+    background: color-mix(in oklab, var(--accent) 20%, var(--surface-solid) 80%);
+    border-color: color-mix(in oklab, var(--accent) 64%, var(--border) 36%);
+    color: var(--fg);
+    box-shadow: inset 0 1px 0 color-mix(in oklab, var(--glass-highlight) 36%, transparent);
+  }
+
+  .mg-viewer-option:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  .mg-viewer-option:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+    box-shadow: none;
+  }
+
+  /* Skin-Viewer: dezentes Schachbrett fuer mehr Tiefenwirkung im Stage-Hintergrund */
+  .mg-viewer-stage-pattern {
+    background-color: color-mix(in oklab, var(--surface-solid) 94%, var(--bg) 6%);
+    background-image:
+      linear-gradient(
+        45deg,
+        color-mix(in oklab, var(--surface-solid) 74%, var(--fg) 26%) 25%,
+        transparent 25%,
+        transparent 75%,
+        color-mix(in oklab, var(--surface-solid) 74%, var(--fg) 26%) 75%,
+        color-mix(in oklab, var(--surface-solid) 74%, var(--fg) 26%)
+      ),
+      linear-gradient(
+        45deg,
+        color-mix(in oklab, var(--surface-solid) 74%, var(--fg) 26%) 25%,
+        transparent 25%,
+        transparent 75%,
+        color-mix(in oklab, var(--surface-solid) 74%, var(--fg) 26%) 75%,
+        color-mix(in oklab, var(--surface-solid) 74%, var(--fg) 26%)
+      );
+    background-size: 44px 44px;
+    background-position:
+      0 0,
+      22px 22px;
+    opacity: 0.24;
+  }
+
+  /* Einheitlicher Reset-Button fuer Suchfelder */
+  .mg-search-clear {
+    @apply focus-visible:ring-offset-bg text-muted hover:text-fg inline-flex h-6 w-6 flex-none items-center justify-center rounded-md transition-colors focus-visible:ring-2 focus-visible:ring-[color:var(--ring)] focus-visible:ring-offset-2 focus-visible:outline-none;
+  }
+
+  .mg-search-clear--hidden {
+    @apply pointer-events-none opacity-0;
+  }
+
+  .mg-autocomplete-option {
+    margin-inline: 0;
+    border: 1px solid transparent;
+    border-radius: 0;
+    position: relative;
+    color: color-mix(in oklab, var(--fg) 90%, transparent);
+    background: transparent;
+    transition:
+      background-color 140ms ease,
+      border-color 140ms ease,
+      box-shadow 140ms ease,
+      color 140ms ease;
+  }
+
+  .mg-autocomplete-option:hover {
+    background: color-mix(in oklab, var(--surface-solid) 60%, transparent);
+    border-color: transparent;
+  }
+
+  .mg-autocomplete-option[data-active="true"] {
+    color: var(--fg);
+    background: color-mix(in oklab, var(--surface-solid) 82%, var(--accent) 18%);
+    border-color: transparent;
+    box-shadow: none;
+  }
+
+  /* Einheitliche Kategorie-Optionen fuer Ranglisten und Versus. */
+  .mg-metric-option {
+    color: color-mix(in oklab, var(--fg) 90%, transparent);
+    background: color-mix(in oklab, var(--surface-solid) 30%, transparent);
+    border: 1px solid color-mix(in oklab, var(--border) 76%, transparent);
+    transition:
+      background-color 140ms ease,
+      border-color 140ms ease,
+      color 140ms ease,
+      box-shadow 140ms ease;
+  }
+
+  .mg-metric-option:hover:not([data-active="true"]) {
+    background: color-mix(in oklab, var(--surface-solid) 30%, transparent);
+    border-color: color-mix(in oklab, var(--accent) 44%, var(--border) 56%);
+    box-shadow: none;
+  }
+
+  .mg-metric-option[data-active="true"] {
+    color: var(--fg);
+    background: color-mix(in oklab, var(--surface-solid) 84%, var(--accent) 16%);
+    border-color: color-mix(in oklab, var(--accent) 26%, var(--border) 74%);
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--accent) 16%, transparent);
+  }
+
+  .mg-metric-option:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  .mg-metric-option--active {
+    color: var(--fg);
+    background: color-mix(in oklab, var(--surface-solid) 64%, var(--accent) 36%);
+  }
+
+  .mg-metric-option--inactive {
+    color: color-mix(in oklab, var(--fg) 90%, transparent);
+    background: transparent;
+  }
+
+  .mg-metric-option--active,
+  .mg-metric-option--inactive {
+    transition:
+      background-color 140ms ease,
+      color 140ms ease;
+  }
+
+  .mg-metric-option--inactive:hover,
+  .mg-metric-option--inactive:focus-visible {
+    background: color-mix(in oklab, var(--surface-solid) 40%, transparent);
+    color: var(--fg);
+  }
+
+  .mg-live-counter {
+    display: inline-flex;
+    align-items: center;
+    min-height: 1em;
+    border-radius: 0.4rem;
+    transition:
+      color 160ms ease,
+      background-color 160ms ease;
+  }
+
+  .mg-live-counter[data-live-state="loading"] {
+    min-width: 3.8ch;
+    padding-inline: 0.35rem;
+    color: transparent;
+    user-select: none;
+    background: color-mix(in oklab, var(--surface-solid) 55%, var(--fg) 45%);
+    animation: mg-counter-pulse 1.25s ease-in-out infinite;
+  }
+
+  .mg-live-counter[data-live-state="error"] {
+    color: color-mix(in oklab, var(--muted) 78%, var(--fg) 22%);
+  }
+
+  .mg-live-counter[data-live-state="empty"] {
+    color: color-mix(in oklab, var(--fg) 82%, var(--muted) 18%);
+  }
+
+  .mg-live-counter[data-live-state="stale"] {
+    color: color-mix(in oklab, var(--fg) 68%, var(--muted) 32%);
+  }
+
+  .mg-live-note {
+    transition: color 160ms ease;
+  }
+
+  .mg-live-state {
+    display: grid;
+    min-height: 2.9rem;
+    align-content: start;
+    gap: 0.3rem;
+  }
+
+  .mg-live-debug {
+    margin-top: 0.1rem;
+    font-family:
+      ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New",
+      monospace;
+    font-size: 0.64rem;
+    line-height: 1.3;
+    color: color-mix(in oklab, var(--muted) 85%, var(--fg) 15%);
+    opacity: 0.8;
+    user-select: text;
+    word-break: break-word;
+  }
+
+  .mg-live-state-note {
+    min-height: 1rem;
+    line-height: 1.35;
+  }
+
+  .mg-live-note[data-live-state="error"] {
+    color: color-mix(in oklab, var(--muted) 86%, var(--fg) 14%);
+  }
+
+  .mg-live-note[data-live-state="stale"] {
+    color: color-mix(in oklab, var(--muted) 78%, var(--fg) 22%);
+  }
+
+  .mg-live-tile[data-live-state="error"] {
+    border-color: color-mix(in oklab, var(--border) 76%, var(--muted) 24%);
+  }
+
+  .mg-live-state-actions {
+    min-height: 1rem;
+    line-height: 1.2;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 160ms ease;
+  }
+
+  .mg-live-state-actions[data-visible="true"] {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  .mg-status-dot {
+    --mg-status-pulse-spread: 6px;
+    background: var(--success);
+    box-shadow: 0 0 0 0 color-mix(in oklab, var(--success) 44%, transparent);
+    animation: mg-status-pulse 2.8s ease-out infinite;
+  }
+
+  .mg-status-dot[data-status-state="loading"] {
+    background: var(--warning);
+    box-shadow: 0 0 0 0.32rem color-mix(in oklab, var(--warning) 18%, transparent);
+    animation: none;
+  }
+
+  .mg-status-dot[data-status-state="error"] {
+    background: #f87171;
+    box-shadow: 0 0 0 0.32rem rgb(248 113 113 / 0.18);
+    animation: none;
+  }
+
+  @keyframes mg-status-pulse {
+    0% {
+      transform: scale(0.98);
+      box-shadow: 0 0 0 0 color-mix(in oklab, var(--success) 46%, transparent);
+    }
+    55% {
+      transform: scale(1);
+      box-shadow: 0 0 0 var(--mg-status-pulse-spread)
+        color-mix(in oklab, var(--success) 0%, transparent);
+    }
+    100% {
+      transform: scale(0.98);
+      box-shadow: 0 0 0 0 color-mix(in oklab, var(--success) 0%, transparent);
+    }
+  }
+
+  @keyframes mg-counter-pulse {
+    0%,
+    100% {
+      opacity: 0.42;
+    }
+    50% {
+      opacity: 0.9;
+    }
+  }
+
+  .mg-table-sticky-head {
+    background: var(--glass-nav-bg);
+    background-clip: padding-box;
+    border-color: transparent;
+    box-shadow: inset 0 -1px 0 var(--glass-nav-border);
+    -webkit-backdrop-filter: saturate(150%) blur(var(--glass-nav-blur));
+    backdrop-filter: saturate(150%) blur(var(--glass-nav-blur));
+    clip-path: inset(0 1px 0 1px round calc(var(--radius) - 1px) calc(var(--radius) - 1px) 0 0);
+    border-top-left-radius: calc(var(--radius) - 1px);
+    border-top-right-radius: calc(var(--radius) - 1px);
+  }
+
+  .mg-stats-layout {
+    --stats-sticky-content-top-hundreds: 0px;
+    --stats-sticky-content-top-tens: 0px;
+    --stats-sticky-content-top-ones: 0px;
+    --stats-sticky-content-top: calc(
+      var(--stats-sticky-content-top-hundreds) + var(--stats-sticky-content-top-tens) +
+        var(--stats-sticky-content-top-ones)
+    );
+  }
+
+  .mg-stats-layout[data-stats-sticky-top-hundreds="1"] {
+    --stats-sticky-content-top-hundreds: 100px;
+  }
+
+  .mg-stats-layout[data-stats-sticky-top-hundreds="2"] {
+    --stats-sticky-content-top-hundreds: 200px;
+  }
+
+  .mg-stats-layout[data-stats-sticky-top-hundreds="3"] {
+    --stats-sticky-content-top-hundreds: 300px;
+  }
+
+  .mg-stats-layout[data-stats-sticky-top-hundreds="4"] {
+    --stats-sticky-content-top-hundreds: 400px;
+  }
+
+  .mg-stats-layout[data-stats-sticky-top-tens="1"] {
+    --stats-sticky-content-top-tens: 10px;
+  }
+
+  .mg-stats-layout[data-stats-sticky-top-tens="2"] {
+    --stats-sticky-content-top-tens: 20px;
+  }
+
+  .mg-stats-layout[data-stats-sticky-top-tens="3"] {
+    --stats-sticky-content-top-tens: 30px;
+  }
+
+  .mg-stats-layout[data-stats-sticky-top-tens="4"] {
+    --stats-sticky-content-top-tens: 40px;
+  }
+
+  .mg-stats-layout[data-stats-sticky-top-tens="5"] {
+    --stats-sticky-content-top-tens: 50px;
+  }
+
+  .mg-stats-layout[data-stats-sticky-top-tens="6"] {
+    --stats-sticky-content-top-tens: 60px;
+  }
+
+  .mg-stats-layout[data-stats-sticky-top-tens="7"] {
+    --stats-sticky-content-top-tens: 70px;
+  }
+
+  .mg-stats-layout[data-stats-sticky-top-tens="8"] {
+    --stats-sticky-content-top-tens: 80px;
+  }
+
+  .mg-stats-layout[data-stats-sticky-top-tens="9"] {
+    --stats-sticky-content-top-tens: 90px;
+  }
+
+  .mg-stats-layout[data-stats-sticky-top-ones="1"] {
+    --stats-sticky-content-top-ones: 1px;
+  }
+
+  .mg-stats-layout[data-stats-sticky-top-ones="2"] {
+    --stats-sticky-content-top-ones: 2px;
+  }
+
+  .mg-stats-layout[data-stats-sticky-top-ones="3"] {
+    --stats-sticky-content-top-ones: 3px;
+  }
+
+  .mg-stats-layout[data-stats-sticky-top-ones="4"] {
+    --stats-sticky-content-top-ones: 4px;
+  }
+
+  .mg-stats-layout[data-stats-sticky-top-ones="5"] {
+    --stats-sticky-content-top-ones: 5px;
+  }
+
+  .mg-stats-layout[data-stats-sticky-top-ones="6"] {
+    --stats-sticky-content-top-ones: 6px;
+  }
+
+  .mg-stats-layout[data-stats-sticky-top-ones="7"] {
+    --stats-sticky-content-top-ones: 7px;
+  }
+
+  .mg-stats-layout[data-stats-sticky-top-ones="8"] {
+    --stats-sticky-content-top-ones: 8px;
+  }
+
+  .mg-stats-layout[data-stats-sticky-top-ones="9"] {
+    --stats-sticky-content-top-ones: 9px;
+  }
+
+  @supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+    .mg-table-sticky-head {
+      background: var(--glass-nav-bg-fallback);
+    }
+  }
+
+  @keyframes mg-table-row-enter {
+    from {
+      opacity: 0;
+      transform: translate3d(0, -6px, 0);
+    }
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+  }
+
+  .mg-table-row-enter > :is(td, th) {
+    opacity: 0;
+    transform: translate3d(0, -6px, 0);
+    animation: mg-table-row-enter 210ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+
+  .mg-table-row-enter:nth-child(2) > :is(td, th) {
+    animation-delay: 30ms;
+  }
+
+  .mg-table-row-enter:nth-child(3) > :is(td, th) {
+    animation-delay: 60ms;
+  }
+
+  .mg-table-row-enter:nth-child(4) > :is(td, th) {
+    animation-delay: 90ms;
+  }
+
+  .mg-table-row-enter:nth-child(5) > :is(td, th) {
+    animation-delay: 120ms;
+  }
+
+  .mg-table-row-enter:nth-child(6) > :is(td, th) {
+    animation-delay: 150ms;
+  }
+
+  .mg-table-row-enter:nth-child(7) > :is(td, th) {
+    animation-delay: 180ms;
+  }
+
+  .mg-table-row-enter:nth-child(8) > :is(td, th) {
+    animation-delay: 210ms;
+  }
+
+  .mg-table-row-enter:nth-child(9) > :is(td, th) {
+    animation-delay: 240ms;
+  }
+
+  .mg-table-row-enter:nth-child(10) > :is(td, th) {
+    animation-delay: 270ms;
+  }
+
+  .mg-table-row-enter:nth-child(11) > :is(td, th) {
+    animation-delay: 300ms;
+  }
+
+  .mg-table-row-enter:nth-child(12) > :is(td, th) {
+    animation-delay: 330ms;
+  }
+
+  .mg-table-row-enter:nth-child(13) > :is(td, th) {
+    animation-delay: 360ms;
+  }
+
+  .mg-table-row-enter:nth-child(14) > :is(td, th) {
+    animation-delay: 390ms;
+  }
+
+  .mg-table-row-enter:nth-child(15) > :is(td, th) {
+    animation-delay: 420ms;
+  }
+
+  .mg-table-row-enter:nth-child(16) > :is(td, th) {
+    animation-delay: 450ms;
+  }
+
+  .mg-filter-transition {
+    transition:
+      opacity 170ms ease,
+      transform 170ms ease;
+    will-change: opacity, transform;
+  }
+
+  .mg-filter-transition.is-filter-hiding,
+  .mg-filter-transition.is-filter-enter {
+    opacity: 0;
+    transform: translate3d(0, -4px, 0);
+  }
+
+  .mg-filter-transition.is-filter-enter-active {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .site-nav-toggle-line {
+      transition: none;
+    }
+
+    .mg-status-dot {
+      animation: none;
+    }
+
+    .mg-live-counter[data-live-state="loading"] {
+      animation: none;
+      opacity: 0.8;
+    }
+
+    .mg-filter-transition {
+      transition: none;
+      transform: none;
+    }
+
+    .mg-table-row-enter > :is(td, th) {
+      opacity: 1;
+      transform: none;
+      animation: none;
+    }
+  }
+}

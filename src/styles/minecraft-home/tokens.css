@@ -1,0 +1,129 @@
+@theme {
+  --color-bg: var(--bg);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-surface: var(--surface);
+  --color-surface-solid: var(--surface-solid);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-accent2: var(--accent2);
+  --color-info: var(--info);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-ring: var(--ring);
+
+  --radius-md: var(--radius);
+  --radius-lg: var(--radius);
+  --radius-xl: var(--radius);
+  --radius-2xl: var(--radius);
+}
+
+[data-home] {
+  --font-sans:
+    var(--font-geist), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica,
+    Arial, "Apple Color Emoji", "Segoe UI Emoji";
+  --font-display:
+    var(--font-space-grotesk), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    Helvetica, Arial;
+
+  --bg: #010b14;
+  --fg: #f5f7fa;
+  --muted: rgb(255 255 255 / 66%);
+
+  --surface: rgb(255 255 255 / 8%);
+  --surface-solid: #071522;
+  --border: rgb(255 255 255 / 16%);
+  --glass-highlight: rgb(255 255 255 / 10%);
+  --glass-shadow-color: rgb(0 0 0 / 48%);
+  --glass-blur: 14px;
+  --glass-bg: color-mix(in oklab, var(--surface) 90%, transparent);
+  --glass-bg-fallback: color-mix(in oklab, var(--surface-solid) 92%, var(--bg) 8%);
+  --glass-border: color-mix(in oklab, var(--border) 92%, white 8%);
+  --glass-shadow:
+    inset 0 1px 0 color-mix(in oklab, var(--glass-highlight) 70%, transparent),
+    0 12px 28px -24px var(--glass-shadow-color);
+  --glass-strong-blur: 24px;
+  --glass-strong-bg: color-mix(in oklab, var(--surface-solid) 86%, transparent);
+  --glass-strong-bg-fallback: color-mix(in oklab, var(--surface-solid) 95%, var(--bg) 5%);
+  --glass-strong-border: color-mix(in oklab, var(--border) 92%, white 8%);
+  --glass-strong-shadow:
+    inset 0 1px 0 color-mix(in oklab, var(--glass-highlight) 70%, transparent),
+    0 22px 46px -30px var(--glass-shadow-color);
+  --glass-nav-blur: 20px;
+  --glass-nav-bg: rgb(1 11 20 / 78%);
+  --glass-nav-bg-fallback: color-mix(in oklab, #010b14 86%, var(--surface-solid) 14%);
+  --glass-nav-border: rgb(255 255 255 / 16%);
+  --glass-nav-shadow: 0 8px 30px rgb(0 0 0 / 32%);
+  --glass-overlay-blur: 56px;
+  --glass-overlay-bg: color-mix(in oklab, var(--bg) 70%, transparent);
+  --glass-overlay-bg-fallback: color-mix(in oklab, var(--bg) 86%, black 14%);
+  --glass-overlay-border: transparent;
+  --glass-overlay-shadow: none;
+
+  --ambient-1: rgb(255 45 149 / 20%);
+  --ambient-2: rgb(0 245 255 / 16%);
+  --ambient-3: rgb(15 52 90 / 28%);
+  --mesh-glow-a: var(--ambient-1);
+  --mesh-glow-b: var(--ambient-2);
+  --mesh-glow-c: color-mix(in oklab, white 6%, transparent);
+  --cta-border-a: color-mix(in oklab, var(--accent) 90%, white 10%);
+  --cta-border-b: color-mix(in oklab, var(--ambient-2) 80%, white 20%);
+
+  --accent: #ff2d95;
+  --accent2: #00f5ff;
+  --info: #00f5ff;
+  --success: #4ade80;
+  --warning: #f59e0b;
+  --ring: rgb(255 45 149 / 48%);
+  --accent-dark: color-mix(in oklab, var(--accent) 85%, black 15%);
+  --accent-soft: color-mix(in oklab, var(--accent) 18%, transparent);
+  --nav-underline-muted: color-mix(in oklab, var(--fg) 50%, transparent);
+
+  --radius: 10px;
+
+  color: var(--fg);
+  background-color: var(--bg);
+  font-family: var(--font-sans);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+[data-home] h1,
+[data-home] h2,
+[data-home] h3,
+[data-home] h4 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+[data-home] :focus-visible {
+  outline: none;
+}
+
+[data-home] a {
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+html[data-theme="light"] [data-home] {
+  --bg: #f2f5fa;
+  --fg: #0f1826;
+  --muted: #43556f;
+  --surface: rgb(255 255 255 / 86%);
+  --surface-solid: #ffffff;
+  --border: rgb(15 23 42 / 16%);
+  --glass-highlight: rgb(255 255 255 / 34%);
+  --glass-shadow-color: rgb(15 23 42 / 12%);
+  --glass-nav-bg: rgb(255 255 255 / 82%);
+  --glass-nav-bg-fallback: color-mix(in oklab, white 86%, var(--bg) 14%);
+  --glass-nav-border: rgb(15 23 42 / 12%);
+  --glass-nav-shadow: 0 8px 30px rgb(0 0 0 / 12%);
+  --ambient-1: rgb(255 45 149 / 12%);
+  --ambient-2: rgb(0 190 210 / 12%);
+  --ambient-3: rgb(29 44 64 / 12%);
+  --mesh-glow-c: color-mix(in oklab, white 6%, transparent);
+  --info: #007f91;
+  --ring: rgb(255 45 149 / 40%);
+  --nav-underline-muted: color-mix(in oklab, var(--fg) 50%, transparent);
+}

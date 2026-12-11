@@ -1,0 +1,34 @@
+---
+import { Info, Lightbulb, TriangleAlert, CircleCheck } from '@lucide/astro';
+
+const { variant = 'info', title, icon = true, class: className = '', ...rest } = Astro.props;
+
+const hasIcon = Astro.slots.has('icon');
+
+const DefaultIcon =
+  variant === 'warning'
+    ? TriangleAlert
+    : variant === 'tip'
+      ? Lightbulb
+      : variant === 'success'
+        ? CircleCheck
+        : Info;
+
+const showIcon = icon || hasIcon;
+---
+
+<div class={`mg-callout ${className}`.trim()} data-variant={variant} {...rest}>
+  <div class="flex items-start gap-3">
+    {showIcon && (
+      <div class="mg-callout__icon" aria-hidden="true">
+        {hasIcon ? <slot name="icon" /> : <DefaultIcon size={18} />}
+      </div>
+    )}
+    <div class="min-w-0">
+      {title && <p class="mg-callout__title mb-1 text-sm font-semibold">{title}</p>}
+      <div class="mg-callout__content text-sm">
+        <slot />
+      </div>
+    </div>
+  </div>
+</div>

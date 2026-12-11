@@ -1,0 +1,65 @@
+{
+  "serverIp": "Minecraft-Gilde.de",
+  "warning": "Unwissenheit über die Regeln schützt nicht vor Konsequenzen und kann zum Bann führen.",
+  "minecraft": {
+    "title": "Serverregeln",
+    "items": [
+      {
+        "title": "Respekt und Fairness",
+        "html": "Behandle andere respektvoll, freundlich und fair. Diskriminierung, Beleidigungen und gezielte Provokationen sind nicht erlaubt."
+      },
+      {
+        "title": "Keine Beeinträchtigung anderer Spieler",
+        "html": "Du darfst frei spielen, solange du andere nicht direkt oder indirekt beeinträchtigst. Dass PvP außerhalb deines eigenen Claims und in den Farmwelten technisch möglich ist, bedeutet nicht, dass du andere grundlos oder gezielt belästigen darfst. Zu Beeinträchtigungen zählen z. B. Zerstörung, Diebstahl, Umweltzerstörung in der Hauptwelt, Fallen, absichtliches Töten, Portal-Traps oder andere Handlungen, die Spielern ohne deren Zustimmung schaden."
+      },
+      {
+        "title": "Verbot von Griefing",
+        "html": "Griefing ist verboten. Dazu gehört die Zerstörung oder Veränderung von Bauwerken anderer Spieler sowie die Sabotage von Eigentum wie Haustieren oder Farmen."
+      },
+      {
+        "title": "Ressourcenabbau in Farmwelten",
+        "html": "Größerer oder gezielter Ressourcenabbau ist ausschließlich in den dafür vorgesehenen Farmwelten erlaubt. Kleinere Anpassungen für Bauprojekte in der Hauptwelt bleiben erlaubt, solange sie die Umgebung nicht beeinträchtigen. Verstöße können zum Verlust der gesammelten Materialien führen."
+      },
+      {
+        "title": "Kommunikation ohne Spam oder Werbung",
+        "html": "Spam, Caps Lock, Eigenwerbung, Affiliate-Links und Fremdwerbung sind in allen Kanälen untersagt. Das gilt auch für private Nachrichten. <br/><b>Hinweis:</b> Private Nachrichten unterliegen denselben Regeln wie der öffentliche Chat und können vom Serverteam zur Überprüfung von Regelverstößen eingesehen werden."
+      },
+      {
+        "title": "Keine persönlichen Daten",
+        "html": "Das Teilen personenbezogener oder sensibler Daten ist verboten. Das gilt auch für Screenshots mit vertraulichen Informationen."
+      },
+      {
+        "title": "Anstößige Inhalte, Namen und Darstellungen",
+        "html": "Anstößige, provozierende, diskriminierende, extremistische, sexuell unangemessene oder gewaltverherrlichende Inhalte sind auf dem Server nicht erlaubt. Das gilt für Bauwerke, Schilder, Bücher, Kartenbilder, Banner, Itemnamen, Haustiernamen, Skins, Benutzernamen, Nicknames und Chatnachrichten.<br/><br/>Verboten sind insbesondere Inhalte mit Bezug zu realen Katastrophen, Anschlägen, Terrorismus, Nationalsozialismus, Extremismus, Rassismus, sexuellen Darstellungen, Tierquälerei oder gezielter Provokation."
+      },
+      {
+        "title": "Mods, Hacks und externe Automatisierung",
+        "html": "Performance-, Darstellungs- und Komfort-Mods sind erlaubt, solange sie dir keinen unfairen Gameplay-Vorteil verschaffen. Hacks und unfaire Mods wie X-Ray, Auto-Aim oder Scaffold sind verboten. Das gilt auch für externe Automatisierungshilfen wie Auto-Klicker, Makro-Skripte oder Rapid-Fire-Tasten."
+      },
+      {
+        "title": "AFK-Farmen",
+        "html": "AFK-Farmen sind grundsätzlich erlaubt, solange sie den Server nicht merklich beeinträchtigen. Auto-Klicker, Makros und andere externe Automatisierungen bleiben auch innerhalb solcher Farmen verboten. Wenn eine Farm den Server merklich belastet, kann das Serverteam eingreifen und verlangen, dass sie deaktiviert oder angepasst wird."
+      },
+      {
+        "title": "Faires Handeln",
+        "html": "Betrug oder unfaire Praktiken im Ingame-Handel sind verboten. Handel soll transparent und vertrauensvoll ablaufen."
+      },
+      {
+        "title": "Verbot von Bugs und Exploits",
+        "html": "Das Ausnutzen von Bugs oder Exploits, um sich spielerische Vorteile zu verschaffen, ist strengstens untersagt. Gefundene Bugs oder mögliche Exploits sind dem Serverteam zu melden und dürfen nicht weitergegeben oder ausgenutzt werden."
+      },
+      {
+        "title": "Weisungsrecht der Admins und Moderatoren",
+        "html": "Admins und Moderatoren haben das Weisungsrecht, um einen geordneten und respektvollen Ablauf auf dem Server sicherzustellen. Ihren Anweisungen ist Folge zu leisten. Das Vortäuschen einer Zugehörigkeit zum Serverteam, z. B. durch Namen, Skins, Aussagen oder Schilder, ist nicht erlaubt. Wiederholte Missachtung oder endlose Diskussionen über getroffene Entscheidungen können zu Verwarnungen oder Sanktionen führen."
+      },
+      {
+        "title": "Redstone-Maschinen",
+        "html": "Redstone-Maschinen sind grundsätzlich erlaubt. Du bist dafür verantwortlich, dass deine Anlagen den Server nicht merklich beeinträchtigen und bei Bedarf vollständig abgeschaltet werden können. Lag-Maschinen sowie Konstruktionen, die absichtlich Server-Lags oder andere Störungen verursachen, sind verboten. Wenn eine Anlage den Server z. B. durch viele Entities, Hopper, Minecarts, Boote oder ähnliche Mechaniken merklich belastet, kann das Serverteam verlangen, dass sie deaktiviert oder angepasst wird."
+      },
+      {
+        "title": "Konsequenzen bei Regelverstößen",
+        "html": "Regelverstöße werden je nach Schwere sanktioniert. Mögliche Konsequenzen sind Verwarnungen, temporäre Banns, der Verlust unrechtmäßig erlangter Gegenstände oder ein permanenter Bann. Das Serverteam kann regelwidrige Inhalte entfernen, umbenennen oder sperren lassen. Das Umgehen von Strafen, z. B. durch Zweitaccounts, Namenswechsel, VPNs oder andere Umgehungsversuche, kann zu strengeren Sanktionen führen."
+      }
+    ]
+  }
+}

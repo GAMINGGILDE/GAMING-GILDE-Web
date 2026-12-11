@@ -1,21 +1,26 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import HomePage from "../../components/home/HomePage.astro";
+import { HOME_ANCHORS } from "../../lib/home/anchors";
+import { getHomeGallery } from "../../lib/home/gallery";
+import { minecraftGilde } from "../../config/minecraftGilde";
+import "../../styles/minecraft-home.css";
+
+const galleryImages = await getHomeGallery();
+const serverIp = minecraftGilde.serverIp;
 ---
 
 <BaseLayout
-  title="Minecraft | GAMING GILDE"
-  description="Alle Informationen zur Minecraft Gilde und unserem Minecraft-Projekt."
+  title="Minecraft Gilde - Deutscher Minecraft-Java-Server für Vanilla-SMP"
+  description={`Die Minecraft Gilde ist ein deutschsprachiger Minecraft-Java-Server für Vanilla-SMP, Survival und Freebuild – mit dauerhafter Langzeitwelt ohne Reset und ohne Pay2Win. IP: ${serverIp}`}
 >
-  <section class="mx-auto mt-40 max-w-[1280px] px-5 text-white md:px-10 xl:px-0">
-    <h1 class="text-3xl font-semibold uppercase tracking-widest lg:text-6xl">Minecraft</h1>
-    <p class="mt-6 max-w-3xl font-light">
-      Die Minecraft Gilde macht derzeit Pause. Informationen zu Hintergründen und Zukunft findest du
-      in unserem <a
-        class="text-primary hover:underline"
-        href="https://discord.com/channels/1219625244906754093/1219651063968174110/1577413174234456256"
-        target="_blank"
-        rel="noopener noreferrer">Discord</a
-      >.
-    </p>
-  </section>
+  <HomePage anchorItems={HOME_ANCHORS} galleryImages={galleryImages} />
 </BaseLayout>
+
+<script>
+  import { initHomeApp } from "../../scripts/app-home";
+  import { initPageMotion } from "../../scripts/app/motion";
+
+  initHomeApp();
+  initPageMotion();
+</script>

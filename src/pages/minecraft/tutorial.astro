@@ -1,13 +1,251 @@
 ---
+import { getCollection, render } from "astro:content";
+import {
+  ArrowRight,
+  Download,
+  Hammer,
+  Map,
+  Shield,
+  UserRound,
+  Vote,
+  Wand,
+} from "@lucide/astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import Button from "../../components/ui/Button.astro";
+import Callout from "../../components/ui/Callout.astro";
+import TutorialRoleCards from "../../components/tutorial/TutorialRoleCards.astro";
+import { site } from "../../lib/site";
+import {
+  isTutorialExternalTarget,
+  resolveTutorialLink,
+  tutorialFinalCallout,
+  tutorialHeaderActions,
+  tutorialHeaderIntro,
+  tutorialHowTo,
+  tutorialQuickstart,
+  tutorialQuickstartActions,
+  tutorialQuickstartCallout,
+} from "../../data/tutorial";
+import { minecraftGilde } from "../../config/minecraftGilde";
+import "../../styles/minecraft-home.css";
+
+const SECTION_ICONS = {
+  Wand,
+  Shield,
+  Hammer,
+  UserRound,
+  Map,
+  Vote,
+} as const;
+
+const ACTION_ICONS = {
+  ArrowRight,
+  Shield,
+  Hammer,
+  Map,
+  Vote,
+} as const;
+
+const QUICKSTART_COMMANDS = ["/sethome <name>", "/home <name>", "/farmwelt", "/rtp"] as const;
+const QUICKSTART_COMMAND_PATTERN = new RegExp(
+  `(${QUICKSTART_COMMANDS.map((command) => command.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})`,
+);
+const isQuickstartCommand = (part: string): boolean =>
+  QUICKSTART_COMMANDS.includes(part as (typeof QUICKSTART_COMMANDS)[number]);
+const formatQuickstartText = (text: string) => text.split(QUICKSTART_COMMAND_PATTERN);
+
+const sectionEntries = (await getCollection("tutorial")).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+const sections = await Promise.all(
+  sectionEntries.map(async (entry) => {
+    const { Content } = await render(entry);
+    return { ...entry.data, id: entry.id.replace(/\.md$/, ""), Content };
+  }),
+);
+
+const howToLd = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "@id": `${new URL(Astro.url.pathname, site.url).toString()}#howto`,
+  name: tutorialHowTo.name,
+  description: tutorialHowTo.description,
+  step: tutorialHowTo.steps.map((step, index) => ({
+    "@type": "HowToStep",
+    position: index + 1,
+    name: step.name,
+    text: step.text,
+    ...(step.target
+      ? {
+          url: isTutorialExternalTarget(step.target)
+            ? resolveTutorialLink(step.target)
+            : new URL(resolveTutorialLink(step.target), site.url).toString(),
+        }
+      : {}),
+  })),
+});
 ---
 
 <BaseLayout
-  title="Minecraft-Tutorial | GAMING GILDE"
-  description="Tutorials und hilfreiche Anleitungen für die Minecraft Gilde."
+  title="Minecraft Gilde - Tutorial & Einstieg"
+  description="Starte auf der Minecraft Gilde: Mit Minecraft Java Edition beitreten, einen Bauplatz per /rtp finden, Homes setzen, Claims erstellen und Farmwelten nutzen."
 >
-  <section class="mx-auto mt-40 max-w-[1280px] px-5 text-white md:px-10 xl:px-0">
-    <h1 class="text-3xl font-semibold uppercase tracking-widest lg:text-6xl">Tutorial</h1>
-    <p class="mt-6 max-w-3xl font-light">Die Minecraft-Tutorials werden hier zusammengestellt.</p>
-  </section>
+  <script is:inline type="application/ld+json" set:html={howToLd} />
+
+  <div data-home class="min-h-dvh">
+    <header class="mg-container pt-40 pb-6">
+      <h1 class="text-3xl font-semibold tracking-tight" data-motion="reveal">
+        {tutorialHeaderIntro.title}
+      </h1>
+      <p class="text-muted mt-2 max-w-3xl" data-motion="reveal" data-motion-delay="70">
+        {tutorialHeaderIntro.subtitle}
+      </p>
+      <div class="mt-6 flex flex-wrap gap-3" data-motion="reveal" data-motion-delay="120">
+        <Button
+          variant="primary"
+          class="gap-2"
+          data-copy-ip={minecraftGilde.serverIp}
+          aria-live="polite"
+        >
+          <Download size={18} /> <span data-copy-ip-label>Jetzt Spielen</span>
+        </Button>
+        {tutorialHeaderActions.map((action) => {
+          const Icon = action.icon ? ACTION_ICONS[action.icon] : null;
+          return (
+            <Button
+              href={resolveTutorialLink(action.target)}
+              external={isTutorialExternalTarget(action.target)}
+              variant={action.variant}
+              class="gap-2"
+            >
+              {action.label}
+              {Icon && <Icon size={18} />}
+            </Button>
+          );
+        })}
+      </div>
+    </header>
+
+    <section class="mg-container pb-16">
+      <section class="mg-tutorial-quickstart" data-motion="reveal">
+        <h2 class="text-xl font-semibold tracking-tight">{tutorialQuickstart.title}</h2>
+        <p class="text-muted mt-2 text-sm">{tutorialQuickstart.subtitle}</p>
+        <Callout
+          variant={tutorialQuickstartCallout.variant}
+          title={tutorialQuickstartCallout.title}
+          class="mt-4"
+        >
+          <p>{tutorialQuickstartCallout.text}</p>
+        </Callout>
+
+        <ol class="mg-tutorial-quickstart__steps mt-4 list-decimal space-y-2 pl-5 text-sm">
+          {tutorialQuickstart.steps.map((step) => (
+            <li>
+              <span class="text-fg/90 font-medium">{step.title}</span>:{" "}
+              {formatQuickstartText(step.text).map((part) =>
+                isQuickstartCommand(part) ? <code>{part}</code> : part,
+              )}
+            </li>
+          ))}
+        </ol>
+
+        <div class="mt-5 flex flex-wrap gap-2">
+          {tutorialQuickstartActions.map((action) => {
+            const Icon = action.icon ? ACTION_ICONS[action.icon] : null;
+            return (
+              <Button
+                href={resolveTutorialLink(action.target)}
+                external={isTutorialExternalTarget(action.target)}
+                variant={action.variant}
+                class="gap-2"
+              >
+                {Icon && <Icon size={18} />}
+                {action.label}
+              </Button>
+            );
+          })}
+        </div>
+      </section>
+
+      <div class="mt-6 space-y-3" data-motion-stagger="55">
+        {sections.map((section) => {
+          const SectionIcon = SECTION_ICONS[section.icon];
+          return (
+            <details
+              id={section.id}
+              class="mg-accordion scroll-mt-40"
+              open={section.open}
+              data-motion="reveal"
+            >
+              <summary class="flex items-center justify-between gap-3">
+                <span class="inline-flex items-center gap-2 text-sm font-semibold">
+                  <SectionIcon size={18} /> {section.title}
+                </span>
+                <span class="text-muted text-xs">{section.meta}</span>
+              </summary>
+
+              <div class="mg-prose mt-4">
+                <section.Content />
+                {section.order === 5 ? <TutorialRoleCards /> : null}
+              </div>
+
+              {section.actions?.length ? (
+                <div class="mt-3 flex flex-wrap gap-2">
+                  {section.actions.map((action) => {
+                    const ActionIcon = action.icon ? ACTION_ICONS[action.icon] : null;
+                    return (
+                      <Button
+                        href={resolveTutorialLink(action.target)}
+                        external={isTutorialExternalTarget(action.target)}
+                        variant={action.variant}
+                        class="gap-2"
+                      >
+                        {ActionIcon && <ActionIcon size={18} />}
+                        {action.label}
+                      </Button>
+                    );
+                  })}
+                </div>
+              ) : null}
+            </details>
+          );
+        })}
+
+        <Callout
+          variant={tutorialFinalCallout.variant}
+          title={tutorialFinalCallout.title}
+          data-motion="reveal"
+        >
+          <p>{tutorialFinalCallout.text}</p>
+        </Callout>
+      </div>
+    </section>
+  </div>
+
+  <script is:inline>
+    document.querySelectorAll("[data-copy-ip]").forEach((button) => {
+      button.addEventListener("click", async () => {
+        const label = button.querySelector("[data-copy-ip-label]");
+        if (!(label instanceof HTMLElement)) return;
+        const originalText = label.textContent;
+        try {
+          await navigator.clipboard.writeText(button.getAttribute("data-copy-ip") ?? "");
+          label.textContent = "IP kopiert!";
+          window.setTimeout(() => {
+            label.textContent = originalText;
+          }, 1800);
+        } catch {
+          label.textContent = "Kopieren nicht möglich";
+        }
+      });
+    });
+
+    const openSectionFromHash = () => {
+      const section = document.getElementById(window.location.hash.slice(1));
+      if (section instanceof HTMLDetailsElement) section.open = true;
+    };
+
+    openSectionFromHash();
+    window.addEventListener("hashchange", openSectionFromHash);
+  </script>
 </BaseLayout>

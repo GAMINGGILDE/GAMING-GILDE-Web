@@ -54,12 +54,18 @@
           <details id="minecraft-menu" class="minecraft-menu">
             <summary
               class="block cursor-pointer list-none py-2 px-3 text-primary rounded-sm hover:bg-transparent md:border-0 hover:text-primaryHover p-0 bg-transparent"
-              onclick="window.location.href='/minecraft/'"
               >MINECRAFT</summary
             >
             <ul
               class="mt-2 min-w-44 rounded-lg bg-neutral-900/95 p-2 shadow-lg lg:absolute lg:left-1/2 lg:top-full lg:mt-3 lg:-translate-x-1/2"
             >
+              <li>
+                <a
+                  href="/minecraft/"
+                  class="block rounded px-3 py-2 text-primary hover:bg-primary/10 hover:text-primaryHover"
+                  >Gilde</a
+                >
+              </li>
               <li>
                 <a
                   href="/minecraft/tutorial/"
@@ -178,12 +184,6 @@
 
         minecraftMenuItem?.addEventListener("mouseenter", openOnDesktop);
         minecraftMenuItem?.addEventListener("mouseleave", closeOnDesktop);
-        minecraftMenu.querySelector("summary")?.addEventListener("click", (event) => {
-          if (window.matchMedia("(min-width: 1024px)").matches) {
-            event.preventDefault();
-            window.location.href = "/minecraft/";
-          }
-        });
       }
 
       window.addEventListener("scroll", updateNavbarState, { passive: true });

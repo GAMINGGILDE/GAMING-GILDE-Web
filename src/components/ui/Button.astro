@@ -1,0 +1,110 @@
+---
+import { hrefFor, isExternalHref } from '../../lib/links';
+
+export type ButtonVariant = 'primary' | 'secondary' | 'ghost';
+export type ButtonSize = 'sm' | 'md';
+
+export interface Props {
+  href?: string;
+  external?: boolean;
+  variant?: ButtonVariant;
+  size?: ButtonSize;
+  disabled?: boolean;
+  loading?: boolean;
+  ariaLabel?: string;
+  class?: string;
+  type?: 'button' | 'submit' | 'reset';
+}
+
+const {
+  href,
+  external = false,
+  variant = 'secondary',
+  size = 'md',
+  disabled = false,
+  loading = false,
+  ariaLabel,
+  class: className = '',
+  type = 'button',
+  ...rest
+} = Astro.props as Props & Record<string, unknown>;
+
+const resolvedHref = href ? hrefFor(href) : undefined;
+const resolvedExternal = external || (href ? isExternalHref(href) : false);
+const isUnavailable = disabled || loading;
+
+const base = 'mg-btn';
+
+const sizes: Record<ButtonSize, string> = {
+  sm: 'mg-btn--sm',
+  md: 'mg-btn--md',
+};
+
+// Semantik: primary = Hauptaktion, secondary = gleichwertige Alternative, ghost = unaufdringliche Nebenaktion.
+const variants: Record<ButtonVariant, string> = {
+  primary: 'mg-btn--primary',
+  secondary: 'mg-btn--secondary',
+  ghost: 'mg-btn--ghost',
+};
+
+const stateClasses = isUnavailable ? 'opacity-60 cursor-not-allowed pointer-events-none' : '';
+const classes = `${base} ${sizes[size]} ${variants[variant]} ${stateClasses} ${className}`.trim();
+
+const sharedAttrs = {
+  ...(ariaLabel ? { 'aria-label': ariaLabel } : {}),
+  ...(loading ? { 'aria-busy': true } : {}),
+  ...rest,
+};
+
+const linkAttrs = {
+  ...sharedAttrs,
+  href: resolvedHref,
+  ...(resolvedExternal ? { target: '_blank', rel: 'noopener noreferrer' } : {}),
+};
+
+const disabledLinkAttrs = {
+  ...sharedAttrs,
+  'aria-disabled': true,
+  tabindex: -1,
+};
+
+const buttonAttrs = {
+  ...sharedAttrs,
+  type,
+  ...(isUnavailable ? { disabled: true } : {}),
+};
+---
+
+{href ? (
+  isUnavailable ? (
+    <span class={classes} {...disabledLinkAttrs}>
+      {loading ? (
+        <span
+          class="inline-block h-4 w-4 animate-spin rounded-full border-2 border-current border-r-transparent"
+          aria-hidden="true"
+        />
+      ) : null}
+      <slot />
+    </span>
+  ) : (
+    <a class={classes} {...linkAttrs}>
+      {loading ? (
+        <span
+          class="inline-block h-4 w-4 animate-spin rounded-full border-2 border-current border-r-transparent"
+          aria-hidden="true"
+        />
+      ) : null}
+      <slot />
+    </a>
+  )
+) : (
+  <button class={classes} {...buttonAttrs}>
+    {loading ? (
+      <span
+        class="inline-block h-4 w-4 animate-spin rounded-full border-2 border-current border-r-transparent"
+        aria-hidden="true"
+      />
+    ) : null}
+    <slot />
+  </button>
+)}
