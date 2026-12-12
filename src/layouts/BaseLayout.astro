@@ -3,6 +3,7 @@ import Navbar from "../components/Navbar.astro";
 import Footer from "../components/Footer/Footer.astro";
 import { buildDefaultJsonLdGraph } from "../lib/jsonld";
 import { site } from "../lib/site";
+import { canonicalFor } from "../config/site";
 import "../styles/globals.css";
 
 interface Props {
@@ -16,7 +17,7 @@ const title = Astro.props.title ?? site.name;
 const description = Astro.props.description ?? site.description;
 const image = Astro.props.image ?? site.socialImagePath;
 const noindex = Astro.props.noindex ?? false;
-const canonicalUrl = new URL(Astro.url.pathname, site.url).toString();
+const canonicalUrl = canonicalFor(Astro.url.pathname);
 const socialImageUrl = new URL(image, site.url).toString();
 const jsonLd = noindex
   ? undefined
@@ -35,8 +36,14 @@ const jsonLd = noindex
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
-    <meta name="robots" content={noindex ? "noindex, nofollow" : "index, follow"} />
-    <meta name="googlebot" content={noindex ? "noindex, nofollow" : "index, follow"} />
+    <meta
+      name="robots"
+      content={`${noindex ? "noindex, follow" : "index, follow"}, max-image-preview:large`}
+    />
+    <meta
+      name="googlebot"
+      content={`${noindex ? "noindex, follow" : "index, follow"}, max-image-preview:large`}
+    />
     <meta name="theme-color" content="#111827" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={site.name} />
@@ -48,15 +55,27 @@ const jsonLd = noindex
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="2337" />
     <meta property="og:image:height" content="1629" />
-    <meta property="og:image:alt" content={`${site.name} – deutsche Gaming-Community`} />
+    <meta
+      property="og:image:alt"
+      content={`Logo der ${site.name}, einer deutschsprachigen Gaming-Community`}
+    />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={socialImageUrl} />
-    <meta name="twitter:image:alt" content={`${site.name} – deutsche Gaming-Community`} />
-    <link rel="canonical" href={canonicalUrl} />
-    <link rel="alternate" hreflang="de" href={canonicalUrl} />
-    <link rel="alternate" hreflang="x-default" href={canonicalUrl} />
+    <meta
+      name="twitter:image:alt"
+      content={`Logo der ${site.name}, einer deutschsprachigen Gaming-Community`}
+    />
+    {
+      !noindex && (
+        <>
+          <link rel="canonical" href={canonicalUrl} />
+          <link rel="alternate" hreflang="de" href={canonicalUrl} />
+          <link rel="alternate" hreflang="x-default" href={canonicalUrl} />
+        </>
+      )
+    }
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <title>{title}</title>
     {jsonLd && <script is:inline id="ld-default" type="application/ld+json" set:html={jsonLd} />}

@@ -5,15 +5,15 @@ import GamingGildeLogo from "../../../assets/logo.svg";
 ---
 
 <div class="container pb-10 m-auto">
-  <div class="card-background-primary card-inner-primary mt-44 overflow-visible">
+  <div class="card-background home-gameservers-cta card-inner-primary mt-44 overflow-visible">
     <div class="card-inner card-inner--home-gameserver text-white overflow-visible">
       <div class="grid grid-cols-12">
-        <div class="col-span-12 hidden lg:block lg:col-span-6 pb-1 h-72">
+        <div class="col-span-12 hidden lg:flex lg:col-span-6 h-72 items-center justify-center py-8">
           <Image
             src={GamingGildeLogo}
             alt="Gaming Gilde"
             width="1000"
-            class="w-[85%] h-108 px-7 relative bottom-32"
+            class="h-full w-[85%] px-7"
             style="object-fit: contain"
             loading="lazy"
           />
@@ -31,11 +31,11 @@ import GamingGildeLogo from "../../../assets/logo.svg";
             mit anderen bauen, erkunden und langfristige Projekte umsetzen kannst.
             */}
           </p>
-          <a class="text-yellow-400 hover:text-yellow-300 hover:underline" href="/gameserver/">
+          <a class="text-[#ff2d95] hover:underline" href="/gameserver/">
             Mehr erfahren
           </a>
         </div>
-        <div class="col-span-12 block lg:hidden mt-3 -mb-8 px-4 pb-0 sm:-mb-10">
+        <div class="col-span-12 block lg:hidden mt-3 px-4 py-6">
           <Image
             src={MinecraftGildeLogo}
             alt="Minecraft Gilde"

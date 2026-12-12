@@ -1,25 +1,34 @@
 # GAMING GILDE
 
-> GAMING GILDE ist eine deutschsprachige Gaming-Community für gemeinsames Spielen, Austausch auf Discord, Community-Events und eigene Gameserver.
+> Die GAMING GILDE ist eine deutschsprachige Gaming-Community für gemeinsames Spielen, Austausch auf Discord, Community-Events und Gameserver.
 
-Die zentrale Anlaufstelle der Community ist der Discord-Server. Zum Gameserver-Angebot gehören derzeit die Minecraft Gilde als Vanilla-SMP-Langzeitserver sowie Server für Valheim Plus und 7 Days to Die. Inhalte der Website sind auf Deutsch verfasst.
+Die Website wird auf Deutsch betrieben. Verfügbarkeiten und Serverstatus können sich ändern; maßgeblich sind die aktuellen Angaben auf den jeweiligen Seiten und im Discord.
 
 ## Zentrale Seiten
 
 - [Startseite](https://gaming-gilde.org/): Überblick über Community, Discord und Angebote
-- [Gameserver](https://gaming-gilde.org/gameserver/): Aktuelle Server, Spielbeschreibungen und Verbindungsinformationen
-- [Events](https://gaming-gilde.org/event/): Informationen zu aktuellen Community-Events
-- [Geschichte](https://gaming-gilde.org/geschichte/): Entwicklung der Community und Zusammenschluss zur GAMING GILDE
+- [Gameserver](https://gaming-gilde.org/gameserver/): Informationen zu Valheim Plus, 7 Days to Die und Minecraft
+- [Minecraft Gilde](https://gaming-gilde.org/minecraft/): Minecraft-Java-Server, Vanilla-SMP, Survival und Freebuild
+- [Minecraft-Tutorial](https://gaming-gilde.org/minecraft/tutorial/): Einstieg, Serverbeitritt, Bauplatz, Homes, Claims und Farmwelten
+- [Minecraft-Regeln](https://gaming-gilde.org/minecraft/regeln/): Regeln für faires Spielen und die Nutzung des Servers
+- [Minecraft-Statistiken](https://gaming-gilde.org/minecraft/statistiken/): Verfügbarkeit von Spieler- und Serverstatistiken
+- [Minecraft-Voten](https://gaming-gilde.org/minecraft/voten/): Informationen zu Vote-Links
+- [Events](https://gaming-gilde.org/event/): Vergangene Community-Events und Hinweise auf aktuelle Termine
+- [Geschichte](https://gaming-gilde.org/geschichte/): Entwicklung der Community
 
-## Offizielle Profile
+## Offizielle Community-Kanäle
 
-- [Discord](https://discord.gaming-gilde.org): Zentraler Community-Treffpunkt
-- [YouTube](https://www.youtube.com/@Gaming-Gilde): Offizieller Videokanal
+- [Discord](https://discord.gaming-gilde.org): Zentraler Treffpunkt und Anlaufstelle für aktuelle Hinweise
+- [YouTube](https://www.youtube.com/@Gaming-Gilde): Videos und Aufzeichnungen
 - [Twitch](https://www.twitch.tv/gaming_gilde): Offizieller Twitch-Kanal
 - [TikTok](https://www.tiktok.com/@gaminggilde): Offizielles TikTok-Profil
 
-## Weitere Informationen
+## Rechtliches
 
 - [Impressum](https://gaming-gilde.org/impressum/): Anbieter- und Kontaktinformationen
 - [Datenschutz](https://gaming-gilde.org/datenschutz/): Informationen zur Datenverarbeitung
-- [Sitemap](https://gaming-gilde.org/sitemap-index.xml): Übersicht der indexierbaren Seiten
+
+## Technische Übersichten
+
+- [Sitemap](https://gaming-gilde.org/sitemap-index.xml): Sitemap-Index der Website
+- [Robots](https://gaming-gilde.org/robots.txt): Crawling-Hinweise

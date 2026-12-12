@@ -1,9 +1,10 @@
 import { site } from "@/lib/site";
+import { canonicalFor } from "@/config/site";
 
 type JsonLd = Record<string, unknown>;
 
 const absUrl = (pathOrUrl: string) =>
-  pathOrUrl.startsWith("http") ? pathOrUrl : `${site.url}${pathOrUrl}`;
+  pathOrUrl.startsWith("http") ? pathOrUrl : canonicalFor(pathOrUrl);
 
 //Organization JSON-LD (für Brand/Publisher).
 export function buildOrganizationJsonLd(): JsonLd {
@@ -15,7 +16,7 @@ export function buildOrganizationJsonLd(): JsonLd {
     description: site.description,
     logo: {
       "@type": "ImageObject",
-      url: "https://gaming-gilde.org/logo.svg",
+      url: absUrl(site.logoPath),
       width: 394,
       height: 380,
     },
@@ -49,6 +50,7 @@ export function buildWebSiteJsonLd(): JsonLd {
     "@id": `${site.url}/#website`,
     url: site.url,
     name: site.name,
+    description: site.description,
     inLanguage: site.locale,
     publisher: { "@id": `${site.url}/#organization` },
   };
@@ -60,7 +62,7 @@ export function buildWebPageJsonLd(args: {
   title: string;
   description?: string;
 }): JsonLd {
-  const url = absUrl(args.path);
+  const url = canonicalFor(args.path);
   return {
     "@type": "WebPage",
     "@id": `${url}#webpage`,
@@ -69,6 +71,11 @@ export function buildWebPageJsonLd(args: {
     description: args.description ?? site.description,
     isPartOf: { "@id": `${site.url}/#website` },
     inLanguage: site.locale,
+    primaryImageOfPage: {
+      "@type": "ImageObject",
+      url: absUrl(site.socialImagePath),
+    },
+    ...(args.path !== "/" ? { breadcrumb: { "@id": `${url}#breadcrumb` } } : {}),
   };
 }
 
@@ -78,6 +85,7 @@ export function buildBreadcrumbJsonLd(args: {
 }): JsonLd {
   return {
     "@type": "BreadcrumbList",
+    "@id": `${absUrl(args.items.at(-1)?.path ?? "/")}#breadcrumb`,
     itemListElement: args.items.map((it, index) => ({
       "@type": "ListItem",
       position: index + 1,

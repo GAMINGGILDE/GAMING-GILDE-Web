@@ -136,8 +136,17 @@ body {
 
 .card-background {
   background-color: rgba(255, 255, 255, 0.1);
+  background-image: linear-gradient(135deg, rgba(255, 45, 149, 0.16), rgba(0, 245, 255, 0.16));
   box-shadow: inset 0px 0px 0px 1px rgba(255, 255, 255, 0.1);
   border-radius: 15px;
+}
+
+.card-background.home-about-card {
+  background-image: linear-gradient(135deg, rgba(255, 45, 149, 0.12), rgba(0, 245, 255, 0.12));
+}
+
+.card-background.home-gameservers-cta {
+  background-image: linear-gradient(135deg, rgba(255, 45, 149, 0.12), rgba(0, 245, 255, 0.12));
 }
 
 .card-background:hover {
@@ -181,11 +190,21 @@ body {
   z-index: 99 !important;
 }
 
+.card-background.home-gameservers-cta.card-inner-primary:hover {
+  box-shadow: inset 0px 0px 0px 1px rgba(255, 44, 148, 1);
+}
+
 .card-inner {
   box-shadow: inset 0px 0px 0px 1px rgba(255, 255, 255, 0.1);
   border-radius: 15px;
   background-image: linear-gradient(0deg, rgba(0, 0, 0, 0.8) 1%, rgba(12, 12, 12, 0.1) 100%);
   background-color: transparent;
+}
+
+.card-inner.card-inner--home-gameserver {
+  background-image:
+    linear-gradient(135deg, rgba(255, 45, 149, 0.12), rgba(0, 245, 255, 0.12)),
+    linear-gradient(0deg, rgba(0, 0, 0, 0.8) 1%, rgba(12, 12, 12, 0.1) 100%);
 }
 
 .card-inner--blue {
@@ -203,9 +222,9 @@ body {
   box-shadow: inset 0px 0px 0px 1px rgba(255, 210, 50, 0.25);
   border-radius: 15px;
   background-image: linear-gradient(
-    0deg,
-    rgba(180, 130, 0, 0.18) 1%,
-    rgba(255, 210, 50, 0.08) 100%
+    135deg,
+    rgba(255, 210, 50, 0.2) 1%,
+    rgba(180, 130, 0, 0.18) 100%
   ) !important;
   background-color: transparent;
 }
@@ -215,7 +234,7 @@ body {
 }
 
 .card-inner.card-inner--home-gameserver:hover {
-  box-shadow: inset 0px 0px 0px 1.5px rgba(255, 210, 50, 0.85);
+  box-shadow: inset 0px 0px 0px 1px rgba(255, 44, 148, 1);
 }
 
 .card-inner:hover {
@@ -233,9 +252,9 @@ body {
   box-shadow: inset 0px 0px 0px 1px rgba(255, 45, 149, 0.22);
   border-radius: 15px;
   background-image: linear-gradient(
-    0deg,
-    rgba(78, 10, 52, 0.24) 1%,
-    rgba(255, 45, 149, 0.1) 100%
+    135deg,
+    rgba(255, 45, 149, 0.24) 1%,
+    rgba(78, 10, 52, 0.2) 100%
   ) !important;
   background-color: transparent;
 }
