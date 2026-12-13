@@ -2,6 +2,9 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Header from "../components/Header/Header.astro";
 import GameServerCard from "../components/Card/GameServerCard.astro";
+import Button from "../components/ui/Button.astro";
+import { ArrowRight } from "@lucide/astro";
+import "../styles/minecraft-home.css";
 import SevenDays from "../assets/gameserver-7Days.webp";
 import ValheimImage from "../assets/gameserver-valheim.webp";
 import PreviewImage1 from "../assets/gameserver-bg-minecraft.webp";
@@ -27,7 +30,7 @@ const previews = [
   description="Entdecke die Gameserver der GAMING GILDE für Valheim Plus, 7 Days to Die und Minecraft. Aktuelle Verfügbarkeit und Serverinfos findest du hier."
 >
   <div>
-    <Header previews={previews} noText />
+    <Header previews={previews} noText noTextSpacing />
 
     <div
       id="gameserver-copy-alert"
@@ -37,7 +40,7 @@ const previews = [
       Die Adresse wurde in die Zwischenablage kopiert
     </div>
 
-    <div class="xl:px-0 px-5 md:px-10 mt-40 max-w-[1280px] mx-auto">
+    <div class="xl:px-0 px-5 md:px-10 mt-24 sm:mt-36 lg:mt-44 xl:mt-48 max-w-[1280px] mx-auto">
       <div class="relative block text-white">
         <div class="grid grid-cols-12 gap-x-0 lg:gap-x-10">
           <div class="col-span-12 lg:col-span-8">
@@ -51,19 +54,20 @@ const previews = [
           </div>
           <div class="col-span-12 lg:col-span-4">
             <p class="mt-8 font-light">
-              <strong>Nice, dass du uns gefunden hast!</strong>
+              <strong>Fragen & Community:</strong>
               <br />
-              Check mal ab, ob wir dein Vibe sind und ob du hier andocken willst. Wir warten schon
-              auf dich.
+              Bei Fragen rund um unsere Gameserver erreichst du die Community direkt auf Discord.
             </p>
 
-            <a
+            <Button
               href="https://discord.gaming-gilde.org"
-              target="_blank"
-              class="inline-block mt-7 py-2 px-3 text-white rounded-lg transition duration-300 md:border-0 p-0 bg-primary hover:bg-primaryHover"
+              external
+              variant="secondary"
+              class="mt-7 w-full justify-center gap-2 sm:w-auto"
+              style="--accent: #ff2d95; --accent2: #00f5ff; --surface-solid: #071522; --bg: #010b14; --border: rgb(255 255 255 / 16%); --fg: #f5f7fa; --ring: rgb(255 45 149 / 48%);"
             >
-              Discord beitreten
-            </a>
+              Discord <ArrowRight size={18} />
+            </Button>
           </div>
         </div>
       </div>

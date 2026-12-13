@@ -6,14 +6,11 @@ import {
   BadgeCheck,
   Book,
   ChartColumn,
-  Handshake,
   Map,
   Server,
 } from '@lucide/astro';
 
 const DYNMAP_URL = minecraftGilde.mapUrl;
-const ORGANIZATION_NAME = minecraftGilde.organization.name;
-const ORGANIZATION_URL = minecraftGilde.organization.url;
 ---
 
 <HomeSection id="links" size="normal">
@@ -38,7 +35,7 @@ const ORGANIZATION_URL = minecraftGilde.organization.url;
       <ul class="mg-list divide-border/75 mt-4 divide-y">
         <li>
           <a
-            href="/gameserver/"
+            href="/minecraft/serverinfos/"
             class="focus-visible:ring-offset-bg group hover:bg-surface/35 flex items-start justify-between gap-3 rounded-md px-1 py-3 transition-colors focus-visible:ring-2 focus-visible:ring-[color:var(--ring)] focus-visible:outline-none"
           >
             <span class="flex items-start gap-3">

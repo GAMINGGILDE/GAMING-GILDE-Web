@@ -7,12 +7,16 @@ interface Props {
   externalUrl?: string;
   colorVariant?: "blue" | "yellow" | "magenta";
   imageClassName?: string;
+  titleClassName?: string;
+  cardClassName?: string;
+  wrapperClassName?: string;
   imageLoading?: "eager" | "lazy";
   buttonClassName?: string;
   cornerLabel?: string;
   cornerLabelClassName?: string;
   copyValue?: string;
   modalId?: string;
+  openModal?: boolean;
   hideImage?: boolean;
 }
 
@@ -22,12 +26,16 @@ const {
   externalUrl,
   colorVariant = "blue",
   imageClassName,
+  titleClassName,
+  cardClassName,
+  wrapperClassName = "my-5",
   imageLoading = "lazy",
   buttonClassName,
   cornerLabel,
   cornerLabelClassName,
   copyValue,
   modalId = `gameserver-${title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`,
+  openModal = true,
   hideImage = false,
 } = Astro.props;
 
@@ -38,15 +46,23 @@ const cardAttributes = externalUrl
       target: "_blank",
       rel: "noopener noreferrer",
     }
-  : {
+  : openModal
+    ? {
       href: cardHref,
       "data-gameserver-modal-trigger": modalId,
-    };
+      }
+    : {};
+const CardWrapper = externalUrl || openModal ? "a" : "div";
 ---
 
-<div class="my-5">
-  <a {...cardAttributes}>
-    <div class={`card-inner card-inner--${colorVariant} relative p-4 cursor-pointer text-white`}>
+<div class={wrapperClassName}>
+  <CardWrapper {...cardAttributes} class="block">
+    <div
+      class={
+        cardClassName ??
+        `card-inner card-inner--${colorVariant} relative cursor-pointer p-4 text-white`
+      }
+    >
       {
         cornerLabel && (
           <span
@@ -61,7 +77,9 @@ const cardAttributes = externalUrl
       }
 
       <div class="flex justify-between items-center mb-3 lg:hidden block">
-        <h2 class="text-lg lg:text-xl font-semibold uppercase wrap-break-word">{title}</h2>
+        <h2 class:list={["text-lg lg:text-xl font-semibold uppercase wrap-break-word", titleClassName]}>
+          {title}
+        </h2>
       </div>
 
       <div class="grid grid-cols-12">
@@ -81,7 +99,11 @@ const cardAttributes = externalUrl
 
         <div class={hideImage ? "col-span-12 text-xm" : "col-span-12 lg:col-span-6 text-xm"}>
           <div class="flex justify-between items-center mb-3 lg:block hidden">
-            <h2 class="text-lg lg:text-xl font-semibold uppercase wrap-break-word">{title}</h2>
+            <h2
+              class:list={["text-lg lg:text-xl font-semibold uppercase wrap-break-word", titleClassName]}
+            >
+              {title}
+            </h2>
           </div>
 
           <slot name="cardText" />
@@ -97,6 +119,8 @@ const cardAttributes = externalUrl
               <slot name="button" />
             </div>
           </div>
+
+          <slot name="afterButton" />
         </div>
 
         {
@@ -114,11 +138,11 @@ const cardAttributes = externalUrl
         }
       </div>
     </div>
-  </a>
+  </CardWrapper>
 </div>
 
 {
-  !externalUrl && (
+  !externalUrl && openModal && (
     <div
       id={modalId}
       data-gameserver-modal

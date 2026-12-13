@@ -1,13 +1,13 @@
 ---
 import Button from '../../ui/Button.astro';
-import IconButton from '../../ui/IconButton.astro';
 import Badge from '../../ui/Badge.astro';
 import HomeSection from '../HomeSection.astro';
 import HomeAlertBanner from '../HomeAlertBanner.astro';
+import GameServerCard from '../../Card/GameServerCard.astro';
 import { Image } from 'astro:assets';
 
 import { minecraftGilde } from '../../../config/minecraftGilde';
-import { Activity, ArrowRight, Check, Download, Map, Users } from '@lucide/astro';
+import { ArrowRight, Check, Download, Map, Users } from '@lucide/astro';
 import headerBackgroundImage from '../../../assets/images/home/header-background.webp';
 import logoBigImage from '../../../assets/images/branding/logo-big.webp';
 import type { HomeAlert } from '../../../data/homeAlert';
@@ -21,13 +21,9 @@ const hasAlert = alert?.enabled === true;
 
 const DISCORD_URL = minecraftGilde.discord.url;
 const DYNMAP_URL = minecraftGilde.mapUrl;
-const STATUS_URL = minecraftGilde.statusUrl;
 const SERVER_IP = minecraftGilde.serverIp;
 const MINECRAFT_VERSION = minecraftGilde.minecraftVersion;
 const SERVER_EDITION = minecraftGilde.server.edition;
-const ORGANIZATION_NAME = minecraftGilde.organization.name;
-const ORGANIZATION_URL = minecraftGilde.organization.url;
-
 const HERO_BACKGROUND_WIDTH = 1920;
 const HERO_BACKGROUND_HEIGHT = Math.round(
   (headerBackgroundImage.height / headerBackgroundImage.width) * HERO_BACKGROUND_WIDTH,
@@ -36,8 +32,8 @@ const HERO_BACKGROUND_WIDTHS = [640, 960, 1280, 1600, HERO_BACKGROUND_WIDTH];
 const HERO_BACKGROUND_SIZES = '100vw';
 
 const heroSpacingClass = hasAlert
-  ? 'pt-5 pb-24 sm:pt-7 sm:pb-36 lg:pt-8 lg:pb-44 xl:pt-10 xl:pb-48'
-  : 'pt-24 pb-24 sm:pt-36 sm:pb-36 lg:pt-44 lg:pb-44 xl:pt-48 xl:pb-48';
+  ? 'pt-5 pb-8 sm:pt-7 sm:pb-10 lg:pt-8 lg:pb-12 xl:pt-10 xl:pb-14'
+  : 'pt-24 pb-8 sm:pt-36 sm:pb-10 lg:pt-44 lg:pb-12 xl:pt-48 xl:pb-14';
 ---
 
 <!--
@@ -64,10 +60,15 @@ const heroSpacingClass = hasAlert
   <div class="mg-container relative z-10">
     {alert && <HomeAlertBanner alert={alert} class="mb-12 sm:mb-14 lg:mb-16" />}
 
-    <div class="grid items-center gap-10 sm:gap-14 lg:grid-cols-[1.12fr_0.88fr] lg:gap-24">
+    <div class="max-w-4xl">
       <div>
-        <h1 class="text-4xl font-semibold tracking-tight sm:text-5xl" data-motion="reveal">
-          Minecraft Gilde
+        <p class="linear-text text-sm font-medium uppercase" data-motion="reveal">GAMING GILDE</p>
+        <h1
+          class="mt-3 flex flex-wrap gap-x-3 uppercase text-3xl lg:flex-nowrap lg:text-7xl lg:whitespace-nowrap"
+          style="font-family: var(--font-nova-bold); letter-spacing: 0.1em;"
+          data-motion="reveal"
+        >
+          <span>MINECRAFT</span><span class="linear-text">GILDE</span>
         </h1>
         <p
           class="text-muted mt-6 max-w-2xl text-base leading-relaxed sm:text-lg"
@@ -126,114 +127,100 @@ const heroSpacingClass = hasAlert
         </div>
       </div>
 
-      <div
-        class="relative mt-2 sm:mt-4 lg:mt-0"
-        data-motion="reveal"
-        data-motion-direction="right"
-        data-motion-delay="140"
-      >
-        <img
-          src={logoBigImage.src}
-          width={logoBigImage.width}
-          height={logoBigImage.height}
-          alt="Minecraft Gilde Logo"
-          decoding="async"
-          class="mx-auto w-[min(360px,78vw)] opacity-95 drop-shadow-[0_24px_60px_rgba(0,0,0,0.32)] select-none sm:w-[min(440px,88%)] lg:w-[min(520px,95%)]"
-        />
-      </div>
     </div>
   </div>
 </section>
 
 <!-- Join-Bar (aus dem Hero ausgelagert, damit der Hero luftiger und weniger überladen wirkt) -->
-<HomeSection size="tight" containerClass="pt-0">
-  <div
-    class="mg-card mg-card--soft mg-card--quick-link mg-card--home-gradient mg-card--hover relative overflow-hidden px-4 py-6 sm:px-6 sm:py-7"
-    data-motion="reveal"
+<HomeSection size="tight" containerClass="pt-0 pb-0">
+  <GameServerCard
+    title="Minecraft Gilde"
+    image={logoBigImage}
+    cardClassName="mg-card mg-card--soft mg-card--quick-link mg-card--home-gradient relative px-7 py-1 text-white sm:px-10 sm:py-2"
+    wrapperClassName="mt-0 mb-0"
+    cornerLabel="Langzeitserver"
+    buttonClassName="flex items-center gap-2"
+    openModal={false}
   >
-    <div class="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
-      <div class="grid w-full items-center gap-y-3 sm:grid-cols-[minmax(16rem,1.1fr)_minmax(10rem,0.6fr)_minmax(16rem,1fr)] sm:gap-y-0">
-        <div class="px-3 py-2 sm:px-5">
-          <div class="text-muted text-[0.68rem] font-semibold tracking-[0.14em] uppercase">
-            Server-IP
-          </div>
-          <div class="mt-1.5 flex items-center gap-2">
-            <button
-              type="button"
-              class="mg-copy-ip-btn h-10 min-w-[13rem] px-3.5 font-mono text-[0.95rem] font-semibold tracking-[0.01em] sm:justify-start"
-              aria-label="Server-IP kopieren"
-              data-copy-ip-inline
-            >
-              <span class="relative inline-flex items-center justify-center">
-                <span
-                  class="font-mono transition-opacity duration-150"
-                  data-copy-ip-inline-label-default
-                >
-                  {SERVER_IP}
-                </span>
-                <span
-                  class="pointer-events-none absolute inset-0 inline-flex items-center justify-center gap-1.5 opacity-0 transition-opacity duration-150"
-                  data-copy-ip-inline-label-success
-                  aria-hidden="true"
-                >
-                  <Check size={14} />
-                  <span>IP kopiert</span>
-                </span>
-              </span>
-            </button>
-            <IconButton
-              ariaLabel="Jetzt spielen"
-              variant="ghost"
-              class="hover:border-accent/60 duration-200 hover:bg-[var(--accent-soft)]"
-              data-copy-ip
-            >
-              <Download size={16} />
-            </IconButton>
-          </div>
-        </div>
+    <Fragment slot="button">
+      <button
+        type="button"
+        class="mg-btn mg-btn--sm mg-btn--secondary h-9 min-w-0 px-3 font-semibold whitespace-nowrap"
+        aria-label="Server-IP kopieren"
+        title="Klicken, um IP zu kopieren"
+        aria-live="polite"
+        data-copy-ip-inline
+      >
+        <span class="relative inline-flex items-center justify-center">
+          <span
+            class="font-mono transition-opacity duration-150"
+            data-copy-ip-inline-label-default
+          >
+            {SERVER_IP}
+          </span>
+          <span
+            class="pointer-events-none absolute inset-0 inline-flex items-center justify-center gap-1.5 opacity-0 transition-opacity duration-150"
+            data-copy-ip-inline-label-success
+            aria-hidden="true"
+          >
+            <Check size={14} />
+            <span>IP kopiert</span>
+          </span>
+        </span>
+      </button>
+      <Button
+        ariaLabel="Server-IP kopieren"
+        variant="secondary"
+        size="sm"
+        class="h-9 w-9 p-0"
+        data-copy-ip-trigger
+      >
+        <Download size={16} />
+      </Button>
+      <Button href={DYNMAP_URL} external variant="secondary" size="sm" class="gap-2">
+        <Map size={16} /> Karte
+      </Button>
+    </Fragment>
 
-        <div class="sm:border-border/70 px-3 py-2 sm:border-x sm:px-5">
-          <div class="text-muted text-[0.68rem] font-semibold tracking-[0.14em] uppercase">
-            Edition
-          </div>
-          <div class="mt-1 text-base font-semibold tracking-tight">{SERVER_EDITION}</div>
-          <div class="text-muted mt-3 text-[0.68rem] font-semibold tracking-[0.14em] uppercase">
-            Minecraft-Version
-          </div>
-          <div class="mt-1 text-base font-semibold tracking-tight">{MINECRAFT_VERSION}</div>
-        </div>
+    <Fragment slot="cardText">
+      <p>
+        <strong class="text-muted text-[0.68rem] font-semibold tracking-[0.14em] uppercase"
+          >Server-IP</strong
+        >
+      </p>
+    </Fragment>
 
-        <div class="px-3 py-2 sm:px-5">
-          <div class="text-muted text-[0.68rem] font-semibold tracking-[0.14em] uppercase">
-            Live
-          </div>
-          <div class="mt-1 flex flex-wrap items-center gap-x-6 gap-y-1 text-sm">
-            <span class="inline-flex items-center gap-2">
-              <Users size={16} />
-              <span class="font-semibold" data-mc-online>
-                0
-              </span>
-              <span class="text-muted">Minecraft</span>
-            </span>
-            <span class="inline-flex items-center gap-2">
-              <Users size={16} />
-              <span class="font-semibold" data-discord-online>
-                0
-              </span>
-              <span class="text-muted">Discord</span>
-            </span>
-          </div>
+    <Fragment slot="afterButton">
+      <div class="mt-2 pt-1">
+        <div class="text-muted text-[0.68rem] font-semibold tracking-[0.14em] uppercase">Live</div>
+        <div class="mt-1 flex flex-wrap items-center gap-x-6 gap-y-1 text-sm">
+          <span class="inline-flex items-center gap-2">
+            <Users size={16} />
+            <span class="font-semibold" data-mc-online>0</span>
+            <span class="text-muted">Minecraft</span>
+          </span>
+          <span class="inline-flex items-center gap-2">
+            <Users size={16} />
+            <span class="font-semibold" data-discord-online>0</span>
+            <span class="text-muted">Discord</span>
+          </span>
         </div>
       </div>
+    </Fragment>
 
-      <div class="border-border/60 flex flex-wrap gap-2 pt-2 lg:border-l lg:pt-0 lg:pl-5">
-        <Button href={DYNMAP_URL} external variant="secondary" size="sm" class="gap-2">
-          <Map size={16} /> Karte
-        </Button>
-        <Button href={STATUS_URL} external variant="secondary" size="sm" class="gap-2">
-          <Activity size={16} /> Status
-        </Button>
-      </div>
-    </div>
-  </div>
+    <p class="text-base leading-relaxed text-gray-500">
+      Ein brutales 1-20 Spieler Multiplayer-Erkundungs- und Survivalspiel in einem prozedural
+      generierten Fegefeuer inspiriert von der Kultur der Wikinger.
+    </p>
+
+    <p class="text-base leading-relaxed text-gray-500">
+      <strong>Benötigter Mod: </strong>
+      <a
+        class="text-primary hover:underline"
+        href="https://www.nexusmods.com/valheim/mods/2323"
+        target="_blank"
+        rel="noopener noreferrer">Valheim Plus/BepInEx</a
+      >
+    </p>
+  </GameServerCard>
 </HomeSection>

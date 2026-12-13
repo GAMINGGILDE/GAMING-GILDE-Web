@@ -17,7 +17,6 @@ export const hrefFor = (href: string): string => {
     "/voten": "/minecraft/voten/",
     "/regeln": "/minecraft/regeln/",
     "/statistiken": "/minecraft/statistiken/",
-    "/serverinfos": "/gameserver/",
   };
   const hashIndex = href.indexOf("#");
   const hash = hashIndex >= 0 ? href.slice(hashIndex + 1) : null;
