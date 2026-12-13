@@ -602,6 +602,44 @@
     box-shadow: none;
   }
 
+  .mg-card.mg-card--quick-link:not(.mg-card--quick-nav) {
+    background: linear-gradient(
+      135deg,
+      color-mix(in oklab, var(--accent) 10%, transparent) 0%,
+      color-mix(in oklab, var(--accent2) 10%, transparent) 100%
+    );
+    border-color: color-mix(in oklab, var(--border) 70%, transparent);
+  }
+
+  .mg-card.mg-card--quick-nav {
+    background: linear-gradient(
+      135deg,
+      color-mix(in oklab, var(--accent2) 10%, transparent) 0%,
+      color-mix(in oklab, var(--accent) 10%, transparent) 100%
+    );
+  }
+
+  .mg-card.mg-card--quick-link.mg-card--home-gradient {
+    background: linear-gradient(
+      135deg,
+      color-mix(in oklab, var(--accent) 10%, transparent) 0%,
+      color-mix(in oklab, var(--accent2) 10%, transparent) 100%
+    );
+    box-shadow: none;
+  }
+
+  .mg-card.mg-card--quick-link.mg-card--quick-nav.mg-card--home-gradient {
+    background: linear-gradient(
+      135deg,
+      color-mix(in oklab, var(--accent2) 10%, transparent) 0%,
+      color-mix(in oklab, var(--accent) 10%, transparent) 100%
+    );
+  }
+
+  .mg-card.mg-card--soft.mg-card--home-gradient:hover {
+    border-color: rgba(255, 44, 148, 1);
+  }
+
   .mg-card--soft.mg-card--hover {
     transition:
       transform 180ms ease,
