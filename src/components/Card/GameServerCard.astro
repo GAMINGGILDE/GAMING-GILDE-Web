@@ -12,11 +12,13 @@ interface Props {
   wrapperClassName?: string;
   imageLoading?: "eager" | "lazy";
   buttonClassName?: string;
+  buttonSpacingClassName?: string;
   cornerLabel?: string;
   cornerLabelClassName?: string;
   copyValue?: string;
   modalId?: string;
   openModal?: boolean;
+  hasNestedLinks?: boolean;
   hideImage?: boolean;
 }
 
@@ -31,11 +33,13 @@ const {
   wrapperClassName = "my-5",
   imageLoading = "lazy",
   buttonClassName,
+  buttonSpacingClassName = "mt-3",
   cornerLabel,
   cornerLabelClassName,
   copyValue,
   modalId = `gameserver-${title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`,
   openModal = true,
+  hasNestedLinks = false,
   hideImage = false,
 } = Astro.props;
 
@@ -52,11 +56,20 @@ const cardAttributes = externalUrl
       "data-gameserver-modal-trigger": modalId,
       }
     : {};
-const CardWrapper = externalUrl || openModal ? "a" : "div";
+const nestedLinkAttributes =
+  hasNestedLinks && openModal
+    ? {
+        role: "button",
+        tabindex: 0,
+        "aria-haspopup": "dialog",
+        "data-gameserver-modal-trigger": modalId,
+      } as const
+    : {};
+const CardWrapper = externalUrl || (openModal && !hasNestedLinks) ? "a" : "div";
 ---
 
 <div class={wrapperClassName}>
-  <CardWrapper {...cardAttributes} class="block">
+  <CardWrapper {...(hasNestedLinks ? nestedLinkAttributes : cardAttributes)} class="block">
     <div
       class={
         cardClassName ??
@@ -108,7 +121,7 @@ const CardWrapper = externalUrl || openModal ? "a" : "div";
 
           <slot name="cardText" />
 
-          <div class="flex mt-3">
+          <div class:list={["flex", buttonSpacingClassName]}>
             <div
               data-copy-value={copyValue}
               class={

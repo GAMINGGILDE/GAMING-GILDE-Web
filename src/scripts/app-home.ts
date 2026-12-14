@@ -97,6 +97,9 @@ export function initHomeApp(): () => void {
       return;
     }
 
+    const link = target.closest<HTMLAnchorElement>("a[href]");
+    if (link && !link.hasAttribute("data-gameserver-modal-trigger")) return;
+
     const trigger = target.closest<HTMLElement>("[data-gameserver-modal-trigger]");
     if (trigger) {
       event.preventDefault();

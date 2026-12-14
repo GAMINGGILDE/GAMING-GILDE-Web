@@ -11,11 +11,11 @@ const previews = [PreviewImage, PreviewImage2, PreviewImage3, PreviewImage4, Pre
 ---
 
     <div>
-      <Header previews={previews} noText />
+      <Header previews={previews} noText noTextSpacing />
 
-      <div class="mt-60 max-w-[1280px] mx-auto xl:px-0 px-5 md:px-10 w-full m-auto mb-40">
+      <div class="mt-32 max-w-[1280px] mx-auto xl:px-0 px-5 md:px-10 w-full m-auto mb-40">
         <div class="text-center">
-          <h1 class="text-xl md:text-6xl lg:text-7xl tracking-widest linear-text uppercase text-white font-bold wrap-break-word">
+          <h1 class="inline-block text-xl md:text-6xl lg:text-7xl tracking-widest linear-text uppercase font-bold wrap-break-word">
             Impressum
           </h1>
         </div>
@@ -33,7 +33,9 @@ const previews = [PreviewImage, PreviewImage2, PreviewImage3, PreviewImage4, Pre
               />
             </div>
             <div class="mt-10 lg:mt-0">
-              <h2 class="text-sm mb-4">Unsere Social-Media-Kanäle:</h2>
+              <h2 class="text-[#00f5ff] text-[0.68rem] font-semibold tracking-[0.14em] uppercase mb-4">
+                Unsere Social-Media-Kanäle
+              </h2>
 
               <div class="bg-sub py-2 px-5 my-2 rounded-lg flex justify-between w-[11rem]">
                 <p class="font-semibold">YouTube</p>
