@@ -1,5 +1,8 @@
 ---
 import { Image } from "astro:assets";
+import { ArrowRight } from "@lucide/astro";
+import Button from "../../ui/Button.astro";
+import "../../../styles/minecraft-home.css";
 import MinecraftGildeLogo from "../../../assets/mg-logo-full.png";
 import GamingGildeLogo from "../../../assets/logo.svg";
 ---
@@ -33,9 +36,14 @@ import GamingGildeLogo from "../../../assets/logo.svg";
             mit anderen bauen, erkunden und langfristige Projekte umsetzen kannst.
             */}
           </p>
-          <a class="text-[#ff2d95] hover:underline" href="/gameserver/">
-            Mehr erfahren
-          </a>
+          <Button
+            href="/gameserver/"
+            variant="secondary"
+            class="mt-7 w-full justify-center gap-2 sm:w-auto"
+            style="--accent: #ff2d95; --accent2: #00f5ff; --surface-solid: #071522; --bg: #010b14; --border: rgb(255 255 255 / 16%); --fg: #f5f7fa; --ring: rgb(255 45 149 / 48%);"
+          >
+            Mehr erfahren <ArrowRight size={18} />
+          </Button>
         </div>
         <div class="col-span-12 block lg:hidden mt-3 px-4 py-6">
           <Image

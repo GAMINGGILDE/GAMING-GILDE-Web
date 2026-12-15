@@ -8,7 +8,7 @@ import logoImage from "../assets/images/branding/logo.webp";
 const externalLinks = {
   discord: "https://discord.gaming-gilde.org",
   gamingGilde: "https://gaming-gilde.org",
-  map: "https://map.gaming-gilde.org",
+  map: "https://map.minecraft-gilde.de",
   status: "https://stats.uptimerobot.com/OnyzM9GmG2",
 } as const;
 

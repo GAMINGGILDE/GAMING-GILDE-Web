@@ -619,7 +619,9 @@
     );
   }
 
-  .mg-card.mg-card--quick-link.mg-card--home-gradient {
+  .mg-card.mg-card--quick-link.mg-card--home-gradient,
+  .mg-accordion.mg-tutorial-section,
+  .mg-tutorial-quickstart {
     background: linear-gradient(
       135deg,
       color-mix(in oklab, var(--accent) 10%, transparent) 0%,
@@ -636,7 +638,9 @@
     );
   }
 
-  .mg-card.mg-card--soft.mg-card--home-gradient:hover {
+  .mg-card.mg-card--soft.mg-card--home-gradient:hover,
+  .mg-accordion.mg-tutorial-section:hover,
+  .mg-tutorial-quickstart:not(.mg-tutorial-performance):hover {
     border-color: rgba(255, 44, 148, 1);
   }
 
@@ -958,13 +962,14 @@
 
   .mg-prose .tutorial-role {
     --tutorial-role-color: var(--accent);
+    --tutorial-role-name-color: var(--tutorial-role-color);
     display: flex;
     position: relative;
     isolation: isolate;
     flex-direction: column;
     overflow: hidden;
     min-height: 7.8rem;
-    border: 1px solid color-mix(in oklab, var(--border) 86%, transparent);
+    border: 1px solid var(--tutorial-role-name-color);
     border-radius: 1rem;
     padding: 0.82rem 0.92rem 0.74rem;
     background:
@@ -979,29 +984,7 @@
         color-mix(in oklab, var(--surface-solid) 98%, var(--fg) 2%) 58%,
         color-mix(in oklab, var(--surface-solid) 96%, var(--fg) 4%) 100%
       );
-    box-shadow:
-      inset 0 1px 0 color-mix(in oklab, #ffffff 7%, transparent),
-      0 8px 22px color-mix(in oklab, #000000 15%, transparent);
-    transition:
-      border-color 180ms ease,
-      box-shadow 180ms ease,
-      background 220ms ease,
-      transform 180ms ease;
-  }
-
-  .mg-prose .tutorial-role::before {
-    content: "";
-    position: absolute;
-    inset: 0 0 auto;
-    z-index: 0;
-    height: 3px;
-    border-radius: 1rem 1rem 0 0;
-    background: linear-gradient(
-      90deg,
-      color-mix(in oklab, var(--tutorial-role-color) 82%, #ffffff 18%) 0%,
-      color-mix(in oklab, var(--tutorial-role-color) 24%, transparent) 100%
-    );
-    opacity: 0.88;
+    box-shadow: 0 8px 22px color-mix(in oklab, #000000 15%, transparent);
   }
 
   .mg-prose .tutorial-role::after {
@@ -1035,26 +1018,6 @@
 
   .mg-prose .tutorial-role[data-role="spieler"] {
     --tutorial-role-color: #3498db;
-  }
-
-  .mg-prose .tutorial-role:hover {
-    border-color: color-mix(in oklab, var(--tutorial-role-color) 28%, var(--border) 72%);
-    background:
-      radial-gradient(
-        140% 120% at 100% 0%,
-        color-mix(in oklab, var(--tutorial-role-color) 16%, transparent) 0%,
-        transparent 70%
-      ),
-      linear-gradient(
-        165deg,
-        color-mix(in oklab, var(--tutorial-role-color) 10%, var(--surface-solid) 90%) 0%,
-        color-mix(in oklab, var(--tutorial-role-color) 4%, var(--surface-solid) 96%) 52%,
-        color-mix(in oklab, var(--surface-solid) 98%, var(--fg) 2%) 100%
-      );
-    box-shadow:
-      inset 0 1px 0 color-mix(in oklab, #ffffff 10%, transparent),
-      0 12px 28px color-mix(in oklab, #000000 18%, transparent);
-    transform: translateY(-2px);
   }
 
   .mg-prose .tutorial-role__head {
@@ -1103,16 +1066,20 @@
     font-weight: 700;
     letter-spacing: -0.012em;
     line-height: 1.2;
-    color: var(--tutorial-role-color);
+    color: var(--tutorial-role-name-color);
   }
 
-  html[data-theme="light"] .mg-prose .tutorial-role__name {
-    color: color-mix(in oklab, var(--tutorial-role-color) 56%, var(--fg) 44%);
+  html[data-theme="light"] .mg-prose .tutorial-role {
+    --tutorial-role-name-color: color-mix(in oklab, var(--tutorial-role-color) 56%, var(--fg) 44%);
   }
 
   @media (prefers-color-scheme: light) {
-    html:not([data-theme="dark"]) .mg-prose .tutorial-role__name {
-      color: color-mix(in oklab, var(--tutorial-role-color) 56%, var(--fg) 44%);
+    html:not([data-theme="dark"]) .mg-prose .tutorial-role {
+      --tutorial-role-name-color: color-mix(
+        in oklab,
+        var(--tutorial-role-color) 56%,
+        var(--fg) 44%
+      );
     }
   }
 
@@ -1206,14 +1173,33 @@
   /* Tutorial: Schnellstart als klarer, kontrastreicher Einstiegspanel. */
   .mg-tutorial-quickstart {
     @apply rounded-[var(--radius)] p-6;
+  }
+
+  .mg-tutorial-quickstart,
+  .mg-accordion.mg-tutorial-section {
     border: 1px solid color-mix(in oklab, var(--border) 82%, transparent);
-    background:
-      radial-gradient(
-        130% 120% at 0% 0%,
-        color-mix(in oklab, var(--accent) 10%, transparent) 0%,
-        transparent 62%
-      ),
-      color-mix(in oklab, var(--surface-solid) 82%, var(--bg) 18%);
+  }
+
+  .mg-tutorial-performance {
+    --accent: #ffdf00;
+    --accent2: #fff176;
+    border-color: color-mix(in oklab, var(--accent) 50%, var(--border));
+  }
+
+  .mg-callout--important {
+    --warning-red: #ff4d4d;
+    border-color: var(--warning-red);
+    box-shadow: none;
+  }
+
+  .mg-callout--important .mg-callout__icon {
+    background: transparent;
+    color: var(--warning-red);
+  }
+
+  .mg-callout--important .mg-callout__icon svg {
+    width: 28px;
+    height: 28px;
   }
 
   .mg-tutorial-quickstart__steps {

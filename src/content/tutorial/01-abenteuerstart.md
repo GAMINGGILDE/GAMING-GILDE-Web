@@ -13,17 +13,14 @@ Wenn du dich verläufst, bringt dich `/spawn` jederzeit zurück. Sobald du einen
 setze mit `/sethome <name>` dein Home. Mit `/home <name>` kommst du später direkt wieder dorthin.
 
 <aside
-  class="mg-callout my-4"
-  data-variant="info"
+  class="mg-tutorial-quickstart mg-tutorial-performance my-4"
   role="note"
   aria-label="Performance-Hinweis zu Folia"
 >
-  <p class="mg-callout__title !m-0 text-sm font-semibold">Performance-Hinweis (Folia)</p>
+  <p class="mg-callout__title !m-0 text-sm font-semibold">Performance-Hinweis</p>
   <p class="mg-callout__content !mt-1 !mb-0 text-sm">
-    Wenn möglich, halte etwas Abstand zu sehr großen Farmanlagen oder stark ausgelasteten Bereichen
-    anderer Spieler. So verteilen sich aktive Bereiche besser auf unterschiedliche Regionen und
-    belasten sich weniger gegenseitig.
+    Vermeide unnötig große Ansammlungen von Tieren, Monstern und anderen Entities. Schalte automatische Farmanlagen und Redstone-Schaltungen möglichst ab, wenn du sie nicht benötigst. Stark ausgelastete Bereiche können die Performance des gesamten Servers beeinträchtigen und dadurch auch das Spielerlebnis anderer Spieler beeinflussen.
   </p>
 </aside>
 
-Wenn du vorab Regionen prüfen willst, nutze die Live-Karte für die Bauplatzsuche.
+Nutze unsere Live-Karte, um dir vorab einen Überblick über mögliche Bauplätze zu verschaffen.

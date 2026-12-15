@@ -48,7 +48,7 @@ export const tutorialHeaderActions: readonly TutorialAction[] = [
   {
     label: "Regeln",
     target: "rules",
-    variant: "ghost",
+    variant: "secondary",
   },
 ];
 
@@ -80,8 +80,8 @@ export const tutorialQuickstart = {
 } as const;
 
 export const tutorialQuickstartCallout = {
-  title: "Kleiner Hinweis",
-  text: "Bitte sammle Ressourcen in den Farmwelten, damit die Hauptwelt schön bleibt und langfristig Platz für Bauprojekte bietet.",
+  title: "Wichtiger Hinweis",
+  text: "Sammle Ressourcen in den Farmwelten, damit die Hauptwelt schön bleibt und langfristig Platz für Bauprojekte bietet.",
   variant: "warning" as const,
 } as const;
 
@@ -89,7 +89,7 @@ export const tutorialQuickstartActions: readonly TutorialAction[] = [
   {
     label: "Live-Karte",
     target: "dynmap",
-    variant: "ghost",
+    variant: "secondary",
     icon: "Map",
   },
   {
@@ -100,7 +100,7 @@ export const tutorialQuickstartActions: readonly TutorialAction[] = [
   {
     label: "Voten",
     target: "vote",
-    variant: "ghost",
+    variant: "secondary",
   },
 ];
 

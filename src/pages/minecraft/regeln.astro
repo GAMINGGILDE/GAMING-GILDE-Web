@@ -18,14 +18,28 @@ const discordUrl = minecraftGilde.discord.url;
   description="Lies die Regeln der Minecraft Gilde zu Griefing, Farmwelten, Mods, AFK-Farmen, Redstone, Handel und fairem Verhalten."
 >
   <div data-home class="min-h-dvh">
-    <section class="mg-container pt-40 pb-6">
-      <h1 class="text-3xl font-semibold tracking-tight" data-motion="reveal">Regeln</h1>
-      <p class="text-muted mt-2 max-w-3xl" data-motion="reveal" data-motion-delay="70">
+    <section class="mg-container pt-24 sm:pt-36 lg:pt-44 xl:pt-48 pb-6">
+      <div class="text-left [font-family:var(--font-nova-regular)]" data-motion="reveal">
+        <p class="pl-px text-[#00f5ff] text-[0.68rem] font-semibold tracking-[0.14em] uppercase">
+          GAMING GILDE
+        </p>
+        <h1
+          class="flex flex-row m-0 p-0 uppercase mt-3 pr-5 [font-family:var(--font-nova-bold)]! text-3xl lg:text-7xl tracking-widest!"
+        >
+          <span class="text-white">MINECRAFT&nbsp;</span><span class="linear-text">REGELN</span>
+        </h1>
+      </div>
+      <p class="text-muted mt-8 max-w-3xl" data-motion="reveal" data-motion-delay="70">
         Damit alle entspannt miteinander spielen können, findest du hier die wichtigsten Regeln für
         Server, Builds, Farmen und Community.
       </p>
 
-      <Callout variant="warning" title="Wichtiger Hinweis" class="mt-6" data-motion="reveal">
+      <Callout
+        variant="warning"
+        title="Wichtiger Hinweis"
+        class="mg-callout--important mt-6"
+        data-motion="reveal"
+      >
         <p>{warning}</p>
       </Callout>
 
@@ -33,7 +47,7 @@ const discordUrl = minecraftGilde.discord.url;
         <Button href="/minecraft/tutorial/" variant="secondary" class="gap-2">
           <ArrowRight size={18} /> Tutorial
         </Button>
-        <Button href={discordUrl} external variant="ghost" class="gap-2">
+        <Button href={discordUrl} external variant="secondary" class="gap-2">
           Fragen? Komm zu Discord <ArrowRight size={18} />
         </Button>
       </div>
@@ -41,20 +55,18 @@ const discordUrl = minecraftGilde.discord.url;
 
     <section class="mg-container pb-16">
       <div class="grid gap-4" data-motion-stagger="80">
-        <Card class="p-6 sm:p-7" reveal>
-          <div class="flex items-center gap-4 sm:gap-5">
-            <div class="border-border/70 bg-accent/10 text-accent flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border sm:h-14 sm:w-14">
-              <Shield class="h-7 w-7" />
-            </div>
-            <h2 class="text-xl leading-tight font-semibold tracking-tight sm:text-2xl">
-              {minecraftRules.title}
-            </h2>
+        <Card
+          class="mg-card--quick-link mg-card--home-gradient flex items-start gap-4 p-6 sm:gap-5 sm:p-7"
+          reveal
+        >
+          <div class="border-border/70 bg-accent/10 text-accent flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border sm:h-14 sm:w-14">
+            <Shield class="h-7 w-7" />
           </div>
 
-          <div class="sm:ml-[4.75rem]">
-            <DividerList as="ol" class="mt-5 list-decimal !pl-7 sm:!pl-8">
+          <div class="min-w-0 flex-1">
+            <DividerList as="ol" class="list-decimal !pl-7 sm:!pl-8">
               {minecraftRules.items.map((item) => (
-                <li class="mg-list-item">
+                <li class="mg-list-item first:pt-0!">
                   <div class="text-sm font-semibold">{item.title}</div>
                   <div
                     class="mg-prose text-muted mt-2 text-sm leading-relaxed"
