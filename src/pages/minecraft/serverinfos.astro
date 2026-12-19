@@ -1,7 +1,10 @@
 ---
+import MinecraftBackground from "../../components/pages/minecraft/MinecraftBackground.astro";
+import MinecraftHeader from "../../components/pages/minecraft/MinecraftHeader.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Button from "../../components/ui/Button.astro";
 import Card from "../../components/ui/Card.astro";
+import background from "../../assets/gameserver-bg-serverinfos.png";
 import { minecraftGilde } from "../../config/minecraftGilde";
 import { ArrowRight, Map } from "@lucide/astro";
 import "../../styles/minecraft-home.css";
@@ -11,24 +14,17 @@ const mapUrl = minecraftGilde.mapUrl;
 ---
 
 <BaseLayout
-  title="Minecraft Gilde – Serverinfos"
-  description="Alle wichtigen Informationen zur Spielweise und Technik der Minecraft Gilde: Java Edition, Langzeitwelt, Claims, Farmwelten und Hardware."
+  title="Minecraft-Serverinfos für Java & Bedrock | Minecraft Gilde"
+  description="Spielweise und Technik der Minecraft Gilde – Java Edition, Bedrock über Geyser, dauerhafte Hauptwelt, Claims, Farmwelten und Serverhardware."
 >
-  <div data-home class="min-h-dvh">
-    <header class="mg-container pt-24 sm:pt-36 lg:pt-44 xl:pt-48 pb-6">
-      <div class="text-left [font-family:var(--font-nova-regular)]" data-motion="reveal">
-        <p class="text-[#00f5ff] text-[0.68rem] font-semibold tracking-[0.14em] uppercase">
-          GAMING GILDE
-        </p>
-        <h1
-          class="mt-3 -ml-[0.06em] [font-family:var(--font-nova-bold)]! text-3xl lg:text-7xl tracking-widest!"
-        >
-          <span class="text-white">MINECRAFT</span> <span class="linear-text">SERVERINFOS</span>
-        </h1>
-      </div>
+  <div data-home class="relative isolate min-h-dvh">
+    <MinecraftBackground src={background.src} />
+    <MinecraftHeader title="SERVERINFOS">
       <p class="text-muted mt-8 max-w-3xl" data-motion="reveal" data-motion-delay="70">
-        Hier findest du alle wichtigen Details zu unserer Spielweise und Technik – von Java Edition
-        bis zu Langzeitwelt, Claims, Farmwelten und Hardware.
+        Die Serveradresse der Minecraft Gilde lautet <strong>{minecraftGilde.serverIp}</strong>.
+        Das <a href="/minecraft/tutorial/" class="text-accent hover:underline">Tutorial</a> erklärt den Einstieg.
+        In der <a href="/minecraft/befehle/" class="text-accent hover:underline">Befehlsübersicht</a>
+        findest du die Befehle für Homes, Teleports und Claims.
       </p>
       <div class="mt-6 flex flex-wrap gap-3" data-motion="reveal" data-motion-delay="120">
         <Button href={discordUrl} external variant="secondary" class="gap-2">
@@ -38,21 +34,21 @@ const mapUrl = minecraftGilde.mapUrl;
           Live-Karte <Map size={18} />
         </Button>
       </div>
-    </header>
+    </MinecraftHeader>
 
     <div class="mg-container space-y-6 pb-16">
       <p class="text-muted max-w-4xl leading-relaxed" data-motion="reveal">
         Die Minecraft Gilde ist ein deutschsprachiger Minecraft-Java-Server für Vanilla-SMP,
         Survival und Freebuild. Auf unserer dauerhaften Hauptwelt kannst du langfristig bauen,
         während separate Farmwelten der Rohstoffbeschaffung dienen. Wir verzichten auf Pay2Win und
-        setzen technisch auf Paper. Der Server ist ausschließlich für die Java Edition ausgelegt;
-        eine Bedrock-Anbindung bieten wir nicht an.
+        setzen technisch auf Paper. Der Server ist für die Java Edition ausgelegt, ermöglicht dank
+        Geyser aber auch Spielern der Bedrock Edition den Beitritt.
       </p>
 
       <section data-motion="reveal">
         <h2 class="mb-4 text-xl font-semibold tracking-tight">Server auf einen Blick</h2>
         <Card
-          class="mg-card--quick-link mg-card--home-gradient relative overflow-hidden px-4 py-6 sm:px-6 sm:py-7"
+          class="mg-card--quick-link mg-card--home-gradient mg-server-info-card"
         >
           <dl class="grid gap-x-8 gap-y-4 sm:grid-cols-2">
             <div class="flex justify-between gap-4">
@@ -60,8 +56,8 @@ const mapUrl = minecraftGilde.mapUrl;
               <dd class="font-semibold">{minecraftGilde.serverIp}</dd>
             </div>
             <div class="flex justify-between gap-4">
-              <dt class="text-muted">Edition</dt>
-              <dd class="font-semibold">Java Edition</dd>
+              <dt class="text-muted">Beitritt</dt>
+              <dd class="text-right font-semibold">Java Edition und Bedrock über Geyser</dd>
             </div>
             <div class="flex justify-between gap-4">
               <dt class="text-muted">Minecraft-Version</dt>
@@ -94,7 +90,7 @@ const mapUrl = minecraftGilde.mapUrl;
       <section data-motion="reveal">
         <h2 class="mb-4 text-xl font-semibold tracking-tight">Technisches Setup</h2>
         <Card
-          class="mg-card--quick-link mg-card--home-gradient relative overflow-hidden px-4 py-6 sm:px-6 sm:py-7"
+          class="mg-card--quick-link mg-card--home-gradient mg-server-info-card"
         >
           <dl class="grid gap-x-8 gap-y-4 sm:grid-cols-2">
             <div class="flex justify-between gap-4"><dt class="text-muted">CPU</dt><dd class="text-right font-semibold">AMD Ryzen 9 9950X (8 vCores)</dd></div>
@@ -110,7 +106,7 @@ const mapUrl = minecraftGilde.mapUrl;
       <section data-motion="reveal">
         <h2 class="mb-4 text-xl font-semibold tracking-tight">Gameplay &amp; Grundstücksschutz</h2>
         <Card
-          class="mg-card--quick-link mg-card--home-gradient relative overflow-hidden px-4 py-6 sm:px-6 sm:py-7"
+          class="mg-card--quick-link mg-card--home-gradient mg-server-info-card"
         >
           <ul class="mg-list space-y-4">
             <li><strong>Sichtweite:</strong> Die serverseitige Sichtweite beträgt 20 Chunks.</li>

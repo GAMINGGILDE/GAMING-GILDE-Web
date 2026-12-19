@@ -120,13 +120,3 @@ export const minecraftGilde = {
     serverlisteNetVoteUrl: communityListings.serverlisteNet.voteUrl,
   },
 } as const;
-
-// Wird im Browser ueber data-* Attribute am <html>-Element genutzt (ohne sensible Daten).
-export const browserAppConfig = {
-  serverIp: minecraftGilde.serverIp,
-  discordGuildId: minecraftGilde.discord.guildId,
-  discordInvite: minecraftGilde.discord.url,
-  discordInviteCode: minecraftGilde.discord.inviteCode,
-  dynmapUrl: minecraftGilde.mapUrl,
-  statusUrl: minecraftGilde.statusUrl,
-} as const;

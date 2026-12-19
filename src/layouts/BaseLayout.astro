@@ -27,7 +27,7 @@ const jsonLd = noindex
         title,
         description,
       }),
-    );
+    ).replaceAll("<", "\\u003c");
 ---
 
 <!doctype html>
@@ -38,10 +38,6 @@ const jsonLd = noindex
     <meta name="description" content={description} />
     <meta
       name="robots"
-      content={`${noindex ? "noindex, follow" : "index, follow"}, max-image-preview:large`}
-    />
-    <meta
-      name="googlebot"
       content={`${noindex ? "noindex, follow" : "index, follow"}, max-image-preview:large`}
     />
     <meta name="theme-color" content="#111827" />
@@ -67,15 +63,7 @@ const jsonLd = noindex
       name="twitter:image:alt"
       content={`Logo der ${site.name}, einer deutschsprachigen Gaming-Community`}
     />
-    {
-      !noindex && (
-        <>
-          <link rel="canonical" href={canonicalUrl} />
-          <link rel="alternate" hreflang="de" href={canonicalUrl} />
-          <link rel="alternate" hreflang="x-default" href={canonicalUrl} />
-        </>
-      )
-    }
+    {!noindex && <link rel="canonical" href={canonicalUrl} />}
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <title>{title}</title>
     {jsonLd && <script is:inline id="ld-default" type="application/ld+json" set:html={jsonLd} />}

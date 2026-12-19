@@ -3,8 +3,24 @@ import { canonicalFor } from "@/config/site";
 
 type JsonLd = Record<string, unknown>;
 
-const absUrl = (pathOrUrl: string) =>
-  pathOrUrl.startsWith("http") ? pathOrUrl : canonicalFor(pathOrUrl);
+const pageNames: Record<string, string> = {
+  "/geschichte/": "Geschichte",
+  "/event/": "Community-Events",
+  "/gameserver/": "Gameserver",
+  "/impressum/": "Impressum",
+  "/datenschutz/": "Datenschutz",
+  "/minecraft/": "Minecraft Gilde",
+  "/minecraft/serverinfos/": "Serverinfos",
+  "/minecraft/befehle/": "Befehle",
+  "/minecraft/regeln/": "Regeln",
+  "/minecraft/tutorial/": "Tutorial",
+  "/minecraft/voten/": "Voten",
+  "/minecraft/statistiken/": "Statistiken",
+};
+
+const minecraftUrl = canonicalFor("/minecraft/");
+const organization = { "@id": `${site.url}/#organization` };
+const server = { "@id": `${minecraftUrl}#server` };
 
 //Organization JSON-LD (für Brand/Publisher).
 export function buildOrganizationJsonLd(): JsonLd {
@@ -16,9 +32,7 @@ export function buildOrganizationJsonLd(): JsonLd {
     description: site.description,
     logo: {
       "@type": "ImageObject",
-      url: absUrl(site.logoPath),
-      width: 394,
-      height: 380,
+      url: new URL(site.logoPath, site.url).href,
     },
     sameAs: [...site.sameAs],
     areaServed: {
@@ -35,8 +49,8 @@ export function buildOrganizationJsonLd(): JsonLd {
     ],
     contactPoint: {
       "@type": "ContactPoint",
-      contactType: "customer service",
-      email: "webmaster@gaming-gilde.org",
+      contactType: "Kontakt",
+      email: "info@gaming-gilde.org",
       url: "https://discord.gaming-gilde.org",
       availableLanguage: "de",
     },
@@ -52,7 +66,7 @@ export function buildWebSiteJsonLd(): JsonLd {
     name: site.name,
     description: site.description,
     inLanguage: site.locale,
-    publisher: { "@id": `${site.url}/#organization` },
+    publisher: organization,
   };
 }
 
@@ -64,17 +78,17 @@ export function buildWebPageJsonLd(args: {
 }): JsonLd {
   const url = canonicalFor(args.path);
   return {
-    "@type": "WebPage",
+    "@type": url === canonicalFor("/geschichte/") ? "AboutPage" : "WebPage",
     "@id": `${url}#webpage`,
     url,
     name: args.title,
     description: args.description ?? site.description,
     isPartOf: { "@id": `${site.url}/#website` },
     inLanguage: site.locale,
-    primaryImageOfPage: {
-      "@type": "ImageObject",
-      url: absUrl(site.socialImagePath),
-    },
+    publisher: organization,
+    about: url.startsWith(minecraftUrl) ? server : organization,
+    ...(url === minecraftUrl && { mainEntity: server }),
+    ...(url === canonicalFor("/minecraft/tutorial/") && { mainEntity: { "@id": `${url}#howto` } }),
     ...(args.path !== "/" ? { breadcrumb: { "@id": `${url}#breadcrumb` } } : {}),
   };
 }
@@ -85,17 +99,17 @@ export function buildBreadcrumbJsonLd(args: {
 }): JsonLd {
   return {
     "@type": "BreadcrumbList",
-    "@id": `${absUrl(args.items.at(-1)?.path ?? "/")}#breadcrumb`,
+    "@id": `${canonicalFor(args.items.at(-1)?.path ?? "/")}#breadcrumb`,
     itemListElement: args.items.map((it, index) => ({
       "@type": "ListItem",
       position: index + 1,
       name: it.name,
-      item: absUrl(it.path),
+      item: canonicalFor(it.path),
     })),
   };
 }
 
-// Hilfsfunktion: Wir nutzen ein einziges Script mit @graph (empfohlen), damit keine Duplikate entstehen.
+// Gemeinsamer Graph für die Website und die aktuelle Seite.
 export function buildGraphJsonLd(nodes: JsonLd[]): JsonLd {
   return {
     "@context": "https://schema.org",
@@ -109,7 +123,7 @@ export function buildDefaultJsonLdGraph(args?: {
   title?: string;
   description?: string;
 }): JsonLd {
-  const path = args?.path ?? "/";
+  const path = new URL(canonicalFor(args?.path ?? "/")).pathname;
   const title = args?.title ?? site.name;
   const nodes = [
     buildOrganizationJsonLd(),
@@ -121,15 +135,25 @@ export function buildDefaultJsonLdGraph(args?: {
     }),
   ];
 
-  if (path !== "/" && path !== "/404") {
-    nodes.push(
-      buildBreadcrumbJsonLd({
-        items: [
-          { name: "Startseite", path: "/" },
-          { name: title.replace(/\s*\|.*$/, ""), path },
-        ],
-      }),
-    );
+  if (path.startsWith("/minecraft/")) {
+    nodes.push({
+      "@type": "GameServer",
+      ...server,
+      name: "Minecraft Gilde",
+      url: minecraftUrl,
+      game: { "@type": "VideoGame", name: "Minecraft" },
+      description:
+        "Deutschsprachiger Survival-Server der GAMING GILDE für Java und Bedrock mit einer dauerhaften Hauptwelt.",
+    });
+  }
+
+  if (path !== "/") {
+    const items = [{ name: "Startseite", path: "/" }];
+    if (path.startsWith("/minecraft/") && path !== "/minecraft/") {
+      items.push({ name: pageNames["/minecraft/"], path: "/minecraft/" });
+    }
+    items.push({ name: pageNames[path] ?? title, path });
+    nodes.push(buildBreadcrumbJsonLd({ items }));
   }
 
   return buildGraphJsonLd(nodes);

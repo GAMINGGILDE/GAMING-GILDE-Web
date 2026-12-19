@@ -295,3 +295,29 @@ body {
 .card:hover::after {
   left: calc(50% - 20px);
 }
+
+@layer components {
+  .section-label {
+    @apply text-[#00f5ff] text-[0.68rem] font-semibold tracking-[0.14em] uppercase;
+  }
+
+  .legal-link {
+    @apply font-light text-primary hover:underline;
+  }
+
+  .article-heading {
+    @apply relative block text-white text-center;
+  }
+
+  .article-content {
+    @apply my-20 text-white w-full mx-auto;
+  }
+
+  .info-page {
+    @apply mx-auto mt-40 max-w-[1280px] px-5 text-white md:px-10 xl:px-0;
+  }
+
+  .info-page-title {
+    @apply text-3xl font-semibold uppercase tracking-widest lg:text-6xl;
+  }
+}

@@ -10,11 +10,14 @@ import {
   Vote,
   Wand,
 } from "@lucide/astro";
+import MinecraftBackground from "../../components/pages/minecraft/MinecraftBackground.astro";
+import MinecraftHeader from "../../components/pages/minecraft/MinecraftHeader.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import tutorialBackground from "../../assets/gameserver-bg-minecraft.webp";
 import Button from "../../components/ui/Button.astro";
 import Callout from "../../components/ui/Callout.astro";
 import TutorialRoleCards from "../../components/tutorial/TutorialRoleCards.astro";
+import { canonicalFor } from "../../config/site";
 import { site } from "../../lib/site";
 import {
   isTutorialExternalTarget,
@@ -65,10 +68,14 @@ const sections = await Promise.all(
   }),
 );
 
+const tutorialUrl = canonicalFor(Astro.url.pathname);
 const howToLd = JSON.stringify({
   "@context": "https://schema.org",
   "@type": "HowTo",
-  "@id": `${new URL(Astro.url.pathname, site.url).toString()}#howto`,
+  "@id": `${tutorialUrl}#howto`,
+  url: tutorialUrl,
+  inLanguage: site.locale,
+  mainEntityOfPage: { "@id": `${tutorialUrl}#webpage` },
   name: tutorialHowTo.name,
   description: tutorialHowTo.description,
   step: tutorialHowTo.steps.map((step, index) => ({
@@ -94,24 +101,8 @@ const howToLd = JSON.stringify({
   <script is:inline type="application/ld+json" set:html={howToLd} />
 
   <div data-home class="relative isolate min-h-dvh">
-    <div
-      aria-hidden="true"
-      class="absolute inset-x-0 top-0 -z-10 aspect-video min-h-[65vh] bg-cover bg-center"
-      style={{
-        backgroundImage: `linear-gradient(rgb(9 31 51 / 60%), var(--bg)), url("${tutorialBackground.src}")`,
-      }}
-    ></div>
-    <header class="mg-container pt-24 sm:pt-36 lg:pt-44 xl:pt-48 pb-6">
-      <div class="text-left [font-family:var(--font-nova-regular)]" data-motion="reveal">
-        <p class="text-[#00f5ff] text-[0.68rem] font-semibold tracking-[0.14em] uppercase">
-          GAMING GILDE
-        </p>
-        <h1
-          class="mt-3 -ml-[0.06em] [font-family:var(--font-nova-bold)]! text-3xl lg:text-7xl tracking-widest!"
-        >
-          <span class="text-white">MINECRAFT</span> <span class="linear-text">TUTORIAL</span>
-        </h1>
-      </div>
+    <MinecraftBackground src={tutorialBackground.src} />
+    <MinecraftHeader title="TUTORIAL">
       <p class="text-muted mt-8 max-w-3xl" data-motion="reveal" data-motion-delay="70">
         {tutorialHeaderIntro.subtitle}
       </p>
@@ -134,7 +125,7 @@ const howToLd = JSON.stringify({
           );
         })}
       </div>
-    </header>
+    </MinecraftHeader>
 
     <section class="mg-container pb-16">
       <section class="mg-tutorial-quickstart backdrop-blur-[10px]" data-motion="reveal">

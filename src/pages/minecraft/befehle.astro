@@ -1,5 +1,7 @@
 ---
 import { Search, SquareTerminal, Download, X } from "@lucide/astro";
+import MinecraftBackground from "../../components/pages/minecraft/MinecraftBackground.astro";
+import MinecraftHeader from "../../components/pages/minecraft/MinecraftHeader.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Button from "../../components/ui/Button.astro";
 import DividerList from "../../components/ui/DividerList.astro";
@@ -13,27 +15,11 @@ const visibleCategories = categories.filter((category) => category.name !== "Vot
 
 <BaseLayout
   title="Minecraft-Befehle | Minecraft Gilde"
-  description="Serverbefehle der Minecraft Gilde für Homes, Teleports, Grundstücke und Farmwelten mit Suchfunktion und kurzen Erklärungen."
+  description="Finde Minecraft-Befehle für Homes, Teleports, Grundstücke und Farmwelten auf der Minecraft Gilde. Durchsuche die Befehle und ihre Erklärungen."
 >
   <div data-home class="relative isolate min-h-dvh">
-    <div
-      aria-hidden="true"
-      class="absolute inset-x-0 top-0 -z-10 aspect-video min-h-[65vh] bg-cover bg-center"
-      style={{
-        backgroundImage: `linear-gradient(rgb(9 31 51 / 60%), var(--bg)), url("${background.src}")`,
-      }}
-    ></div>
-    <header class="mg-container pt-24 sm:pt-36 lg:pt-44 xl:pt-48 pb-6">
-      <div class="text-left [font-family:var(--font-nova-regular)]" data-motion="reveal">
-        <p class="text-[#00f5ff] text-[0.68rem] font-semibold tracking-[0.14em] uppercase">
-          GAMING GILDE
-        </p>
-        <h1
-          class="mt-3 -ml-[0.06em] [font-family:var(--font-nova-bold)]! text-3xl lg:text-7xl tracking-widest!"
-        >
-          <span class="text-white">MINECRAFT</span> <span class="linear-text">BEFEHLE</span>
-        </h1>
-      </div>
+    <MinecraftBackground src={background.src} />
+    <MinecraftHeader title="BEFEHLE">
       <p class="text-muted mt-8 max-w-3xl" data-motion="reveal" data-motion-delay="70">
         Hier findest du die wichtigsten Befehle der Minecraft Gilde mit kurzer Erklärung. Über die Suche kannst du direkt nach /rtp, /home oder /trust suchen.
       </p>
@@ -44,7 +30,7 @@ const visibleCategories = categories.filter((category) => category.name !== "Vot
         <Button href="/minecraft/regeln/" variant="secondary">Regeln</Button>
         <Button href="/minecraft/tutorial/" variant="ghost">Tutorial</Button>
       </div>
-    </header>
+    </MinecraftHeader>
 
     <section class="mg-container pb-16" data-commands>
       <div
