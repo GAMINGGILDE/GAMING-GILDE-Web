@@ -17,6 +17,8 @@ import PreviewImage6 from "../assets/gameserver-windrose.webp";
 import { minecraftGilde } from "../config/minecraftGilde";
 
 const SERVER_IP = minecraftGilde.serverIp;
+const serverCardWrapper =
+  "relative my-5 before:pointer-events-none before:absolute before:inset-0 before:rounded-[var(--radius)] before:backdrop-blur-[10px]";
 const previews = [
   PreviewImage1,
   PreviewImage2,
@@ -85,64 +87,79 @@ const previews = [
         </h2>
 
         <div data-home style="background: transparent;">
-          <GameServerCard
-            title="Minecraft Gilde"
-            image={logoBigImage}
-            cardClassName="mg-card mg-card--soft mg-card--quick-link mg-card--home-gradient relative px-7 py-1 text-white sm:px-10 sm:py-2"
-            wrapperClassName="mt-0 mb-0"
-            cornerLabel="Langzeitserver"
-            buttonClassName="flex items-center gap-2"
-            buttonSpacingClassName="mt-1"
-            openModal={false}
-          >
-          <Fragment slot="button">
-            <Button
-              ariaLabel="Server-IP kopieren"
-              variant="secondary"
-              size="sm"
-              class="h-9 min-w-0 px-3 font-semibold whitespace-nowrap"
-              data-copy-value={SERVER_IP}
-              data-copy-ip-inline
-              aria-live="polite"
-            >
-              <span class="relative inline-flex items-center justify-center">
-                <span class="font-mono transition-opacity duration-150" data-copy-ip-inline-label-default>
-                  {SERVER_IP}
-                </span>
-                <span
-                  class="pointer-events-none absolute inset-0 inline-flex items-center justify-center gap-1.5 opacity-0 transition-opacity duration-150"
-                  data-copy-ip-inline-label-success
-                  aria-hidden="true"
+          <div class="relative">
+            <div
+              aria-hidden="true"
+              class="pointer-events-none absolute inset-0 rounded-[var(--radius)] backdrop-blur-[10px]"
+            ></div>
+            {[{ paused: false }, { paused: true }].map(({ paused }) => (
+              <GameServerCard
+                title="Minecraft Gilde"
+                image={logoBigImage}
+                cardClassName="mg-card mg-card--soft mg-card--quick-link mg-card--home-gradient relative px-7 py-1 text-white sm:px-10 sm:py-2"
+                wrapperClassName={!paused ? "hidden" : "pointer-events-none mb-5 grayscale opacity-70"}
+                cornerLabel={!paused ? "Langzeitserver" : undefined}
+                buttonClassName="flex items-center gap-2"
+                buttonSpacingClassName="mt-1"
+                openModal={false}
+              >
+              <Fragment slot="button">
+                <Button
+                  disabled={paused}
+                  ariaLabel={!paused ? "Server-IP kopieren" : SERVER_IP}
+                  variant="secondary"
+                  size="sm"
+                  class="h-9 min-w-0 px-3 font-semibold whitespace-nowrap"
+                  data-copy-value={!paused ? SERVER_IP : undefined}
+                  data-copy-ip-inline={!paused ? true : undefined}
+                  aria-live="polite"
                 >
-                  <Check size={14} />
-                  <span>IP kopiert</span>
-                </span>
-              </span>
-            </Button>
-          </Fragment>
+                  <span class="relative inline-flex items-center justify-center">
+                    <span class="font-mono transition-opacity duration-150" data-copy-ip-inline-label-default>
+                      {SERVER_IP}
+                    </span>
+                    <span
+                      class="pointer-events-none absolute inset-0 inline-flex items-center justify-center gap-1.5 opacity-0 transition-opacity duration-150"
+                      data-copy-ip-inline-label-success
+                      aria-hidden="true"
+                    >
+                      <Check size={14} />
+                      <span>IP kopiert</span>
+                    </span>
+                  </span>
+                </Button>
+              </Fragment>
 
-          <Fragment slot="cardText">
-            <p>
-              <strong class="text-[#00f5ff] text-[0.68rem] font-semibold tracking-[0.14em] uppercase">
-                Server-IP
-              </strong>
-            </p>
-          </Fragment>
+              <Fragment slot="cardText">
+                <p>
+                  <strong class="text-[#00f5ff] text-[0.68rem] font-semibold tracking-[0.14em] uppercase">
+                    Server-IP
+                  </strong>
+                </p>
+              </Fragment>
 
-          <Fragment slot="afterButton">
-            <div class="mt-2 pt-1">
-              <div class="text-[#00f5ff] text-[0.68rem] font-semibold tracking-[0.14em] uppercase">
-                Motto
-              </div>
-              <p class="mt-1 text-muted text-sm">
-                Gemeinsam statt einsam – Minecraft, wie es sein soll.
-              </p>
-            </div>
-          </Fragment>
-          </GameServerCard>
+              <Fragment slot="afterButton">
+                <div class="mt-2 pt-1">
+                  <div class="text-[#00f5ff] text-[0.68rem] font-semibold tracking-[0.14em] uppercase">
+                    Hinweis
+                  </div>
+                  <p class="mt-1 text-muted text-sm">
+                    {paused
+                      ? "Die Minecraft Gilde pausiert. Anfang Januar ist geplant wieder in Betrieb zu gehen."
+                      : "Gemeinsam statt einsam – Minecraft, wie es sein soll."}
+                  </p>
+                </div>
+              </Fragment>
+              </GameServerCard>
+            ))}
+            <span class="absolute top-3 right-3 rounded-full bg-primary/25 px-3 py-1 text-[10px] font-semibold uppercase tracking-wide text-white ring-1 ring-primary/60">
+              Pausiert
+            </span>
+          </div>
 
         <GameServerCard
           title="Valheim Gilde"
+          wrapperClassName={serverCardWrapper}
           image={ValheimImage}
           colorVariant="magenta"
           cardClassName="mg-card mg-card--soft mg-card--quick-link mg-card--home-gradient relative px-7 py-1 text-white sm:px-10 sm:py-2"
@@ -223,6 +240,7 @@ const previews = [
 
         <GameServerCard
           title="Blutmond Gilde"
+          wrapperClassName={serverCardWrapper}
           image={SevenDays}
           colorVariant="magenta"
           cardClassName="mg-card mg-card--soft mg-card--quick-link mg-card--home-gradient relative px-7 py-1 text-white sm:px-10 sm:py-2"

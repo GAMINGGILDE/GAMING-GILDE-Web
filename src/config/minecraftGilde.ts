@@ -8,7 +8,7 @@ import logoImage from "../assets/images/branding/logo.webp";
 const externalLinks = {
   discord: "https://discord.gaming-gilde.org",
   gamingGilde: "https://gaming-gilde.org",
-  map: "https://map.minecraft-gilde.de",
+  map: "https://map.gaming-gilde.org",
   status: "https://stats.uptimerobot.com/OnyzM9GmG2",
 } as const;
 
@@ -76,7 +76,7 @@ const apiOrigin = (envApiOrigin ?? defaultApiOrigin).replace(/\/+$/, "");
 export const minecraftGilde = {
   brand: brandConfig,
   legal: legalConfig,
-  serverIp: "minecraft-gilde.de",
+  serverIp: "gaming-gilde.org",
   minecraftVersion: "26.3",
   server: {
     description:

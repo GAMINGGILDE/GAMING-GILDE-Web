@@ -11,6 +11,7 @@ import {
   Wand,
 } from "@lucide/astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import tutorialBackground from "../../assets/gameserver-bg-minecraft.webp";
 import Button from "../../components/ui/Button.astro";
 import Callout from "../../components/ui/Callout.astro";
 import TutorialRoleCards from "../../components/tutorial/TutorialRoleCards.astro";
@@ -92,7 +93,14 @@ const howToLd = JSON.stringify({
 >
   <script is:inline type="application/ld+json" set:html={howToLd} />
 
-  <div data-home class="min-h-dvh">
+  <div data-home class="relative isolate min-h-dvh">
+    <div
+      aria-hidden="true"
+      class="absolute inset-x-0 top-0 -z-10 aspect-video min-h-[65vh] bg-cover bg-center"
+      style={{
+        backgroundImage: `linear-gradient(rgb(9 31 51 / 60%), var(--bg)), url("${tutorialBackground.src}")`,
+      }}
+    ></div>
     <header class="mg-container pt-24 sm:pt-36 lg:pt-44 xl:pt-48 pb-6">
       <div class="text-left [font-family:var(--font-nova-regular)]" data-motion="reveal">
         <p class="text-[#00f5ff] text-[0.68rem] font-semibold tracking-[0.14em] uppercase">
@@ -134,7 +142,7 @@ const howToLd = JSON.stringify({
     </header>
 
     <section class="mg-container pb-16">
-      <section class="mg-tutorial-quickstart" data-motion="reveal">
+      <section class="mg-tutorial-quickstart backdrop-blur-[10px]" data-motion="reveal">
         <h2 class="text-xl font-semibold tracking-tight">{tutorialQuickstart.title}</h2>
         <p class="text-muted mt-2 text-sm">{tutorialQuickstart.subtitle}</p>
         <Callout

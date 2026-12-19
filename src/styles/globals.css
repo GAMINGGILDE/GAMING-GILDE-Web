@@ -136,6 +136,12 @@ body {
   border-radius: 15px;
 }
 
+.card-background.home-about-card,
+.card-background.home-gameservers-cta {
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
 .card-background.home-about-card {
   background: linear-gradient(135deg, rgba(255, 45, 149, 0.2), rgba(0, 245, 255, 0.2));
   box-shadow: none;

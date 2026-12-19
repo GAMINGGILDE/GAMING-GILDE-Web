@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import rulesBackground from "../../assets/gameserver-bg-minecraft.png";
 import Card from "../../components/ui/Card.astro";
 import DividerList from "../../components/ui/DividerList.astro";
 import Callout from "../../components/ui/Callout.astro";
@@ -17,7 +18,14 @@ const discordUrl = minecraftGilde.discord.url;
   title="Minecraft-Serverregeln | Minecraft Gilde"
   description="Lies die Regeln der Minecraft Gilde zu Griefing, Farmwelten, Mods, AFK-Farmen, Redstone, Handel und fairem Verhalten."
 >
-  <div data-home class="min-h-dvh">
+  <div data-home class="relative isolate min-h-dvh">
+    <div
+      aria-hidden="true"
+      class="absolute inset-x-0 top-0 -z-10 aspect-video min-h-[65vh] bg-cover bg-center"
+      style={{
+        backgroundImage: `linear-gradient(rgb(9 31 51 / 60%), var(--bg)), url("${rulesBackground.src}")`,
+      }}
+    ></div>
     <section class="mg-container pt-24 sm:pt-36 lg:pt-44 xl:pt-48 pb-6">
       <div class="text-left [font-family:var(--font-nova-regular)]" data-motion="reveal">
         <p class="pl-px text-[#00f5ff] text-[0.68rem] font-semibold tracking-[0.14em] uppercase">
@@ -56,7 +64,7 @@ const discordUrl = minecraftGilde.discord.url;
     <section class="mg-container pb-16">
       <div class="grid gap-4" data-motion-stagger="80">
         <Card
-          class="mg-card--quick-link mg-card--home-gradient flex items-start gap-4 p-6 sm:gap-5 sm:p-7"
+          class="mg-card--quick-link mg-card--home-gradient flex items-start gap-4 p-6 backdrop-blur-[10px] sm:gap-5 sm:p-7"
           reveal
         >
           <div class="border-border/70 bg-accent/10 text-accent flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border sm:h-14 sm:w-14">

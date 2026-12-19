@@ -8,6 +8,8 @@ import PreviewImage4 from "../../../assets/impressum-bg-4.webp";
 import PreviewImage5 from "../../../assets/impressum-bg-5.webp";
 
 const previews = [PreviewImage, PreviewImage2, PreviewImage3, PreviewImage4, PreviewImage5];
+const socialButtonClass =
+  "bg-sub py-2 px-5 my-2 rounded-lg flex justify-between w-[11rem] backdrop-blur-[20px]";
 ---
 
     <div>
@@ -37,7 +39,7 @@ const previews = [PreviewImage, PreviewImage2, PreviewImage3, PreviewImage4, Pre
                 Unsere Social-Media-Kanäle
               </h2>
 
-              <div class="bg-sub py-2 px-5 my-2 rounded-lg flex justify-between w-[11rem]">
+              <div class={socialButtonClass}>
                 <p class="font-semibold">YouTube</p>
 
                 <a
@@ -49,7 +51,7 @@ const previews = [PreviewImage, PreviewImage2, PreviewImage3, PreviewImage4, Pre
                 </a>
               </div>
 
-              <div class="bg-sub py-2 px-5 my-2 rounded-lg flex justify-between w-[11rem]">
+              <div class={socialButtonClass}>
                 <p class="font-semibold">Twitch</p>
                 <a
                   class="text-primary hover:underline"
@@ -59,7 +61,7 @@ const previews = [PreviewImage, PreviewImage2, PreviewImage3, PreviewImage4, Pre
                   <Icon name="fa6-brands:twitch" class="w-6 h-6 text-white hover:text-primary" />
                 </a>
               </div>
-              <div class="bg-sub py-2 px-5 my-2 rounded-lg flex justify-between w-[11rem]">
+              <div class={socialButtonClass}>
                 <p class="font-semibold">TikTok</p>
                 <a
                   class="text-primary hover:underline"
@@ -69,7 +71,7 @@ const previews = [PreviewImage, PreviewImage2, PreviewImage3, PreviewImage4, Pre
                   <Icon name="fa6-brands:tiktok" class="w-6 h-6 text-white hover:text-primary" />
                 </a>
               </div>
-              <div class="bg-sub py-2 px-5 my-2 rounded-lg flex justify-between w-[11rem]">
+              <div class={socialButtonClass}>
                 <p class="font-semibold">Discord</p>
                 <a
                   class="text-primary hover:underline"
