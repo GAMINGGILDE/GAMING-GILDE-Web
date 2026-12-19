@@ -8,7 +8,6 @@ export const HOME_ANCHORS: AnchorItem[] = [
   { href: "#vanilla", label: "Vanilla+" },
   { href: "#start", label: "Start" },
   { href: "#live", label: "Live" },
-  { href: "#support", label: "Voting & Hilfe" },
   { href: "#links", label: "Mehr" },
   { href: "#join", label: "Join" },
 ];

@@ -1,74 +1,20 @@
 /* Home-spezifisches Verhalten: Einmal pro Mount initialisieren und Cleanup zurueckgeben. */
 
+import { initServerIpCopy } from "./app/server-ip-copy";
 import { initHomeGallery } from "./home/gallery";
+import { initLiveCounts } from "./home/live-counts";
 import { initHomeQuickNav } from "./home/quick-nav";
 import { initHomeWorldAge } from "./home/world-age";
 
 export function initHomeApp(): () => void {
   const stopGallery = initHomeGallery();
+  const stopCounts = initLiveCounts();
   const stopQuickNav = initHomeQuickNav();
   initHomeWorldAge();
 
-  const copyButtons = Array.from(
-    document.querySelectorAll<HTMLButtonElement>("[data-copy-ip-inline]"),
-  );
-  const resetTimers = new Map<HTMLButtonElement, number>();
+  const stopCopy = initServerIpCopy();
   const gameServerCopyAlert = document.querySelector<HTMLElement>("[data-gameserver-copy-alert]");
   let gameServerCopyAlertTimer: number | undefined;
-
-  const onCopyClick = async (event: MouseEvent): Promise<void> => {
-    const button = event.currentTarget;
-    if (!(button instanceof HTMLButtonElement)) return;
-
-    const label = button.querySelector<HTMLElement>("[data-copy-ip-inline-label-default]");
-    const ip = label?.textContent?.trim();
-    if (!label || !ip) return;
-
-    const previousTimer = resetTimers.get(button);
-    if (previousTimer !== undefined) window.clearTimeout(previousTimer);
-
-    button.removeAttribute("data-copied");
-    button.removeAttribute("data-copy-failed");
-    button.setAttribute("aria-label", "Server-IP kopieren");
-    label.textContent = ip;
-
-    try {
-      await navigator.clipboard.writeText(ip);
-      button.setAttribute("data-copied", "true");
-      button.setAttribute("aria-label", "IP kopiert");
-    } catch (error) {
-      console.error("Die Server-IP konnte nicht in die Zwischenablage kopiert werden.", error);
-      button.setAttribute("data-copy-failed", "true");
-      button.setAttribute("aria-label", "Kopieren nicht möglich");
-      label.textContent = "Kopieren nicht möglich";
-    }
-
-    resetTimers.set(
-      button,
-      window.setTimeout(() => {
-        button.removeAttribute("data-copied");
-        button.removeAttribute("data-copy-failed");
-        button.setAttribute("aria-label", "Server-IP kopieren");
-        label.textContent = ip;
-        resetTimers.delete(button);
-      }, 1800),
-    );
-  };
-
-  copyButtons.forEach((button) => button.addEventListener("click", onCopyClick));
-
-  const onCopyTriggerClick = (event: MouseEvent): void => {
-    const target = event.target;
-    if (!(target instanceof Element)) return;
-
-    const trigger = target.closest("[data-copy-ip-trigger]");
-    const copyButton = trigger
-      ?.closest(".my-5")
-      ?.querySelector<HTMLButtonElement>("[data-copy-ip-inline]");
-    copyButton?.click();
-  };
-
-  document.addEventListener("click", onCopyTriggerClick);
 
   const onGameServerClick = async (event: MouseEvent): Promise<void> => {
     const target = event.target;
@@ -128,10 +74,9 @@ export function initHomeApp(): () => void {
 
   return () => {
     stopGallery();
+    stopCounts();
     stopQuickNav();
-    copyButtons.forEach((button) => button.removeEventListener("click", onCopyClick));
-    resetTimers.forEach((timer) => window.clearTimeout(timer));
-    document.removeEventListener("click", onCopyTriggerClick);
+    stopCopy();
     document.removeEventListener("click", onGameServerClick);
     if (gameServerCopyAlertTimer !== undefined) {
       window.clearTimeout(gameServerCopyAlertTimer);

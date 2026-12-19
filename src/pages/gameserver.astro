@@ -87,75 +87,77 @@ const previews = [
         </h2>
 
         <div data-home style="background: transparent;">
-          <div class="relative">
-            <div
-              aria-hidden="true"
-              class="pointer-events-none absolute inset-0 rounded-[var(--radius)] backdrop-blur-[10px]"
-            ></div>
-            {[{ paused: false }, { paused: true }].map(({ paused }) => (
+          {[true, false].map((minecraftPaused) => (
+            <div class="relative" hidden={!minecraftPaused}>
+              <div
+                aria-hidden="true"
+                class="pointer-events-none absolute inset-0 rounded-[var(--radius)] backdrop-blur-[10px]"
+              ></div>
               <GameServerCard
                 title="Minecraft Gilde"
                 image={logoBigImage}
                 cardClassName="mg-card mg-card--soft mg-card--quick-link mg-card--home-gradient relative px-7 py-1 text-white sm:px-10 sm:py-2"
-                wrapperClassName={!paused ? "hidden" : "pointer-events-none mb-5 grayscale opacity-70"}
-                cornerLabel={!paused ? "Langzeitserver" : undefined}
+                wrapperClassName={minecraftPaused ? "pointer-events-none mb-5 grayscale opacity-70" : "mb-5"}
+                cornerLabel={minecraftPaused ? undefined : "Langzeitserver"}
                 buttonClassName="flex items-center gap-2"
                 buttonSpacingClassName="mt-1"
                 openModal={false}
               >
-              <Fragment slot="button">
-                <Button
-                  disabled={paused}
-                  ariaLabel={!paused ? "Server-IP kopieren" : SERVER_IP}
-                  variant="secondary"
-                  size="sm"
-                  class="h-9 min-w-0 px-3 font-semibold whitespace-nowrap"
-                  data-copy-value={!paused ? SERVER_IP : undefined}
-                  data-copy-ip-inline={!paused ? true : undefined}
-                  aria-live="polite"
-                >
-                  <span class="relative inline-flex items-center justify-center">
-                    <span class="font-mono transition-opacity duration-150" data-copy-ip-inline-label-default>
-                      {SERVER_IP}
+                <Fragment slot="button">
+                  <Button
+                    disabled={minecraftPaused}
+                    ariaLabel={minecraftPaused ? SERVER_IP : "Server-IP kopieren"}
+                    variant="secondary"
+                    size="sm"
+                    class="h-9 min-w-0 px-3 font-semibold whitespace-nowrap"
+                    data-copy-value={minecraftPaused ? undefined : SERVER_IP}
+                    data-copy-ip-inline={!minecraftPaused}
+                    aria-live="polite"
+                  >
+                    <span class="relative inline-flex items-center justify-center">
+                      <span class="font-mono transition-opacity duration-150" data-copy-ip-inline-label-default>
+                        {SERVER_IP}
+                      </span>
+                      <span
+                        class="pointer-events-none absolute inset-0 inline-flex items-center justify-center gap-1.5 opacity-0 transition-opacity duration-150"
+                        data-copy-ip-inline-label-success
+                        aria-hidden="true"
+                      >
+                        <Check size={14} />
+                        <span>IP kopiert</span>
+                      </span>
                     </span>
-                    <span
-                      class="pointer-events-none absolute inset-0 inline-flex items-center justify-center gap-1.5 opacity-0 transition-opacity duration-150"
-                      data-copy-ip-inline-label-success
-                      aria-hidden="true"
-                    >
-                      <Check size={14} />
-                      <span>IP kopiert</span>
-                    </span>
-                  </span>
-                </Button>
-              </Fragment>
+                  </Button>
+                </Fragment>
 
-              <Fragment slot="cardText">
-                <p>
-                  <strong class="text-[#00f5ff] text-[0.68rem] font-semibold tracking-[0.14em] uppercase">
-                    Server-IP
-                  </strong>
-                </p>
-              </Fragment>
-
-              <Fragment slot="afterButton">
-                <div class="mt-2 pt-1">
-                  <div class="text-[#00f5ff] text-[0.68rem] font-semibold tracking-[0.14em] uppercase">
-                    Hinweis
-                  </div>
-                  <p class="mt-1 text-muted text-sm">
-                    {paused
-                      ? "Die Minecraft Gilde pausiert. Anfang Januar ist geplant wieder in Betrieb zu gehen."
-                      : "Gemeinsam statt einsam – Minecraft, wie es sein soll."}
+                <Fragment slot="cardText">
+                  <p>
+                    <strong class="text-[#00f5ff] text-[0.68rem] font-semibold tracking-[0.14em] uppercase">
+                      Server-IP
+                    </strong>
                   </p>
-                </div>
-              </Fragment>
+                </Fragment>
+
+                <Fragment slot="afterButton">
+                  <div class="mt-2 pt-1">
+                    <div class="text-[#00f5ff] text-[0.68rem] font-semibold tracking-[0.14em] uppercase">
+                      Hinweis
+                    </div>
+                    <p class="mt-1 text-muted text-sm">
+                      {minecraftPaused
+                        ? "Die Minecraft Gilde pausiert. Anfang Januar 2027 wird der Betrieb mit einigen Änderungen wiederaufgenommen."
+                        : "Gemeinsam statt einsam – Minecraft, wie es sein soll."}
+                    </p>
+                  </div>
+                </Fragment>
               </GameServerCard>
-            ))}
-            <span class="absolute top-3 right-3 rounded-full bg-primary/25 px-3 py-1 text-[10px] font-semibold uppercase tracking-wide text-white ring-1 ring-primary/60">
-              Pausiert
-            </span>
-          </div>
+              {minecraftPaused && (
+                <span class="absolute top-3 right-3 rounded-full bg-primary/25 px-3 py-1 text-[10px] font-semibold uppercase tracking-wide text-white ring-1 ring-primary/60">
+                  Pausiert
+                </span>
+              )}
+            </div>
+          ))}
 
         <GameServerCard
           title="Valheim Gilde"

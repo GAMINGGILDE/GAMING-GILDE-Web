@@ -27,7 +27,7 @@ import {
   tutorialQuickstartActions,
   tutorialQuickstartCallout,
 } from "../../data/tutorial";
-import { minecraftGilde } from "../../config/minecraftGilde";
+import JoinModal from "../../components/home/JoinModal.astro";
 import "../../styles/minecraft-home.css";
 
 const SECTION_ICONS = {
@@ -116,13 +116,8 @@ const howToLd = JSON.stringify({
         {tutorialHeaderIntro.subtitle}
       </p>
       <div class="mt-6 flex flex-wrap gap-3" data-motion="reveal" data-motion-delay="120">
-        <Button
-          variant="primary"
-          class="gap-2"
-          data-copy-ip={minecraftGilde.serverIp}
-          aria-live="polite"
-        >
-          <Download size={18} /> <span data-copy-ip-label>Jetzt Spielen</span>
+        <Button variant="primary" class="gap-2" data-copy-ip>
+          <Download size={18} /> Jetzt Spielen
         </Button>
         {tutorialHeaderActions.map((action) => {
           const Icon = action.icon ? ACTION_ICONS[action.icon] : null;
@@ -237,25 +232,15 @@ const howToLd = JSON.stringify({
         </Callout>
       </div>
     </section>
+    <JoinModal />
   </div>
 
-  <script is:inline>
-    document.querySelectorAll("[data-copy-ip]").forEach((button) => {
-      button.addEventListener("click", async () => {
-        const label = button.querySelector("[data-copy-ip-label]");
-        if (!(label instanceof HTMLElement)) return;
-        const originalText = label.textContent;
-        try {
-          await navigator.clipboard.writeText(button.getAttribute("data-copy-ip") ?? "");
-          label.textContent = "IP kopiert!";
-          window.setTimeout(() => {
-            label.textContent = originalText;
-          }, 1800);
-        } catch {
-          label.textContent = "Kopieren nicht möglich";
-        }
-      });
-    });
+  <script>
+    import { initServerIpCopy } from "../../scripts/app/server-ip-copy";
+    import { initLiveCounts } from "../../scripts/home/live-counts";
+
+    initServerIpCopy();
+    initLiveCounts();
 
     const openSectionFromHash = () => {
       const section = document.getElementById(window.location.hash.slice(1));

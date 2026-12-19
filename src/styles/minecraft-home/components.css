@@ -621,12 +621,27 @@
 
   .mg-card.mg-card--quick-link.mg-card--home-gradient,
   .mg-accordion.mg-tutorial-section,
-  .mg-tutorial-quickstart {
-    background: linear-gradient(
+  .mg-tutorial-quickstart,
+  #join-modal .mg-modal-panel {
+    --mg-home-gradient: linear-gradient(
       135deg,
       color-mix(in oklab, var(--accent) 10%, transparent) 0%,
       color-mix(in oklab, var(--accent2) 10%, transparent) 100%
     );
+  }
+
+  #join-modal .mg-modal-panel {
+    background-image: var(--mg-home-gradient);
+  }
+
+  #join-modal .mg-modal-header {
+    background-color: transparent;
+  }
+
+  .mg-card.mg-card--quick-link.mg-card--home-gradient,
+  .mg-accordion.mg-tutorial-section,
+  .mg-tutorial-quickstart {
+    background: var(--mg-home-gradient);
     box-shadow: none;
   }
 

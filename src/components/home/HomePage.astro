@@ -1,5 +1,6 @@
 ---
 import HomeQuickNav from './HomeQuickNav.astro';
+import JoinModal from './JoinModal.astro';
 
 import HomeHero from './sections/HomeHero.astro';
 import HomeUsps from './sections/HomeUsps.astro';
@@ -7,7 +8,6 @@ import HomeAbout from './sections/HomeAbout.astro';
 import HomeVanillaPlus from './sections/HomeVanillaPlus.astro';
 import HomeStartSteps from './sections/HomeStartSteps.astro';
 import HomeLive from './sections/HomeLive.astro';
-import HomeSupport from './sections/HomeSupport.astro';
 import HomeQuickLinks from './sections/HomeQuickLinks.astro';
 import HomeJoinCta from './sections/HomeJoinCta.astro';
 
@@ -35,7 +35,7 @@ const { anchorItems, galleryImages } = Astro.props as Props;
   <HomeVanillaPlus />
   <HomeStartSteps />
   <HomeLive />
-  <HomeSupport />
   <HomeQuickLinks />
   <HomeJoinCta />
+  <JoinModal />
 </div>

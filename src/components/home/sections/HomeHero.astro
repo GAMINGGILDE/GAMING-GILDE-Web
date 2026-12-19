@@ -175,11 +175,11 @@ const heroSpacingClass = hasAlert
         </span>
       </button>
       <Button
-        ariaLabel="Server-IP kopieren"
+        ariaLabel="Jetzt spielen"
         variant="secondary"
         size="sm"
         class="h-9 w-9 p-0"
-        data-copy-ip-trigger
+        data-copy-ip
       >
         <Download size={16} />
       </Button>
@@ -199,15 +199,18 @@ const heroSpacingClass = hasAlert
     <Fragment slot="afterButton">
       <div class="mt-2 pt-1">
         <div class="text-[#00f5ff] text-[0.68rem] font-semibold tracking-[0.14em] uppercase">Live</div>
-        <div class="mt-1 flex flex-wrap items-center gap-x-6 gap-y-1 text-sm">
+        <div class="mt-1 flex flex-wrap items-center gap-x-6 gap-y-1 text-sm" aria-live="polite" aria-atomic="true">
           <span class="inline-flex items-center gap-2">
             <Users size={16} />
-            <span class="font-semibold" data-mc-online>0</span>
+            <span class="font-semibold" data-mc-online={SERVER_IP}>…</span>
             <span class="text-muted">Minecraft</span>
           </span>
           <span class="inline-flex items-center gap-2">
             <Users size={16} />
-            <span class="font-semibold" data-discord-online>0</span>
+            <span
+              class="font-semibold"
+              data-discord-online={minecraftGilde.discord.guildId}
+              data-invite={minecraftGilde.discord.inviteCode}>…</span>
             <span class="text-muted">Discord</span>
           </span>
         </div>

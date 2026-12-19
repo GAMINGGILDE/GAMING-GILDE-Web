@@ -2,7 +2,7 @@ import { minecraftGilde } from "../config/minecraftGilde";
 
 const tutorialLinks = {
   rules: "/minecraft/regeln/",
-  commands: "/minecraft/tutorial/#03-befehle",
+  commands: "/minecraft/befehle/",
   vote: "/minecraft/voten/",
   dynmap: minecraftGilde.mapUrl,
   discord: minecraftGilde.discord.url,
@@ -95,11 +95,6 @@ export const tutorialQuickstartActions: readonly TutorialAction[] = [
   {
     label: "Befehle",
     target: "commands",
-    variant: "secondary",
-  },
-  {
-    label: "Voten",
-    target: "vote",
     variant: "secondary",
   },
 ];
