@@ -1,0 +1,15 @@
+---
+interface Props {
+  src: string;
+}
+
+const { src } = Astro.props;
+---
+
+<div
+  aria-hidden="true"
+  class="absolute inset-x-0 top-0 -z-10 aspect-video min-h-[65vh] bg-cover bg-center"
+  style={{
+    backgroundImage: `linear-gradient(rgb(9 31 51 / 60%), var(--bg)), url("${src}")`,
+  }}
+></div>
