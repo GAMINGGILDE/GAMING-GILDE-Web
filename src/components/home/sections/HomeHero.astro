@@ -142,7 +142,7 @@ const heroSpacingClass = hasAlert
     title="Minecraft Gilde"
     image={logoBigImage}
     cardClassName="mg-card mg-card--soft mg-card--quick-link mg-card--home-gradient relative px-7 py-1 text-white backdrop-blur-[10px] sm:px-10 sm:py-2"
-    wrapperClassName="mt-0 mb-0"
+    wrapperClassName="mt-0 mb-0 has-[[data-mc-offline]]:grayscale has-[[data-mc-offline]]:opacity-70"
     cornerLabel="Langzeitserver"
     buttonClassName="flex items-center gap-2"
     buttonSpacingClassName="mt-1"
@@ -197,7 +197,7 @@ const heroSpacingClass = hasAlert
     </Fragment>
 
     <Fragment slot="afterButton">
-      <div class="mt-2 pt-1">
+      <div class="group/live mt-2 pt-1">
         <div class="text-[#00f5ff] text-[0.68rem] font-semibold tracking-[0.14em] uppercase">Live</div>
         <div class="mt-1 flex flex-wrap items-center gap-x-6 gap-y-1 text-sm" aria-live="polite" aria-atomic="true">
           <span class="inline-flex items-center gap-2">
@@ -213,6 +213,16 @@ const heroSpacingClass = hasAlert
               data-invite={minecraftGilde.discord.inviteCode}>…</span>
             <span class="text-muted">Discord</span>
           </span>
+        </div>
+        <div class="mt-3 hidden group-has-[[data-mc-offline]]/live:block">
+          <strong class="text-[#00f5ff] text-[0.68rem] font-semibold tracking-[0.14em] uppercase">
+            Hinweis
+          </strong>
+          <p class="mt-1 text-sm leading-relaxed">
+            Unser Minecraft-Server befindet sich derzeit in einer außerplanmäßigen Wartung.
+            Wir arbeiten bereits daran und geben euch schnellstmöglich weitere Informationen
+            über unseren Discord-Server.
+          </p>
         </div>
       </div>
     </Fragment>

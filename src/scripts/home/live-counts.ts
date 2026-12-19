@@ -125,6 +125,7 @@ function watchCount(
     const stale = value !== "—" && age >= maxAge;
     if (element) {
       element.textContent = value;
+      if (tile === "mc-online") element.toggleAttribute("data-mc-offline", value === "Offline");
       element.title = stale ? "Zuletzt bekannter Stand" : "";
     }
     const online = value !== "Offline" && value !== "—";
