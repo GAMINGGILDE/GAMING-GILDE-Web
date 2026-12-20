@@ -1,11 +1,13 @@
 ---
-import DiscordFrame from "../../IFrame/DiscordFrame.astro";
+import DiscordCard from "./DiscordCard.astro";
 ---
 
     <div class="container m-auto mt-16">
       <div class="grid grid-cols-12 items-center lg:gap-x-10">
         <div class="col-span-12 lg:col-span-8 mb-3">
-          <p class="linear-text text-xs lg:text-base uppercase">Komm und Spiel mit uns!</p>
+          <p class="section-label">
+            Komm und Spiel mit uns!
+          </p>
           <h2 class="text-white text-3xl lg:text-4xl font-semibold mt-2 lg:mt-5">
             Was dich bei uns erwartet
           </h2>
@@ -40,7 +42,7 @@ import DiscordFrame from "../../IFrame/DiscordFrame.astro";
           </p>
         </div>
         <div class="col-span-12 lg:col-span-4 lg:mt-0 mt-7">
-          <DiscordFrame />
+          <DiscordCard />
         </div>
       </div>
     </div>

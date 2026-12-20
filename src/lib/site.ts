@@ -3,7 +3,7 @@ export const site = {
   name: "GAMING GILDE",
   url: "https://gaming-gilde.org",
   description:
-    "Wir sind eine junge Gaming-Community. Wir wollen in einem positiven Umfeld gemeinsam Spaß beim Spielen haben. Dazu sind wir immer auf der Suche nach neuen Spielgefährten*innen.",
+    "Die GAMING GILDE ist eine deutschsprachige Gaming-Community für gemeinsames Spielen, Austausch auf Discord, Community-Events und Gameserver.",
   locale: "de",
 
   //Stabiler Logo-Pfad (liegt in /public), damit er auch in JSON-LD genutzt werden kann.

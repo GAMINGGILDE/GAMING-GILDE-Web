@@ -1,0 +1,28 @@
+---
+import Button from '../../ui/Button.astro';
+import HomeSection from '../HomeSection.astro';
+import { minecraftGilde } from '../../../config/minecraftGilde';
+import { ArrowRight, Download } from '@lucide/astro';
+
+const DISCORD_URL = minecraftGilde.discord.url;
+const SERVER_IP = minecraftGilde.serverIp;
+---
+
+<HomeSection id="join" size="normal">
+  <div data-motion="reveal">
+    <h2 class="mg-section-title">Bereit für dein nächstes Projekt?</h2>
+    <p class="text-muted mt-4 max-w-2xl">
+      Wenn du Lust auf ein langfristiges Survival-Projekt hast, verbinde dich über{' '}
+      <strong>{SERVER_IP}</strong> und such dir deinen Platz auf unserer dauerhaften Hauptwelt –
+      ohne Weltreset und ohne Pay2Win.
+    </p>
+    <div class="mt-7 flex flex-wrap gap-3">
+      <Button variant="primary" class="gap-2" data-copy-ip>
+        <Download size={18} /> Jetzt Spielen
+      </Button>
+      <Button href={DISCORD_URL} external variant="secondary" class="gap-2">
+        Discord <ArrowRight size={18} />
+      </Button>
+    </div>
+  </div>
+</HomeSection>

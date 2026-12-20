@@ -20,6 +20,7 @@
   "dependencies": {
     "@astrojs/sitemap": "^3.7.3",
     "@iconify-json/fa6-brands": "^1.2.6",
+    "@lucide/astro": "^1.89.0",
     "astro": "^7.0.0",
     "astro-icon": "^1.1.5"
   },

@@ -1,0 +1,45 @@
+---
+export type AnchorItem = {
+  href: string;
+  label: string;
+};
+
+export interface Props {
+  items: AnchorItem[];
+  class?: string;
+}
+
+const { items, class: className = '' } = Astro.props as Props;
+---
+
+<nav
+  aria-label="Schnellnavigation Startseite"
+  data-home-quick-nav
+  class={`z-40 md:sticky md:top-[calc(4rem+env(safe-area-inset-top))] ${className}`.trim()}
+>
+  <div class="mg-container">
+    <div
+      class="mg-card mg-card--soft mg-card--quick-link mg-card--quick-nav mg-card--home-gradient p-4 backdrop-blur-[10px] sm:p-5"
+    >
+      <div class="px-3 sm:px-5">
+        <p class="text-[#00f5ff] mb-2 text-[0.68rem] font-semibold tracking-[0.16em] uppercase">
+          Schnellnavigation
+        </p>
+
+        <ul class="flex flex-wrap gap-2" role="list">
+          {items.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                aria-label={`Zu ${item.label} springen`}
+                class="mg-btn mg-btn--sm mg-btn--secondary"
+              >
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </div>
+</nav>

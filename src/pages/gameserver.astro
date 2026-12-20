@@ -2,16 +2,23 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Header from "../components/Header/Header.astro";
 import GameServerCard from "../components/Card/GameServerCard.astro";
-import MinecraftGildeLogo from "../assets/mg-logo-full.png";
-import SevenDays from "../assets/gameserver-7Days.webp";
-import ValheimImage from "../assets/gameserver-valheim.webp";
+import Button from "../components/ui/Button.astro";
+import { ArrowRight, Check } from "@lucide/astro";
+import "../styles/minecraft-home.css";
+import SevenDays from "../assets/gameserver-7DaysToDie.png";
+import ValheimImage from "../assets/gameserver-valheim.png";
+import logoBigImage from "../assets/images/branding/logo-big.webp";
 import PreviewImage1 from "../assets/gameserver-bg-minecraft.webp";
 import PreviewImage2 from "../assets/gameserver-bg-satisfactory.webp";
 import PreviewImage3 from "../assets/gameserver-bg-corekeeper.webp";
 import PreviewImage4 from "../assets/gameserver-bg-7Days.webp";
 import PreviewImage5 from "../assets/gameserver-bg-valheim.webp";
 import PreviewImage6 from "../assets/gameserver-windrose.webp";
+import { minecraftGilde } from "../config/minecraftGilde";
 
+const SERVER_IP = minecraftGilde.serverIp;
+const serverCardWrapper =
+  "relative my-5 before:pointer-events-none before:absolute before:inset-0 before:rounded-[var(--radius)] before:backdrop-blur-[10px]";
 const previews = [
   PreviewImage1,
   PreviewImage2,
@@ -24,11 +31,11 @@ const previews = [
 ---
 
 <BaseLayout
-  title="GAMING GILDE | Eine junge Gaming Community"
-  description="Entdecke die deutschen Gameserver der GAMING GILDE: Minecraft Vanilla SMP, Valheim Plus, 7 Days to Die und weitere Community-Server."
+  title="Gameserver: Valheim, 7 Days to Die & Minecraft | GAMING GILDE"
+  description="Entdecke die Gameserver der GAMING GILDE für Valheim Plus, 7 Days to Die und Minecraft. Aktuelle Verfügbarkeit und Serverinfos findest du hier."
 >
   <div>
-    <Header previews={previews} noText />
+    <Header previews={previews} noText noTextSpacing />
 
     <div
       id="gameserver-copy-alert"
@@ -38,198 +45,266 @@ const previews = [
       Die Adresse wurde in die Zwischenablage kopiert
     </div>
 
-    <div class="xl:px-0 px-5 md:px-10 mt-40 max-w-[1280px] mx-auto">
+    <div class="xl:px-0 px-5 md:px-10 mt-24 sm:mt-36 lg:mt-44 xl:mt-48 max-w-[1280px] mx-auto">
       <div class="relative block text-white">
         <div class="grid grid-cols-12 gap-x-0 lg:gap-x-10">
           <div class="col-span-12 lg:col-span-8">
-            <h2 class="linear-text font-medium uppercase text-sm">GAMING GILDE</h2>
+            <p class="section-label">
+              GAMING GILDE
+            </p>
 
             <h1
-              class="flex flex-row m-0 p-0 uppercase mt-3 pr-5 [font-family:var(--font-nova-bold)] text-3xl lg:text-7xl tracking-widest"
+              class="flex flex-row m-0 -ml-px lg:-ml-[3px] p-0 uppercase mt-3 pr-5 [font-family:var(--font-nova-bold)] text-3xl lg:text-7xl tracking-widest"
             >
               <span>GAME</span><span class="linear-text">SERVER</span>
             </h1>
           </div>
           <div class="col-span-12 lg:col-span-4">
             <p class="mt-8 font-light">
-              <strong>Nice, dass du uns gefunden hast!</strong>
+              <strong class="section-label">
+                Fragen & Community
+              </strong>
               <br />
-              Check mal ab, ob wir dein Vibe sind und ob du hier andocken willst. Wir warten schon
-              auf dich.
+              Hier findest du den Status unserer Server für <a class="text-primary hover:underline" href="/minecraft/">Minecraft</a>, Valheim Plus und 7 Days to Die. Fragen beantworten wir auf Discord.
             </p>
 
-            <a
+            <Button
               href="https://discord.gaming-gilde.org"
-              target="_blank"
-              class="inline-block mt-7 py-2 px-3 text-white rounded-lg transition duration-300 md:border-0 p-0 bg-primary hover:bg-primaryHover"
+              external
+              variant="secondary"
+              class="mt-7 w-full justify-center gap-2 sm:w-auto"
+              style="--accent: #ff2d95; --accent2: #00f5ff; --surface-solid: #071522; --bg: #010b14; --border: rgb(255 255 255 / 16%); --fg: #f5f7fa; --ring: rgb(255 45 149 / 48%);"
             >
-              Discord beitreten
-            </a>
+              Discord <ArrowRight size={18} />
+            </Button>
           </div>
         </div>
       </div>
 
-      <div class="mt-30 my-20">
-        <h2 class="text-lg lg:text-5xl font-semibold mb-10 text-white">
+      <div class="mt-20 my-20">
+        <h2 class="-ml-px lg:-ml-0.5 text-lg lg:text-4xl font-semibold mb-10 text-white">
           Unsere aktuellen Gameserver
         </h2>
 
+        <div data-home style="background: transparent;">
+          {[true, false].map((minecraftPaused) => (
+            <div class="relative" hidden={!minecraftPaused}>
+              <div
+                aria-hidden="true"
+                class="pointer-events-none absolute inset-0 rounded-[var(--radius)] backdrop-blur-[10px]"
+              ></div>
+              <GameServerCard
+                title="Minecraft Gilde"
+                image={logoBigImage}
+                cardClassName="mg-card mg-card--soft mg-card--quick-link mg-card--home-gradient relative px-7 py-1 text-white sm:px-10 sm:py-2"
+                wrapperClassName={minecraftPaused ? "pointer-events-none mb-5 grayscale opacity-70" : "mb-5"}
+                cornerLabel={minecraftPaused ? undefined : "Langzeitserver"}
+                buttonClassName="flex items-center gap-2"
+                buttonSpacingClassName="mt-1"
+                openModal={false}
+              >
+                <Fragment slot="button">
+                  <Button
+                    disabled={minecraftPaused}
+                    ariaLabel={minecraftPaused ? SERVER_IP : "Server-IP kopieren"}
+                    variant="secondary"
+                    size="sm"
+                    class="h-9 min-w-0 px-3 font-semibold whitespace-nowrap"
+                    data-copy-value={minecraftPaused ? undefined : SERVER_IP}
+                    data-copy-ip-inline={!minecraftPaused}
+                    aria-live="polite"
+                  >
+                    <span class="relative inline-flex items-center justify-center">
+                      <span class="font-mono transition-opacity duration-150" data-copy-ip-inline-label-default>
+                        {SERVER_IP}
+                      </span>
+                      <span
+                        class="pointer-events-none absolute inset-0 inline-flex items-center justify-center gap-1.5 opacity-0 transition-opacity duration-150"
+                        data-copy-ip-inline-label-success
+                        aria-hidden="true"
+                      >
+                        <Check size={14} />
+                        <span>IP kopiert</span>
+                      </span>
+                    </span>
+                  </Button>
+                </Fragment>
+
+                <Fragment slot="cardText">
+                  <p>
+                    <strong class="text-[#00f5ff] text-[0.68rem] font-semibold tracking-[0.14em] uppercase">
+                      Server-IP
+                    </strong>
+                  </p>
+                </Fragment>
+
+                <Fragment slot="afterButton">
+                  <div class="mt-2 pt-1">
+                    <div class="text-[#00f5ff] text-[0.68rem] font-semibold tracking-[0.14em] uppercase">
+                      Hinweis
+                    </div>
+                    <p class="mt-1 text-muted text-sm">
+                      {minecraftPaused
+                        ? "Die Minecraft Gilde pausiert. Anfang Januar 2027 wird der Betrieb mit einigen Änderungen wiederaufgenommen. Weitere Informationen dazu werden auf unserem Discord-Server veröffentlicht."
+                        : "Gemeinsam statt einsam – Minecraft, wie es sein soll."}
+                    </p>
+                  </div>
+                </Fragment>
+              </GameServerCard>
+              {minecraftPaused && (
+                <span class="absolute top-3 right-3 rounded-full bg-primary/25 px-3 py-1 text-[10px] font-semibold uppercase tracking-wide text-white ring-1 ring-primary/60">
+                  Pausiert
+                </span>
+              )}
+            </div>
+          ))}
+
         <GameServerCard
-          title="Valheim Plus"
+          title="Valheim Gilde"
+          wrapperClassName={serverCardWrapper}
           image={ValheimImage}
           colorVariant="magenta"
-          cornerLabel="Langzeitserver"
+          cardClassName="mg-card mg-card--soft mg-card--quick-link mg-card--home-gradient relative px-7 py-1 text-white sm:px-10 sm:py-2"
+          buttonClassName="flex items-center gap-2"
+          buttonSpacingClassName="mt-1"
+          cornerLabel="Gameserver"
           copyValue="193.23.160.116:27000"
+          hasNestedLinks
         >
           <Fragment slot="button">
-            <p class="text-sm font-light text-white">Adresse kopieren</p>
+            <Button
+              ariaLabel="Valheim-Server-IP kopieren"
+              variant="secondary"
+              size="sm"
+              class="h-9 min-w-0 px-3 font-semibold whitespace-nowrap"
+              data-copy-value="193.23.160.116:27000"
+              data-copy-ip-inline
+              aria-live="polite"
+            >
+              <span class="relative inline-flex items-center justify-center">
+                <span class="font-mono transition-opacity duration-150" data-copy-ip-inline-label-default>
+                  193.23.160.116
+                </span>
+                <span
+                  class="pointer-events-none absolute inset-0 inline-flex items-center justify-center gap-1.5 opacity-0 transition-opacity duration-150"
+                  data-copy-ip-inline-label-success
+                  aria-hidden="true"
+                >
+                  <Check size={14} />
+                  <span>IP kopiert</span>
+                </span>
+              </span>
+            </Button>
           </Fragment>
 
           <Fragment slot="cardText">
-            <p>Schreibe beim Kämpfen, Bauen und Erobern eine Saga, die Odins Gunst würdig ist.</p>
-            <p class="mt-4">
-              <strong>Name:</strong> VALHEIM GILDE
-            </p>
             <p>
-              <strong>Adresse:</strong> 193.23.160.116:27000
-            </p>
-            <p>
-              <strong>Hinweis:</strong> Ein Passwort wird benötigt. Zu finden auf unserem
-              Discord-Server.
+              <strong class="text-[#00f5ff] text-[0.68rem] font-semibold tracking-[0.14em] uppercase">
+                SERVER IP
+              </strong>
             </p>
           </Fragment>
+
+          <Fragment slot="afterButton">
+            <div class="mt-2 pt-1">
+              <p>
+                <strong class="text-[#00f5ff] text-[0.68rem] font-semibold tracking-[0.14em] uppercase">
+                  Hinweis
+                </strong>
+                <br />
+                <span class="text-muted text-sm">
+                  Das Plugin <a
+                    class="text-primary hover:underline"
+                    href="https://www.nexusmods.com/valheim/mods/2323?tab=files"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >ValheimPlus (Bundled with BepInEx)</a
+                  > und ein Passwort wird benötigt.
+                  <br />
+                  Infos dazu findest du auf unserem <a
+                    class="text-primary hover:underline"
+                    href="https://discord.gaming-gilde.org/"
+                    target="_blank"
+                    rel="noopener noreferrer">Discord-Server</a
+                  >.
+                </span>
+              </p>
+            </div>
+          </Fragment>
+
 
           <p class="text-base leading-relaxed text-gray-500">
             Ein brutales 1-20 Spieler Multiplayer-Erkundungs- und Survivalspiel in einem prozedural
             generierten Fegefeuer inspiriert von der Kultur der Wikinger.
           </p>
 
-          <p class="text-base leading-relaxed text-gray-500">
-            <strong>Benötigter Mod: </strong>
-            <a
-              class="text-primary hover:underline"
-              href="https://www.nexusmods.com/valheim/mods/2323"
-              target="_blank">Valheim Plus/BepInEx</a
-            >
-          </p>
-
         </GameServerCard>
 
         <GameServerCard
-          title="7 Days to Die"
+          title="Blutmond Gilde"
+          wrapperClassName={serverCardWrapper}
           image={SevenDays}
           colorVariant="magenta"
-          cornerLabel="Langzeitserver"
+          cardClassName="mg-card mg-card--soft mg-card--quick-link mg-card--home-gradient relative px-7 py-1 text-white sm:px-10 sm:py-2"
+          buttonClassName="flex items-center gap-2"
+          buttonSpacingClassName="mt-1"
+          cornerLabel="Gameserver"
           copyValue="193.203.238.158:7777"
         >
           <Fragment slot="button">
-            <p class="text-sm font-light text-white">Adresse kopieren</p>
+            <Button
+              ariaLabel="Server-IP kopieren"
+              variant="secondary"
+              size="sm"
+              class="h-9 min-w-0 px-3 font-semibold whitespace-nowrap"
+              data-copy-value="193.203.238.158:7777"
+              data-copy-ip-inline
+              aria-live="polite"
+            >
+              <span class="relative inline-flex items-center justify-center">
+                <span class="font-mono transition-opacity duration-150" data-copy-ip-inline-label-default>
+                  193.203.238.158
+                </span>
+                <span
+                  class="pointer-events-none absolute inset-0 inline-flex items-center justify-center gap-1.5 opacity-0 transition-opacity duration-150"
+                  data-copy-ip-inline-label-success
+                  aria-hidden="true"
+                >
+                  <Check size={14} />
+                  <span>IP kopiert</span>
+                </span>
+              </span>
+            </Button>
           </Fragment>
 
           <Fragment slot="cardText">
-            <p>Stelle dich den Zombie-Horden beim Blutmond.</p>
-            <p class="mt-4">
-              <strong>Name:</strong> BLUTMOND GILDE
-            </p>
             <p>
-              <strong>Adresse:</strong> 193.203.238.158:7777
+              <strong class="text-[#00f5ff] text-[0.68rem] font-semibold tracking-[0.14em] uppercase">
+                Server-IP
+              </strong>
             </p>
           </Fragment>
 
+          <Fragment slot="afterButton">
+            <div class="mt-2 pt-1">
+              <p>
+                <strong class="text-[#00f5ff] text-[0.68rem] font-semibold tracking-[0.14em] uppercase">
+                  Teaser
+                </strong>
+                <br />
+                <span class="text-muted text-sm">
+                  Stelle dich den Zombie-Horden beim Blutmond.
+                </span>
+              </p>
+            </div>
+          </Fragment>
+
           <p class="text-base leading-relaxed text-gray-500">
-            7 Days to Die ist ein Open-World-Spiel, das auf einzigartige Weise Ego-Shooter,
-            Survival-Horror, Tower Defense und Rollenspiel kombiniert. Spiele den ultimativen
-            Vorreiter der Zombie-Survival-Sandbox-RPGs.
+            Erlebe Zombie-Survival in einer offenen Welt, die Ego-Shooter, Horror, Tower Defense und Rollenspiel vereint.
           </p>
         </GameServerCard>
 
-        <GameServerCard
-          title="Minecraft Gilde"
-          image={MinecraftGildeLogo}
-          hideImage
-          externalUrl=""
-          colorVariant="yellow"
-          cornerLabel="Pausiert"
-          cornerLabelClassName="absolute top-3 right-3 rounded-full bg-yellow-400/20 px-3 py-1 text-[10px] font-semibold uppercase tracking-wide text-white ring-1 ring-yellow-300/70"
-          imageClassName="w-[24rem] object-contain rounded-lg"
-          imageLoading="eager"
-          buttonClassName="bg-yellow-500 hover:bg-yellow-400 px-5 text-center py-0.5 rounded-full flex items-center transition duration-300"
-        >
-          <!--
-          <Fragment slot="button">
-            <p class="text-sm font-light text-white">Webseite öffnen</p>
-          </Fragment>
-          -->
-          <Fragment slot="cardText">
-            <p>
-              Die Minecraft Gilde macht Pause.
-            </p>
-            <p class="mt-4">
-              Informationen zu Hintergründen und Zukunft findest du auf unserem{" "}
-              <a
-                class="text-primary hover:underline"
-                href="https://discord.com/channels/1219625244906754093/1219651063968174110/1577413174234456256"
-                target="_blank"
-                rel="noopener noreferrer">Discord-Server</a
-              >.
-            </p>
-            <p>
-              Der Minecraft Server geht also nur, um später wieder zu kommen.
-            </p>
-            <p>
-              Die Geschichte der Minecraft Gilde ist noch nicht zu Ende geschrieben.
-            </p>
-          </Fragment>
-          <!--
-          <Fragment slot="cardText">
-            <p>
-              Dein deutschsprachiger Minecraft Vanilla SMP Server für Survival und Freebuild auf
-              einer Langzeitwelt ohne Reset.
-            </p>
-            <p class="mt-4">
-              Die Minecraft Gilde ist ein deutschsprachiger Minecraft Vanilla-SMP für Survival und
-              Freebuild, mit einer beständigen Langzeitwelt für deine langfristigen Projekte. Statt
-              Minigames oder Citybuild findest du bei uns einen ruhigen Server, auf dem große
-              Projekte in ihrem eigenen Tempo wachsen dürfen.
-            </p>
-          </Fragment>
-          -->
-          <p class="text-base leading-relaxed text-gray-500">
-            Die Minecraft Gilde macht Pause.
-          </p>
-          <!--
-          <p class="text-base leading-relaxed text-gray-500">
-            Die <a
-              class="text-primary hover:underline"
-              href="https://minecraft-gilde.de"
-              target="_blank">Minecraft Gilde</a
-            > ist ein deutscher Vanilla-Server, der sich ganz auf das pure Survival- und
-            Freebuild-Erlebnis konzentriert. Hier gibt es keine Minigames, kein Citybuild und keine
-            anderen Ablenkungen - du spielst Minecraft in seiner ursprünglichsten Form. Der Fokus
-            liegt auf echtem Vanilla-Survival-Gameplay. Als neuer Spieler erhältst du ein
-            Starter-Kit, das dir den Einstieg erleichtert. Gespielt wird auf einer einzigen Welt
-            (inklusive separater Farmwelten). Ein World-Reset hat bisher nicht stattgefunden und ist
-            auch in Zukunft nicht geplant. Der Server ist auf Langzeit ausgelegt - deine Bauwerke
-            bleiben dauerhaft erhalten.
-          </p>
-          <p class="text-base leading-relaxed text-gray-500">
-            Seit Mai 2025 ist die Minecraft Gilde der erste deutschsprachige Server auf <a
-              class="text-primary hover:underline"
-              href="https://papermc.io/software/folia"
-              target="_blank">Folia</a
-            >-Basis. Durch die Verlagerung von Aufgaben in parallele Threads bietet Folia eine
-            deutlich bessere Performance - besonders bei vielen Spielern oder Entitäten. Lag ist
-            nicht mehr global, sondern regional begrenzt. So laufen Redstone-Maschinen, Farmen und
-            auch die Spawnraten nahezu wie im Singleplayer. Auch bei hoher Serverlast bleibt das
-            Gameplay flüssig - mit hohen Sichtweiten, stabilen Tickraten und ohne Einschränkungen für
-            Technik oder Bauprojekte.
-          </p>
-          -->
-        </GameServerCard>
-
-
-
-
+        </div>
       </div>
     </div>
   </div>
@@ -238,6 +313,7 @@ const previews = [
     (() => {
       const alert = document.getElementById("gameserver-copy-alert");
       let alertTimer;
+      let copyFeedbackTimer;
 
       const showAlert = () => {
         if (!alert) return;
@@ -248,11 +324,50 @@ const previews = [
         }, 3000);
       };
 
-      const copyText = async (value) => {
+      const copyText = async (value, copyTarget) => {
         if (!value) return;
 
-        await navigator.clipboard.writeText(value);
-        showAlert();
+        const copyButton = copyTarget.matches("[data-copy-ip-inline]")
+          ? copyTarget
+          : copyTarget.querySelector("[data-copy-ip-inline]");
+        const copyLabel = copyButton?.querySelector("[data-copy-ip-inline-label-default]");
+        const originalLabel = copyLabel?.textContent?.trim() ?? "";
+        const originalAriaLabel = copyButton?.getAttribute("aria-label") ?? "Server-IP kopieren";
+
+        if (copyButton) {
+          window.clearTimeout(copyFeedbackTimer);
+          copyButton.removeAttribute("data-copied");
+          copyButton.removeAttribute("data-copy-failed");
+          copyButton.setAttribute("aria-label", originalAriaLabel);
+          if (copyLabel) copyLabel.textContent = originalLabel;
+        }
+
+        try {
+          await navigator.clipboard.writeText(value);
+          if (copyButton) {
+            copyButton.setAttribute("data-copied", "true");
+            copyButton.setAttribute("aria-label", "IP kopiert");
+            copyFeedbackTimer = window.setTimeout(() => {
+              copyButton.removeAttribute("data-copied");
+              copyButton.setAttribute("aria-label", originalAriaLabel);
+              if (copyLabel) copyLabel.textContent = originalLabel;
+            }, 1800);
+          } else {
+            showAlert();
+          }
+        } catch (error) {
+          console.error("Die Gameserver-Adresse konnte nicht kopiert werden.", error);
+          if (copyButton) {
+            copyButton.setAttribute("data-copy-failed", "true");
+            copyButton.setAttribute("aria-label", "Kopieren nicht möglich");
+            if (copyLabel) copyLabel.textContent = "Kopieren nicht möglich";
+            copyFeedbackTimer = window.setTimeout(() => {
+              copyButton.removeAttribute("data-copy-failed");
+              copyButton.setAttribute("aria-label", originalAriaLabel);
+              if (copyLabel) copyLabel.textContent = originalLabel;
+            }, 1800);
+          }
+        }
       };
 
       const openModal = (id) => {
@@ -275,9 +390,14 @@ const previews = [
 
         const copyTarget = target.closest("[data-copy-value]");
         if (copyTarget) {
+          event.preventDefault();
           const value = copyTarget.getAttribute("data-copy-value");
-          void copyText(value);
+          void copyText(value, copyTarget);
+          return;
         }
+
+        const link = target.closest("a[href]");
+        if (link && !link.hasAttribute("data-gameserver-modal-trigger")) return;
 
         const trigger = target.closest("[data-gameserver-modal-trigger]");
         if (trigger) {
@@ -297,6 +417,16 @@ const previews = [
         if (target.matches("[data-gameserver-modal]")) {
           closeModal(target);
         }
+      });
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key !== "Enter" && event.key !== " ") return;
+        if (!(event.target instanceof HTMLElement)) return;
+        if (!event.target.matches('[data-gameserver-modal-trigger][role="button"]')) return;
+
+        event.preventDefault();
+        const modalId = event.target.getAttribute("data-gameserver-modal-trigger");
+        if (modalId) openModal(modalId);
       });
     })();
   </script>

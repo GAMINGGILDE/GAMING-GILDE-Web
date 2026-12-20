@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  <a href="https://discord.minecraft-gilde.de"><img alt="Discord" src="https://img.shields.io/discord/1219625244906754093?label=Discord&amp;logo=discord&amp;logoColor=white&amp;color=5865F2" /></a>&nbsp;
+  <a href="https://discord.gaming-gilde.org"><img alt="Discord" src="https://img.shields.io/discord/1219625244906754093?label=Discord&amp;logo=discord&amp;logoColor=white&amp;color=5865F2" /></a>&nbsp;
   <a href="https://github.com/GAMINGGILDE/GAMING-GILDE-Web/actions/workflows/quality-build.yml"><img src="https://github.com/GAMINGGILDE/GAMING-GILDE-Web/actions/workflows/quality-build.yml/badge.svg" alt="Quality & Build"></a>&nbsp;
   <a href="https://www.codefactor.io/repository/github/gaminggilde/gaming-gilde-web"><img src="https://www.codefactor.io/repository/github/gaminggilde/gaming-gilde-web/badge" alt="CodeFactor" /></a>
 </p>

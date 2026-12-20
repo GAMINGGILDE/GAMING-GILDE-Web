@@ -6,10 +6,11 @@ type HeaderImage = string | { src: string };
 
 interface Props {
   noText?: boolean;
+  noTextSpacing?: boolean;
   previews: HeaderImage[];
 }
 
-const { noText = false, previews } = Astro.props;
+const { noText = false, noTextSpacing = false, previews } = Astro.props;
 const getImageSrc = (image: HeaderImage) => (typeof image === "string" ? image : image.src);
 const previewSources = JSON.stringify(previews.map(getImageSrc));
 ---
@@ -21,7 +22,7 @@ const previewSources = JSON.stringify(previews.map(getImageSrc));
       height="1000"
       class="w-full js-random-header-image"
       src={PreviewImage}
-      alt="header preview"
+      alt=""
       style="border-radius: 10px"
       loading="eager"
     />
@@ -40,29 +41,17 @@ const previewSources = JSON.stringify(previews.map(getImageSrc));
   });
 </script>
 
-<div class="mt-60 px-3 lg:px-0 text-center w-full m-auto lg:w-[75%]">
-  <div class="mt-2 lg:mt-2">
-    <h1 class="text-4xl lg:text-7xl text-white font-semibold wrap-break-word">
-      {
-        noText ? (
-          <Fragment />
-        ) : (
-          <div class="flex justify-center">
-            <img
-              src="/logo-text.svg"
-              alt="GAMING GILDE"
-              width="1010"
-              height="93"
-              class="w-auto h-14 lg:h-20"
-              loading="eager"
-            />
-          </div>
-        )
-      }
-    </h1>
+<div class:list={[!noTextSpacing && "mt-60", "px-3 lg:px-0 text-center w-full m-auto lg:w-[75%]"]}>
+  <div class:list={[!noTextSpacing && "mt-2 lg:mt-2"]}>
+    {!noText && (
+      <h1 class="flex justify-center text-4xl lg:text-7xl text-white font-semibold wrap-break-word">
+        <img src="/logo-text.svg" alt="GAMING GILDE" width="1010" height="93" class="w-auto h-12 lg:h-16" loading="eager" />
+        <span class="sr-only"> – Deutschsprachige Gaming-Community</span>
+      </h1>
+    )}
 
-    <p class="w-full mb-7 m-auto lg:w-[75%] sub-text mt-7 font-light text-md lg:text-2xl wrap-break-word">
-      {noText ? "" : "Eine junge Gaming-Community, für gemeinsamen Spaß beim Spielen"}
+    <p class="w-full mb-7 m-auto lg:w-[75%] sub-text mt-7 font-light text-sm lg:text-xl wrap-break-word">
+      {noText ? "" : "Finde Mitspieler auf Discord und entdecke unsere Gameserver."}
     </p>
   </div>
 </div>

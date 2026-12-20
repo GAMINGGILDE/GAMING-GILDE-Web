@@ -1,0 +1,51 @@
+---
+import { minecraftGilde } from "../../../config/minecraftGilde";
+const { guildId, inviteCode } = minecraftGilde.discord;
+---
+
+<section
+  aria-labelledby="discord-title"
+  data-scroll-animate="true"
+  data-scroll-animate-x="150"
+  class="discord-card relative w-full rounded-xl border border-white/15 p-5 text-white backdrop-blur-[10px] transition-colors hover:border-primary"
+>
+  <h3
+    id="discord-title"
+    class="text-[#00f5ff] text-[0.68rem] font-semibold tracking-[0.14em] uppercase mb-0.5"
+  >
+    Discord
+  </h3>
+  <p class="flex items-baseline gap-3" aria-live="polite" aria-atomic="true">
+    <span
+      class="text-2xl font-bold tabular-nums"
+      data-discord-online={guildId}
+      data-invite={inviteCode}
+    >…</span>
+    <span class="text-sm text-white/80">Spieler online</span>
+  </p>
+  <div
+    class="discord-list mt-4 h-84 overflow-y-auto rounded-lg border border-white/15 bg-black/25 px-3 focus-visible:outline-2 focus-visible:outline-primaryHover"
+    tabindex="0"
+    role="region"
+    aria-label="Spieler auf Discord"
+  >
+    <p class="py-4 text-sm text-white/75" data-discord-note>Spielerliste wird geladen …</p>
+    <ul class="divide-y divide-white/10" data-discord-members></ul>
+  </div>
+</section>
+
+<style>
+  .discord-card {
+    background: linear-gradient(135deg, rgb(255 45 149 / 10%), rgb(0 245 255 / 10%));
+  }
+
+  .discord-list {
+    scrollbar-color: rgb(255 255 255 / 40%) transparent;
+    scrollbar-width: thin;
+  }
+</style>
+
+<script>
+  import { initLiveCounts } from "../../../scripts/home/live-counts";
+  initLiveCounts();
+</script>

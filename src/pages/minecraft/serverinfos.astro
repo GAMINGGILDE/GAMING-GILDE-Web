@@ -1,0 +1,162 @@
+---
+import MinecraftBackground from "../../components/pages/minecraft/MinecraftBackground.astro";
+import MinecraftHeader from "../../components/pages/minecraft/MinecraftHeader.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Button from "../../components/ui/Button.astro";
+import Card from "../../components/ui/Card.astro";
+import background from "../../assets/gameserver-bg-serverinfos.png";
+import { minecraftGilde } from "../../config/minecraftGilde";
+import { ArrowRight, Map } from "@lucide/astro";
+import "../../styles/minecraft-home.css";
+
+const discordUrl = minecraftGilde.discord.url;
+const mapUrl = minecraftGilde.mapUrl;
+---
+
+<BaseLayout
+  title="Minecraft-Serverinfos für Java & Bedrock | Minecraft Gilde"
+  description="Spielweise und Technik der Minecraft Gilde – Java Edition, Bedrock über Geyser, dauerhafte Hauptwelt, Claims, Farmwelten und Serverhardware."
+>
+  <div data-home class="relative isolate min-h-dvh">
+    <MinecraftBackground src={background.src} />
+    <MinecraftHeader title="SERVERINFOS">
+      <p class="text-muted mt-8 max-w-3xl" data-motion="reveal" data-motion-delay="70">
+        Die Serveradresse der Minecraft Gilde lautet <strong>{minecraftGilde.serverIp}</strong>.
+        Das <a href="/minecraft/tutorial/" class="text-accent hover:underline">Tutorial</a> erklärt den Einstieg.
+        In der <a href="/minecraft/befehle/" class="text-accent hover:underline">Befehlsübersicht</a>
+        findest du die Befehle für Homes, Teleports und Claims.
+      </p>
+      <div class="mt-6 flex flex-wrap gap-3" data-motion="reveal" data-motion-delay="120">
+        <Button href={discordUrl} external variant="secondary" class="gap-2">
+          Discord <ArrowRight size={18} />
+        </Button>
+        <Button href={mapUrl} external variant="secondary" class="gap-2">
+          Live-Karte <Map size={18} />
+        </Button>
+      </div>
+    </MinecraftHeader>
+
+    <div class="mg-container space-y-6 pb-16">
+      <p class="text-muted max-w-4xl leading-relaxed" data-motion="reveal">
+        Die Minecraft Gilde ist ein deutschsprachiger Minecraft-Java-Server für Vanilla-SMP,
+        Survival und Freebuild. Auf unserer dauerhaften Hauptwelt kannst du langfristig bauen,
+        während separate Farmwelten der Rohstoffbeschaffung dienen. Wir verzichten auf Pay2Win und
+        setzen technisch auf Paper. Der Server ist für die Java Edition ausgelegt, ermöglicht dank
+        Geyser aber auch Spielern der Bedrock Edition den Beitritt.
+      </p>
+
+      <section data-motion="reveal">
+        <h2 class="mb-4 text-xl font-semibold tracking-tight">Server auf einen Blick</h2>
+        <Card
+          class="mg-card--quick-link mg-card--home-gradient mg-server-info-card"
+        >
+          <dl class="grid gap-x-8 gap-y-4 sm:grid-cols-2">
+            <div class="flex justify-between gap-4">
+              <dt class="text-muted">Server-IP</dt>
+              <dd class="font-semibold">{minecraftGilde.serverIp}</dd>
+            </div>
+            <div class="flex justify-between gap-4">
+              <dt class="text-muted">Beitritt</dt>
+              <dd class="text-right font-semibold">Java Edition und Bedrock über Geyser</dd>
+            </div>
+            <div class="flex justify-between gap-4">
+              <dt class="text-muted">Minecraft-Version</dt>
+              <dd class="font-semibold">{minecraftGilde.minecraftVersion}</dd>
+            </div>
+            <div class="flex justify-between gap-4">
+              <dt class="text-muted">Server-Software</dt>
+              <dd class="font-semibold">Paper</dd>
+            </div>
+            <div class="flex justify-between gap-4">
+              <dt class="text-muted">Spielweise</dt>
+              <dd class="text-right font-semibold">Vanilla-SMP, Survival &amp; Freebuild</dd>
+            </div>
+            <div class="flex justify-between gap-4">
+              <dt class="text-muted">Hauptwelt</dt>
+              <dd class="text-right font-semibold">Dauerhaft, seit Februar 2024</dd>
+            </div>
+            <div class="flex justify-between gap-4">
+              <dt class="text-muted">Whitelist</dt>
+              <dd class="font-semibold">Nein</dd>
+            </div>
+            <div class="flex justify-between gap-4">
+              <dt class="text-muted">Pay2Win</dt>
+              <dd class="font-semibold">Nein</dd>
+            </div>
+          </dl>
+        </Card>
+      </section>
+
+      <section data-motion="reveal">
+        <h2 class="mb-4 text-xl font-semibold tracking-tight">Technisches Setup</h2>
+        <Card
+          class="mg-card--quick-link mg-card--home-gradient mg-server-info-card"
+        >
+          <dl class="grid gap-x-8 gap-y-4 sm:grid-cols-2">
+            <div class="flex justify-between gap-4"><dt class="text-muted">CPU</dt><dd class="text-right font-semibold">AMD Ryzen 9 9950X (8 vCores)</dd></div>
+            <div class="flex justify-between gap-4"><dt class="text-muted">Arbeitsspeicher</dt><dd class="font-semibold">32 GB DDR5 ECC</dd></div>
+            <div class="flex justify-between gap-4"><dt class="text-muted">Speicher</dt><dd class="font-semibold">480 GB SSD</dd></div>
+            <div class="flex justify-between gap-4"><dt class="text-muted">Betriebssystem</dt><dd class="font-semibold">Linux</dd></div>
+            <div class="flex justify-between gap-4"><dt class="text-muted">Datenbank</dt><dd class="text-right font-semibold">MariaDB (unter anderem für Statistiken)</dd></div>
+            <div class="flex justify-between gap-4"><dt class="text-muted">Garbage Collector</dt><dd class="font-semibold">G1GC</dd></div>
+          </dl>
+        </Card>
+      </section>
+
+      <section data-motion="reveal">
+        <h2 class="mb-4 text-xl font-semibold tracking-tight">Gameplay &amp; Grundstücksschutz</h2>
+        <Card
+          class="mg-card--quick-link mg-card--home-gradient mg-server-info-card"
+        >
+          <ul class="mg-list space-y-4">
+            <li><strong>Sichtweite:</strong> Die serverseitige Sichtweite beträgt 20 Chunks.</li>
+            <li><strong>Spawnraten:</strong> Wir halten die Spawnraten möglichst vanilla-nah.</li>
+            <li>
+              <strong>Mobs, Villager &amp; Farmen:</strong> Auch große Survival-Farmen sind grundsätzlich
+              erlaubt, solange sie keine merklichen Server-Lags verursachen. Für Mobs, Villager und
+              normale Survival-Farmen gibt es keine pauschalen künstlichen Limits. Größere Farmanlagen sollten nach Möglichkeit so gebaut werden, dass sie bei Bedarf ein- und ausgeschaltet werden können und nicht dauerhaft aktiv sind.
+            </li>
+            <li>
+              <strong>Grundstücksschutz:</strong> Mit Claims über GriefPrevention schützt du deine
+              Baugebiete vor unerlaubten Änderungen.
+            </li>
+            <li>
+              <strong>Pay2Win:</strong> Die Minecraft Gilde ist kein Pay2Win-Server. Es gibt keine
+              kaufbaren Ränge, Items oder Gameplay-Vorteile.
+            </li>
+          </ul>
+        </Card>
+        <div class="mt-4 flex flex-wrap gap-3">
+          <Button href="/minecraft/tutorial/" variant="secondary" class="gap-2">
+            Tutorial <ArrowRight size={18} />
+          </Button>
+          <Button href="/minecraft/regeln/" variant="secondary" class="gap-2">
+            Regeln <ArrowRight size={18} />
+          </Button>
+        </div>
+      </section>
+
+      <section data-motion="reveal">
+        <h2 class="mb-4 text-xl font-semibold tracking-tight">Spielweise &amp; Welten</h2>
+        <Card
+          class="mg-card--quick-link mg-card--quick-nav mg-card--home-gradient relative overflow-hidden px-4 py-6 leading-relaxed sm:px-6 sm:py-7"
+        >
+          <p>
+            Der Fokus liegt auf Survival und Freebuild. Minigames oder Citybuild sind nicht das
+            Spielkonzept der Minecraft Gilde.
+          </p>
+          <p>
+            Die heutige Hauptwelt besteht seit Februar 2024 und ist für langfristige Bauprojekte
+            gedacht. Sie wird nicht regelmäßig zurückgesetzt.
+          </p>
+          <p>
+            Separate Farmwelten dienen der Rohstoffbeschaffung. Anders als die Hauptwelt werden sie
+            zurückgesetzt; Informationen dazu teilen wir rechtzeitig über unseren Discord-Server.
+          </p>
+        </Card>
+      </section>
+
+
+    </div>
+  </div>
+</BaseLayout>

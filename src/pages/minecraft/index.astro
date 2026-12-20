@@ -1,0 +1,26 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import HomePage from "../../components/home/HomePage.astro";
+import { HOME_ANCHORS } from "../../lib/home/anchors";
+import { getHomeGallery } from "../../lib/home/gallery";
+import { minecraftGilde } from "../../config/minecraftGilde";
+import "../../styles/minecraft-home.css";
+
+const galleryImages = await getHomeGallery();
+const serverIp = minecraftGilde.serverIp;
+---
+
+<BaseLayout
+  title="Minecraft Gilde – Survival für Java & Bedrock | GAMING GILDE"
+  description={`Minecraft Gilde auf ${serverIp} – deutschsprachiger Vanilla-SMP-Server für Java und Bedrock mit Freebuild, Grundstücksschutz und Langzeitwelt ohne Reset.`}
+>
+  <HomePage anchorItems={HOME_ANCHORS} galleryImages={galleryImages} />
+</BaseLayout>
+
+<script>
+  import { initHomeApp } from "../../scripts/app-home";
+  import { initPageMotion } from "../../scripts/app/motion";
+
+  initHomeApp();
+  initPageMotion();
+</script>

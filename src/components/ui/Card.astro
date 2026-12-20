@@ -1,0 +1,31 @@
+---
+export type CardVariant = 'glass' | 'solid';
+
+export interface Props {
+  variant?: CardVariant;
+  class?: string;
+  reveal?: boolean;
+  revealDelay?: number;
+}
+
+// Solid ist der Standard fuer Content; Glass nur gezielt fuer Hero/Modal/Nav/Overlays einsetzen.
+const {
+  variant = 'solid',
+  class: className = '',
+  reveal = false,
+  revealDelay,
+} = Astro.props as Props;
+
+const variants: Record<CardVariant, string> = {
+  solid: 'mg-card mg-card--soft',
+  glass: 'mg-card mg-card--glass',
+};
+---
+
+<div
+  class={`${variants[variant]} rounded-[var(--radius)] ${className}`.trim()}
+  data-motion={reveal ? 'reveal' : undefined}
+  data-motion-delay={reveal && typeof revealDelay === 'number' ? revealDelay : undefined}
+>
+  <slot />
+</div>
