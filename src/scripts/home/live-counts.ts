@@ -99,6 +99,27 @@ function readCache(key: string, fallback: CountState): CountState {
   return fallback;
 }
 
+function getCountView(state: CountState, maxAge: number) {
+  const age = Date.now() - state.fetchedAt;
+  const value = age < 30 * 60_000 ? state.value : "—";
+  const stale = value !== "—" && age >= maxAge;
+  const online = value !== "Offline" && value !== "—";
+  const color = stale ? "loading" : online ? "online" : "error";
+  return { value, stale, online, color };
+}
+
+type CountView = ReturnType<typeof getCountView>;
+
+function formatLiveNote({ value, stale, online }: CountView, fetchedAt: number) {
+  if (value === "—") return "Live-Daten nicht verfügbar";
+  if (!stale && !online) return "Server offline";
+  const time = new Date(fetchedAt).toLocaleTimeString("de-DE", {
+    hour: "2-digit",
+    minute: "2-digit",
+  });
+  return stale ? `Letzter Stand um ${time} Uhr` : `Stand um ${time} Uhr`;
+}
+
 function watchCount(
   element: HTMLElement | null,
   tile: "mc-online" | "discord-online",
@@ -119,53 +140,37 @@ function watchCount(
   const indicator = dialog?.querySelector<HTMLElement>("[data-live-indicator]");
   let state: CountState = { value: "—", fetchedAt: 0, retryAt: 0, failures: 0 };
   let pending = false;
-  const render = () => {
-    const age = Date.now() - state.fetchedAt;
-    const value = age < 30 * 60_000 ? state.value : "—";
-    const stale = value !== "—" && age >= maxAge;
-    if (element) {
-      element.textContent = value;
-      if (tile === "mc-online") element.toggleAttribute("data-mc-offline", value === "Offline");
-      element.title = stale ? "Zuletzt bekannter Stand" : "";
-    }
-    const online = value !== "Offline" && value !== "—";
-    if (tile === "discord-online") {
-      renderMembers(value, online ? (state.members ?? []) : [], stale);
-    }
-    const color = stale ? "loading" : online ? "online" : "error";
-    if (row && note && actions && retry) {
-      targets?.forEach((target) => {
-        target.textContent = value === "Offline" ? "0" : value;
-      });
-      row.dataset.liveState = stale ? "stale" : online ? "fresh" : "error";
-      const time = new Date(state.fetchedAt).toLocaleTimeString("de-DE", {
-        hour: "2-digit",
-        minute: "2-digit",
-      });
-      note.textContent =
-        value === "—"
-          ? "Live-Daten nicht verfügbar"
-          : stale
-            ? `Letzter Stand um ${time} Uhr`
-            : online
-              ? `Stand um ${time} Uhr`
-              : "Server offline";
-      const showActions = stale || value === "—";
-      actions.dataset.visible = String(showActions);
-      actions.setAttribute("aria-hidden", String(!showActions));
-      window.clearTimeout(retryTimer);
-      const remaining = state.retryAt - Date.now();
-      retry.disabled = remaining > 0;
-      if (remaining > 0) {
-        retry.textContent = "Bitte warten …";
-        retryTimer = window.setTimeout(() => {
-          retry.disabled = false;
-          retry.textContent = "Erneut versuchen";
-        }, remaining);
-      } else retry.textContent = "Erneut versuchen";
-      if (ping) ping.dataset.statusState = color;
-      if (tile === "mc-online") renderPlayers(value, online ? (state.players ?? []) : []);
-    }
+
+  const renderRetry = (retry: HTMLButtonElement) => {
+    window.clearTimeout(retryTimer);
+    const remaining = state.retryAt - Date.now();
+    retry.disabled = remaining > 0;
+    if (remaining > 0) {
+      retry.textContent = "Bitte warten …";
+      retryTimer = window.setTimeout(() => {
+        retry.disabled = false;
+        retry.textContent = "Erneut versuchen";
+      }, remaining);
+    } else retry.textContent = "Erneut versuchen";
+  };
+
+  const renderTile = (view: CountView) => {
+    if (!row || !note || !actions || !retry) return;
+    const { value, stale, online, color } = view;
+    targets?.forEach((target) => {
+      target.textContent = value === "Offline" ? "0" : value;
+    });
+    row.dataset.liveState = stale ? "stale" : online ? "fresh" : "error";
+    note.textContent = formatLiveNote(view, state.fetchedAt);
+    const showActions = stale || value === "—";
+    actions.dataset.visible = String(showActions);
+    actions.setAttribute("aria-hidden", String(!showActions));
+    renderRetry(retry);
+    if (ping) ping.dataset.statusState = color;
+    if (tile === "mc-online") renderPlayers(value, online ? (state.players ?? []) : []);
+  };
+
+  const renderDialog = ({ value, stale, online, color }: CountView) => {
     if (!status || !indicator) return;
     indicator.dataset.statusState = color;
     if (value === "—") {
@@ -175,6 +180,22 @@ function watchCount(
       status.textContent = stale ? `Zuletzt bekannter Stand: ${message}` : message;
     }
   };
+
+  const render = () => {
+    const view = getCountView(state, maxAge);
+    const { value, stale, online } = view;
+    if (element) {
+      element.textContent = value;
+      if (tile === "mc-online") element.toggleAttribute("data-mc-offline", value === "Offline");
+      element.title = stale ? "Zuletzt bekannter Stand" : "";
+    }
+    if (tile === "discord-online") {
+      renderMembers(value, online ? (state.members ?? []) : [], stale);
+    }
+    renderTile(view);
+    renderDialog(view);
+  };
+
   const refresh = async () => {
     if (document.hidden || pending || (!element && !dialog?.open)) return;
     state = readCache(key, state);
