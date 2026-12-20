@@ -1,5 +1,7 @@
 import { minecraftGilde } from "../config/minecraftGilde";
 
+const serverIp = "mc.gaming-gilde.org";
+
 const tutorialLinks = {
   rules: "/minecraft/regeln/",
   commands: "/minecraft/befehle/",
@@ -58,7 +60,7 @@ export const tutorialQuickstart = {
   steps: [
     {
       title: "Verbinden",
-      text: `Starte Minecraft Java Edition, wähle die Minecraft-Version ${minecraftGilde.minecraftVersion} und verbinde dich mit ${minecraftGilde.serverIp}.`,
+      text: `Starte Minecraft Java Edition, wähle die Minecraft-Version ${minecraftGilde.minecraftVersion} und verbinde dich mit ${serverIp}.`,
     },
     {
       title: "Bauplatz finden",
@@ -110,7 +112,7 @@ export const tutorialHowTo: {
   steps: [
     {
       name: "Mit Minecraft Java Edition verbinden",
-      text: `Starte Minecraft Java Edition, wähle die Minecraft-Version ${minecraftGilde.minecraftVersion} und verbinde dich mit ${minecraftGilde.serverIp} (Port ${minecraftGilde.server.port}).`,
+      text: `Starte Minecraft Java Edition, wähle die Minecraft-Version ${minecraftGilde.minecraftVersion} und verbinde dich mit ${serverIp} (Port ${minecraftGilde.server.port}).`,
     },
     {
       name: "Bauplatz mit /rtp finden",

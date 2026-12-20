@@ -11,6 +11,7 @@ import "../../styles/minecraft-home.css";
 
 const discordUrl = minecraftGilde.discord.url;
 const mapUrl = minecraftGilde.mapUrl;
+const serverIp = "mc.gaming-gilde.org";
 ---
 
 <BaseLayout
@@ -21,7 +22,7 @@ const mapUrl = minecraftGilde.mapUrl;
     <MinecraftBackground src={background.src} />
     <MinecraftHeader title="SERVERINFOS">
       <p class="text-muted mt-8 max-w-3xl" data-motion="reveal" data-motion-delay="70">
-        Die Serveradresse der Minecraft Gilde lautet <strong>{minecraftGilde.serverIp}</strong>.
+        Die Serveradresse der Minecraft Gilde lautet <strong>{serverIp}</strong>.
         Das <a href="/minecraft/tutorial/" class="text-accent hover:underline">Tutorial</a> erklärt den Einstieg.
         In der <a href="/minecraft/befehle/" class="text-accent hover:underline">Befehlsübersicht</a>
         findest du die Befehle für Homes, Teleports und Claims.
@@ -53,7 +54,7 @@ const mapUrl = minecraftGilde.mapUrl;
           <dl class="grid gap-x-8 gap-y-4 sm:grid-cols-2">
             <div class="flex justify-between gap-4">
               <dt class="text-muted">Server-IP</dt>
-              <dd class="font-semibold">{minecraftGilde.serverIp}</dd>
+              <dd class="font-semibold">{serverIp}</dd>
             </div>
             <div class="flex justify-between gap-4">
               <dt class="text-muted">Beitritt</dt>
@@ -97,7 +98,7 @@ const mapUrl = minecraftGilde.mapUrl;
             <div class="flex justify-between gap-4"><dt class="text-muted">Arbeitsspeicher</dt><dd class="font-semibold">32 GB DDR5 ECC</dd></div>
             <div class="flex justify-between gap-4"><dt class="text-muted">Speicher</dt><dd class="font-semibold">480 GB SSD</dd></div>
             <div class="flex justify-between gap-4"><dt class="text-muted">Betriebssystem</dt><dd class="font-semibold">Linux</dd></div>
-            <div class="flex justify-between gap-4"><dt class="text-muted">Datenbank</dt><dd class="text-right font-semibold">MariaDB (unter anderem für Statistiken)</dd></div>
+            <div class="flex justify-between gap-4"><dt class="text-muted">Datenbank</dt><dd class="text-right font-semibold">MariaDB <span class="font-normal">(SQL)</span></dd></div>
             <div class="flex justify-between gap-4"><dt class="text-muted">Garbage Collector</dt><dd class="font-semibold">G1GC</dd></div>
           </dl>
         </Card>

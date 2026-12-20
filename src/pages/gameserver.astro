@@ -15,7 +15,8 @@ import PreviewImage4 from "../assets/gameserver-bg-7Days.webp";
 import PreviewImage5 from "../assets/gameserver-bg-valheim.webp";
 import PreviewImage6 from "../assets/gameserver-windrose.webp";
 
-const SERVER_IP = "minecraft-gilde.de";
+const SERVER_IP = "mc.gaming-gilde.org";
+const PAUSED_SERVER_IP = "minecraft-gilde.de";
 const serverCardWrapper =
   "relative my-5 before:pointer-events-none before:absolute before:inset-0 before:rounded-[var(--radius)] before:backdrop-blur-[10px]";
 const previews = [
@@ -105,7 +106,7 @@ const previews = [
                 <Fragment slot="button">
                   <Button
                     disabled={minecraftPaused}
-                    ariaLabel={minecraftPaused ? SERVER_IP : "Server-IP kopieren"}
+                    ariaLabel={minecraftPaused ? PAUSED_SERVER_IP : "Server-IP kopieren"}
                     variant="secondary"
                     size="sm"
                     class="h-9 min-w-0 px-3 font-semibold whitespace-nowrap"
@@ -115,7 +116,7 @@ const previews = [
                   >
                     <span class="relative inline-flex items-center justify-center">
                       <span class="font-mono transition-opacity duration-150" data-copy-ip-inline-label-default>
-                        {SERVER_IP}
+                        {minecraftPaused ? PAUSED_SERVER_IP : SERVER_IP}
                       </span>
                       <span
                         class="pointer-events-none absolute inset-0 inline-flex items-center justify-center gap-1.5 opacity-0 transition-opacity duration-150"

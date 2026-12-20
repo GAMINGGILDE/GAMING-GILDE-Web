@@ -21,7 +21,7 @@ const hasAlert = alert?.enabled === true;
 
 const DISCORD_URL = minecraftGilde.discord.url;
 const DYNMAP_URL = minecraftGilde.mapUrl;
-const SERVER_IP = minecraftGilde.serverIp;
+const SERVER_IP = "mc.gaming-gilde.org";
 const MINECRAFT_VERSION = minecraftGilde.minecraftVersion;
 const SERVER_EDITION = minecraftGilde.server.edition;
 const HERO_BACKGROUND_WIDTH = 1920;
@@ -83,8 +83,8 @@ const heroSpacingClass = hasAlert
           Die Minecraft Gilde ist der deutschsprachige Survival-Server der GAMING GILDE.
           Auf der Vanilla-SMP-Langzeitwelt baust du ohne Weltreset und ohne Pay2Win.
           Du kannst mit der Java Edition oder über Geyser mit der Bedrock Edition beitreten.
-          Details zu Freebuild und Grundstücksschutz findest du in den
-          <a class="text-accent hover:underline" href="/minecraft/serverinfos/">Serverinfos</a>.
+          Details zu Freebuild und Grundstücksschutz findest du in den{" "}
+          <a class="text-primary hover:underline" href="/minecraft/serverinfos/">Serverinfos</a>.
         </p>
 
         <div
@@ -129,6 +129,7 @@ const heroSpacingClass = hasAlert
           <Badge variant="accent">Vanilla+</Badge>
           <Badge>Kein Pay2Win</Badge>
           <Badge>{SERVER_EDITION}</Badge>
+          <Badge>Bedrock Support</Badge>
           <Badge>Minecraft {MINECRAFT_VERSION}</Badge>
         </div>
       </div>

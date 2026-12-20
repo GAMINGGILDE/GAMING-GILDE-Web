@@ -4,7 +4,7 @@ import { minecraftGilde } from '../../config/minecraftGilde';
 import Button from '../ui/Button.astro';
 import IconButton from '../ui/IconButton.astro';
 
-const SERVER_IP = minecraftGilde.serverIp;
+const SERVER_IP = 'mc.gaming-gilde.org';
 const MINECRAFT_VERSION = minecraftGilde.minecraftVersion;
 const SERVER_EDITION = minecraftGilde.server.edition;
 const SERVER_PORT = minecraftGilde.server.port;
@@ -13,7 +13,7 @@ const SERVER_PORT = minecraftGilde.server.port;
 <dialog
   id="join-modal"
   aria-labelledby="join-modal-title"
-  class="m-auto w-[calc(100%-1rem)] max-w-4xl rounded-[var(--radius)] bg-transparent sm:w-[calc(100%-2rem)]"
+  class="m-auto w-[calc(100%-1rem)] max-w-[52rem] rounded-[var(--radius)] bg-transparent sm:w-[calc(100%-2rem)]"
   data-server-address={minecraftGilde.statusAddress}
 >
   <form method="dialog" class="mg-modal-panel max-h-[calc(100dvh-1rem)] sm:max-h-[calc(100dvh-2rem)]">
@@ -47,64 +47,72 @@ const SERVER_PORT = minecraftGilde.server.port;
           Schritt 2: Mit unserem Java-Server verbinden
         </h3>
 
-        <div class="mg-card mg-card--soft mt-3 p-3 sm:p-4">
-          <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <div class="flex min-w-0 flex-col gap-2">
-              <div class="text-muted text-xs font-semibold tracking-wide uppercase">
-                Server-IP
-              </div>
-              <div class="flex flex-wrap items-center gap-2 sm:gap-3">
-                <code class="mg-text-accent-strong border-0 bg-transparent p-0 text-base font-semibold break-all sm:text-2xl">
-                  {SERVER_IP}
-                </code>
-                <button
-                  type="button"
-                  class="mg-copy-ip-btn mg-copy-ip-btn--modal"
-                  aria-label="Server-IP kopieren"
-                  data-copy-ip-inline
-                  data-server-ip={SERVER_IP}
-                >
-                  <span class="relative inline-flex items-center justify-center">
-                    <span
-                      class="inline-flex items-center gap-2 transition-opacity duration-150"
-                      data-copy-ip-inline-label-default
-                    >
-                      <Copy size={16} />
-                      <span data-copy-label>IP kopieren</span>
-                    </span>
-                    <span
-                      class="pointer-events-none absolute inset-0 inline-flex items-center justify-center gap-2 opacity-0 transition-opacity duration-150"
-                      data-copy-ip-inline-label-success
-                      aria-hidden="true"
-                    >
-                      <Check size={16} />
-                      <span>IP kopiert</span>
-                    </span>
-                  </span>
-                </button>
-              </div>
+        <div class="mt-3 grid auto-rows-fr items-stretch gap-3 whitespace-nowrap min-[900px]:grid-cols-[minmax(min-content,1.4fr)_minmax(min-content,1fr)_minmax(min-content,1.2fr)]">
+          <div class="mg-card mg-card--soft flex flex-col gap-2 p-3 sm:p-4">
+            <div class="text-muted text-xs font-semibold tracking-wide uppercase">
+              Server-IP
             </div>
-
-            <div class="text-sm">
-              <p class="text-muted">
-                Edition: <span class="text-fg font-semibold">{SERVER_EDITION}</span>
-              </p>
-              <p class="text-muted">
-                Minecraft-Version: <span class="text-fg font-semibold">{MINECRAFT_VERSION}</span>
-              </p>
-              <p class="text-muted">
-                Port: <span class="text-fg font-semibold">{SERVER_PORT}</span>
-              </p>
-              <div class="border-border/70 bg-surface mt-2 flex items-start gap-2 rounded-lg border p-2">
-                <Info size={14} class="text-accent mt-0.5 shrink-0" />
-                <p class="text-muted text-xs">
-                  Meist reicht die Server-Adresse aus. Port{' '}
-                  <span class="text-fg font-medium">{SERVER_PORT}</span> nur angeben, wenn dein
-                  Client es ausdrücklich verlangt.
-                </p>
-              </div>
+            <div class="flex flex-wrap items-center gap-2 sm:gap-3 min-[900px]:flex-col min-[900px]:items-start">
+              <code class="mg-text-accent-strong border-0 bg-transparent p-0 text-[min(5vw,1.375rem)] font-semibold whitespace-nowrap min-[900px]:text-xl lg:text-[1.375rem]">
+                {SERVER_IP}
+              </code>
+              <button
+                type="button"
+                class="mg-copy-ip-btn mg-copy-ip-btn--modal"
+                aria-label="Server-IP kopieren"
+                data-copy-ip-inline
+                data-server-ip={SERVER_IP}
+              >
+                <span class="relative inline-flex items-center justify-center">
+                  <span
+                    class="inline-flex items-center gap-2 transition-opacity duration-150"
+                    data-copy-ip-inline-label-default
+                  >
+                    <Copy size={16} />
+                    <span data-copy-label>IP kopieren</span>
+                  </span>
+                  <span
+                    class="pointer-events-none absolute inset-0 inline-flex items-center justify-center gap-2 opacity-0 transition-opacity duration-150"
+                    data-copy-ip-inline-label-success
+                    aria-hidden="true"
+                  >
+                    <Check size={16} />
+                    <span>IP kopiert</span>
+                  </span>
+                </span>
+              </button>
             </div>
           </div>
+
+          <div class="mg-card mg-card--soft space-y-2 px-3 py-5 text-sm sm:px-5 lg:py-6">
+            <p class="text-muted">
+              Edition: <span class="text-fg font-semibold">{SERVER_EDITION}</span>
+            </p>
+            <p class="text-muted">
+              Version: <span class="text-fg font-semibold">{MINECRAFT_VERSION}</span>
+            </p>
+            <p class="text-muted">
+              Port: <span class="text-fg font-semibold">{SERVER_PORT}</span>
+            </p>
+          </div>
+
+          <div class="mg-card mg-card--soft space-y-2 px-3 py-5 text-sm sm:px-5 lg:py-6">
+            <p class="text-muted">
+              Edition: <span class="text-fg font-semibold">Bedrock</span>
+            </p>
+            <p class="text-muted">
+              Version: <span class="text-fg font-semibold">26.71</span> (oder höher)
+            </p>
+            <p class="text-muted">
+              Port: <span class="text-fg font-semibold">18387</span>
+            </p>
+          </div>
+        </div>
+        <div class="border-border/70 bg-surface mt-3 flex items-start gap-2 rounded-lg border p-2">
+          <Info size={14} class="text-accent mt-0.5 shrink-0" />
+          <p class="text-muted text-xs">
+            Für die Java Edition reicht meist die Server-Adresse aus. Bei der Bedrock Edition musst du zusätzlich den Port angeben.
+          </p>
         </div>
       </article>
 
