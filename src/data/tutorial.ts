@@ -110,7 +110,7 @@ export const tutorialHowTo: {
   steps: [
     {
       name: "Mit Minecraft Java Edition verbinden",
-      text: `Starte Minecraft Java Edition, wähle die Minecraft-Version ${minecraftGilde.minecraftVersion} und verbinde dich mit ${minecraftGilde.serverIp} (Port 25565).`,
+      text: `Starte Minecraft Java Edition, wähle die Minecraft-Version ${minecraftGilde.minecraftVersion} und verbinde dich mit ${minecraftGilde.serverIp} (Port ${minecraftGilde.server.port}).`,
     },
     {
       name: "Bauplatz mit /rtp finden",

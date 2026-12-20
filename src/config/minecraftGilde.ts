@@ -77,6 +77,8 @@ export const minecraftGilde = {
   brand: brandConfig,
   legal: legalConfig,
   serverIp: "gaming-gilde.org",
+  // Der Statusdienst ignoriert bei der Hauptdomain den Minecraft-SRV-Eintrag.
+  statusAddress: "185.207.164.160:21486",
   minecraftVersion: "26.3",
   server: {
     description:
@@ -92,7 +94,7 @@ export const minecraftGilde = {
     resourceWorlds: true,
     resourceWorldResets: true,
     whitelist: false,
-    port: 25565,
+    port: 21486,
   },
   apiOrigin,
 
