@@ -1,15 +1,8 @@
 ---
-import { getCollection, render } from "astro:content";
-import {
-  ArrowRight,
-  Download,
-  Hammer,
-  Map,
-  Shield,
-  UserRound,
-  Vote,
-  Wand,
-} from "@lucide/astro";
+import { getCollection } from "astro:content";
+import { Download } from "@lucide/astro";
+import TutorialIcon from "@/components/tutorial/TutorialIcon.astro";
+import TutorialContent from "@/components/tutorial/TutorialContent.astro";
 import MinecraftBackground from "../../components/pages/minecraft/MinecraftBackground.astro";
 import MinecraftHeader from "../../components/pages/minecraft/MinecraftHeader.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
@@ -17,8 +10,8 @@ import tutorialBackground from "../../assets/gameserver-bg-minecraft.webp";
 import Button from "../../components/ui/Button.astro";
 import Callout from "../../components/ui/Callout.astro";
 import TutorialRoleCards from "../../components/tutorial/TutorialRoleCards.astro";
-import { canonicalFor } from "../../config/site";
-import { site } from "../../lib/site";
+import { canonicalFor } from "@/config/site";
+import { site } from "@/lib/site";
 import {
   isTutorialExternalTarget,
   resolveTutorialLink,
@@ -29,26 +22,9 @@ import {
   tutorialQuickstart,
   tutorialQuickstartActions,
   tutorialQuickstartCallout,
-} from "../../data/tutorial";
+} from "@/data/tutorial";
 import JoinModal from "../../components/home/JoinModal.astro";
 import "../../styles/minecraft-home.css";
-
-const SECTION_ICONS = {
-  Wand,
-  Shield,
-  Hammer,
-  UserRound,
-  Map,
-  Vote,
-} as const;
-
-const ACTION_ICONS = {
-  ArrowRight,
-  Shield,
-  Hammer,
-  Map,
-  Vote,
-} as const;
 
 const QUICKSTART_COMMANDS = ["/sethome <name>", "/home <name>", "/farmwelt", "/rtp"] as const;
 const QUICKSTART_COMMAND_PATTERN = new RegExp(
@@ -61,12 +37,11 @@ const formatQuickstartText = (text: string) => text.split(QUICKSTART_COMMAND_PAT
 const sectionEntries = (await getCollection("tutorial")).sort(
   (a, b) => a.data.order - b.data.order,
 );
-const sections = await Promise.all(
-  sectionEntries.map(async (entry) => {
-    const { Content } = await render(entry);
-    return { ...entry.data, id: entry.id.replace(/\.md$/, ""), Content };
-  }),
-);
+const sections = sectionEntries.map((entry) => ({
+  ...entry.data,
+  id: entry.id.replace(/\.md$/, ""),
+  entry,
+}));
 
 const tutorialUrl = canonicalFor(Astro.url.pathname);
 const howToLd = JSON.stringify({
@@ -95,7 +70,7 @@ const howToLd = JSON.stringify({
 ---
 
 <BaseLayout
-  title="Minecraft-Tutorial: Einstieg auf dem Server | Minecraft Gilde"
+  title="Minecraft-Tutorial: Einstieg auf dem Server | GAMING GILDE"
   description="Schritt-für-Schritt-Einstieg auf der Minecraft Gilde: mit Minecraft Java beitreten, per /rtp Bauplatz finden, Homes setzen, Claims erstellen und Farmwelten nutzen."
 >
   <script is:inline type="application/ld+json" set:html={howToLd} />
@@ -110,20 +85,17 @@ const howToLd = JSON.stringify({
         <Button variant="primary" class="gap-2" data-copy-ip>
           <Download size={18} /> Jetzt Spielen
         </Button>
-        {tutorialHeaderActions.map((action) => {
-          const Icon = action.icon ? ACTION_ICONS[action.icon] : null;
-          return (
-            <Button
-              href={resolveTutorialLink(action.target)}
-              external={isTutorialExternalTarget(action.target)}
-              variant={action.variant}
-              class="gap-2"
-            >
-              {action.label}
-              {Icon && <Icon size={18} />}
-            </Button>
-          );
-        })}
+        {tutorialHeaderActions.map((action) => (
+          <Button
+            href={resolveTutorialLink(action.target)}
+            external={isTutorialExternalTarget(action.target)}
+            variant={action.variant}
+            class="gap-2"
+          >
+            {action.label}
+            {action.icon && <TutorialIcon name={action.icon} />}
+          </Button>
+        ))}
       </div>
     </MinecraftHeader>
 
@@ -151,66 +123,57 @@ const howToLd = JSON.stringify({
         </ol>
 
         <div class="mt-5 flex flex-wrap gap-2">
-          {tutorialQuickstartActions.map((action) => {
-            const Icon = action.icon ? ACTION_ICONS[action.icon] : null;
-            return (
-              <Button
-                href={resolveTutorialLink(action.target)}
-                external={isTutorialExternalTarget(action.target)}
-                variant={action.variant}
-                class="gap-2"
-              >
-                {Icon && <Icon size={18} />}
-                {action.label}
-              </Button>
-            );
-          })}
+          {tutorialQuickstartActions.map((action) => (
+            <Button
+              href={resolveTutorialLink(action.target)}
+              external={isTutorialExternalTarget(action.target)}
+              variant={action.variant}
+              class="gap-2"
+            >
+              {action.icon && <TutorialIcon name={action.icon} />}
+              {action.label}
+            </Button>
+          ))}
         </div>
       </section>
 
       <div class="mt-6 space-y-3" data-motion-stagger="55">
-        {sections.map((section) => {
-          const SectionIcon = SECTION_ICONS[section.icon];
-          return (
-            <details
-              id={section.id}
-              class="mg-accordion mg-tutorial-section scroll-mt-40"
-              open={section.open}
-              data-motion="reveal"
-            >
-              <summary class="flex items-center justify-between gap-3">
-                <span class="inline-flex items-center gap-2 text-sm font-semibold">
-                  <SectionIcon size={18} /> {section.title}
-                </span>
-                <span class="text-muted text-xs">{section.meta}</span>
-              </summary>
+        {sections.map((section) => (
+          <details
+            id={section.id}
+            class="mg-accordion mg-tutorial-section scroll-mt-40"
+            open={section.open}
+            data-motion="reveal"
+          >
+            <summary class="flex items-center justify-between gap-3">
+              <span class="inline-flex items-center gap-2 text-sm font-semibold">
+                <TutorialIcon name={section.icon} /> {section.title}
+              </span>
+              <span class="text-muted text-xs">{section.meta}</span>
+            </summary>
 
-              <div class="mg-prose mt-4">
-                <section.Content />
-                {section.order === 5 ? <TutorialRoleCards /> : null}
+            <div class="mg-prose mt-4">
+              <TutorialContent entry={section.entry} />
+              {section.order === 5 ? <TutorialRoleCards /> : null}
+            </div>
+
+            {section.actions?.length ? (
+              <div class="mt-3 flex flex-wrap gap-2">
+                {section.actions.map((action) => (
+                  <Button
+                    href={resolveTutorialLink(action.target)}
+                    external={isTutorialExternalTarget(action.target)}
+                    variant={action.variant}
+                    class="gap-2"
+                  >
+                    {action.icon && <TutorialIcon name={action.icon} />}
+                    {action.label}
+                  </Button>
+                ))}
               </div>
-
-              {section.actions?.length ? (
-                <div class="mt-3 flex flex-wrap gap-2">
-                  {section.actions.map((action) => {
-                    const ActionIcon = action.icon ? ACTION_ICONS[action.icon] : null;
-                    return (
-                      <Button
-                        href={resolveTutorialLink(action.target)}
-                        external={isTutorialExternalTarget(action.target)}
-                        variant={action.variant}
-                        class="gap-2"
-                      >
-                        {ActionIcon && <ActionIcon size={18} />}
-                        {action.label}
-                      </Button>
-                    );
-                  })}
-                </div>
-              ) : null}
-            </details>
-          );
-        })}
+            ) : null}
+          </details>
+        ))}
 
         <Callout
           variant={tutorialFinalCallout.variant}
@@ -227,8 +190,8 @@ const howToLd = JSON.stringify({
   </div>
 
   <script>
-    import { initServerIpCopy } from "../../scripts/app/server-ip-copy";
-    import { initLiveCounts } from "../../scripts/home/live-counts";
+    import { initServerIpCopy } from "@/scripts/app/server-ip-copy";
+    import { initLiveCounts } from "@/scripts/home/live-counts";
 
     initServerIpCopy();
     initLiveCounts();

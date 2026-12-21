@@ -1,13 +1,13 @@
 ---
-import MinecraftBackground from "../../components/pages/minecraft/MinecraftBackground.astro";
-import MinecraftHeader from "../../components/pages/minecraft/MinecraftHeader.astro";
-import BaseLayout from "../../layouts/BaseLayout.astro";
-import Button from "../../components/ui/Button.astro";
-import Card from "../../components/ui/Card.astro";
-import background from "../../assets/gameserver-bg-serverinfos.png";
-import { minecraftGilde } from "../../config/minecraftGilde";
+import MinecraftBackground from "@/components/pages/minecraft/MinecraftBackground.astro";
+import MinecraftHeader from "@/components/pages/minecraft/MinecraftHeader.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Button from "@/components/ui/Button.astro";
+import Card from "@/components/ui/Card.astro";
+import background from "@/assets/gameserver-bg-serverinfos.png";
+import { minecraftGilde } from "@/config/minecraftGilde";
 import { ArrowRight, Map } from "@lucide/astro";
-import "../../styles/minecraft-home.css";
+import "@/styles/minecraft-home.css";
 
 const discordUrl = minecraftGilde.discord.url;
 const mapUrl = minecraftGilde.mapUrl;
@@ -15,7 +15,7 @@ const serverIp = "mc.gaming-gilde.org";
 ---
 
 <BaseLayout
-  title="Minecraft-Serverinfos für Java & Bedrock | Minecraft Gilde"
+  title="Minecraft-Serverinfos für Java & Bedrock | GAMING GILDE"
   description="Spielweise und Technik der Minecraft Gilde – Java Edition, Bedrock über Geyser, dauerhafte Hauptwelt, Claims, Farmwelten und Serverhardware."
 >
   <div data-home class="relative isolate min-h-dvh">

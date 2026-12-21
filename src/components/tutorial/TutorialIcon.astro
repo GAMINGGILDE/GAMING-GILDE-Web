@@ -1,0 +1,13 @@
+---
+import { ArrowRight, Hammer, Map, Shield, UserRound, Vote, Wand } from "@lucide/astro";
+
+const icons = { ArrowRight, Hammer, Map, Shield, UserRound, Vote, Wand };
+
+interface Props {
+  name: keyof typeof icons;
+}
+
+const Icon = icons[Astro.props.name];
+---
+
+<Icon size={18} />

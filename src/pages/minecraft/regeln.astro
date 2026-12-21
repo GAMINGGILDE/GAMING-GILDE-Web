@@ -6,7 +6,7 @@ import Card from "../../components/ui/Card.astro";
 import DividerList from "../../components/ui/DividerList.astro";
 import Callout from "../../components/ui/Callout.astro";
 import Button from "../../components/ui/Button.astro";
-import { minecraftGilde } from "../../config/minecraftGilde";
+import { minecraftGilde } from "@/config/minecraftGilde";
 import { ArrowRight, Shield } from "@lucide/astro";
 import rules from "../../data/minecraft-rules.json";
 import "../../styles/minecraft-home.css";
@@ -16,7 +16,7 @@ const discordUrl = minecraftGilde.discord.url;
 ---
 
 <BaseLayout
-  title="Minecraft-Serverregeln | Minecraft Gilde"
+  title="Minecraft-Serverregeln | GAMING GILDE"
   description="Lies die Regeln der Minecraft Gilde zu Griefing, Farmwelten, Mods, AFK-Farmen, Redstone, Handel und fairem Verhalten."
 >
   <div data-home class="relative isolate min-h-dvh">

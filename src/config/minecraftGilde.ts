@@ -110,7 +110,7 @@ export const minecraftGilde = {
   discord: {
     url: externalLinks.discord,
     guildId: "1219625244906754093",
-    inviteCode: "gCNfmWKFSp",
+    inviteCode: "qJUz5R9jV3",
   },
 
   mapUrl: externalLinks.map,

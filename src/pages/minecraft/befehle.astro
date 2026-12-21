@@ -14,7 +14,7 @@ const visibleCategories = categories.filter((category) => category.name !== "Vot
 ---
 
 <BaseLayout
-  title="Minecraft-Befehle | Minecraft Gilde"
+  title="Minecraft-Befehle | GAMING GILDE"
   description="Finde Minecraft-Befehle für Homes, Teleports, Grundstücke und Farmwelten auf der Minecraft Gilde. Durchsuche die Befehle und ihre Erklärungen."
 >
   <div data-home class="relative isolate min-h-dvh">
@@ -61,10 +61,10 @@ const visibleCategories = categories.filter((category) => category.name !== "Vot
         {visibleCategories.map((cat) => (
           <details class="mg-accordion mg-filter-transition" open data-category data-motion="reveal">
             <summary class="flex items-center justify-between gap-3">
-              <div class="inline-flex items-center gap-2">
+              <span class="inline-flex items-center gap-2">
                 <SquareTerminal size={18} />
                 <span class="text-sm font-semibold">{cat.name}</span>
-              </div>
+              </span>
               <span class="text-muted text-xs">{cat.commands.length} Befehle</span>
             </summary>
 
@@ -92,10 +92,10 @@ const visibleCategories = categories.filter((category) => category.name !== "Vot
 </BaseLayout>
 
 <script>
-  import { initPageMotion } from "../../scripts/app/motion";
-  import { initServerIpCopy } from "../../scripts/app/server-ip-copy";
-  import { initCommandSearch } from "../../scripts/app-commands";
-  import { initLiveCounts } from "../../scripts/home/live-counts";
+  import { initPageMotion } from "@/scripts/app/motion";
+  import { initServerIpCopy } from "@/scripts/app/server-ip-copy";
+  import { initCommandSearch } from "@/scripts/app-commands";
+  import { initLiveCounts } from "@/scripts/home/live-counts";
 
   initPageMotion();
   initServerIpCopy();
