@@ -1,3 +1,4 @@
+import { discordUrl, discordInviteCode } from "@/lib/site";
 import { siteUrl } from "./site";
 import logoImage from "../assets/images/branding/logo.webp";
 
@@ -6,7 +7,7 @@ import logoImage from "../assets/images/branding/logo.webp";
 // sondern an einer Stelle pflegen.
 
 const externalLinks = {
-  discord: "https://discord.gaming-gilde.org",
+  discord: discordUrl,
   gamingGilde: "https://gaming-gilde.org",
   map: "https://map.gaming-gilde.org",
   status: "https://stats.uptimerobot.com/OnyzM9GmG2",
@@ -110,7 +111,7 @@ export const minecraftGilde = {
   discord: {
     url: externalLinks.discord,
     guildId: "1219625244906754093",
-    inviteCode: "qJUz5R9jV3",
+    inviteCode: discordInviteCode,
   },
 
   mapUrl: externalLinks.map,

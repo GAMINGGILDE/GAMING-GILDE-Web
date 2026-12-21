@@ -1,4 +1,5 @@
 ---
+import { discordUrl } from "@/lib/site";
 import Header from "../../Header/Header.astro";
 import { Icon } from "astro-icon/components";
 import PreviewImage from "../../../assets/impressum-bg-1.webp";
@@ -75,7 +76,7 @@ const socialButtonClass =
                 <p class="font-semibold">Discord</p>
                 <a
                   class="text-primary hover:underline"
-                  href="https://discord.gaming-gilde.org"
+                  href={discordUrl}
                   target="_blank"
                 >
                   <Icon name="fa6-brands:discord" class="w-6 h-6 text-white hover:text-primary" />
@@ -168,7 +169,7 @@ const socialButtonClass =
                 <li>
                   <a
                     class="legal-link"
-                    href="https://discord.gaming-gilde.org"
+                    href={discordUrl}
                     target="_blank"
                   >
                     Discord

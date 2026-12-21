@@ -1,4 +1,5 @@
 ---
+import { discordUrl } from "@/lib/site";
 import Header from "../../Header/Header.astro";
 import PreviewImage from "../../../assets/impressum-bg-1.webp";
 import PreviewImage1 from "../../../assets/impressum-bg-2.webp";
@@ -158,7 +159,7 @@ const previews = [PreviewImage, PreviewImage1, PreviewImage2, PreviewImage3, Pre
             werden willst, dann werde noch heute Mitglied der{" "}
             <a
               class="text-primary hover:underline"
-              href="https://discord.gaming-gilde.org"
+              href={discordUrl}
               target="_blank"
             >
               GAMING GILDE</a>.

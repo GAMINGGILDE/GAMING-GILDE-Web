@@ -1,3 +1,6 @@
+export const discordInviteCode = "qJUz5R9jV3";
+export const discordUrl = "https://discord.gg/" + discordInviteCode;
+
 //Für JSON-LD (Structured Data) sollten URLs i. d. R. absolut sein.
 export const site = {
   name: "GAMING GILDE",
@@ -15,6 +18,6 @@ export const site = {
     "https://www.youtube.com/@Gaming-Gilde",
     "https://www.twitch.tv/gaming_gilde",
     "https://www.tiktok.com/@gaminggilde",
-    "https://discord.gaming-gilde.org",
+    discordUrl,
   ],
 } as const;

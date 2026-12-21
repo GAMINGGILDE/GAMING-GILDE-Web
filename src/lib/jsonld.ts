@@ -1,4 +1,4 @@
-import { site } from "@/lib/site";
+import { discordUrl, site } from "@/lib/site";
 import { canonicalFor } from "@/config/site";
 
 type JsonLd = Record<string, unknown>;
@@ -51,7 +51,7 @@ export function buildOrganizationJsonLd(): JsonLd {
       "@type": "ContactPoint",
       contactType: "Kontakt",
       email: "info@gaming-gilde.org",
-      url: "https://discord.gaming-gilde.org",
+      url: discordUrl,
       availableLanguage: "de",
     },
   };

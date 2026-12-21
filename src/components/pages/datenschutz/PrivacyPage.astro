@@ -1,4 +1,5 @@
 ---
+import { discordUrl } from "@/lib/site";
 import Header from "../../Header/Header.astro";
 import PreviewImage from "../../../assets/datenschutz-bg-1.webp";
 import PreviewImage2 from "../../../assets/datenschutz-bg-2.webp";
@@ -181,7 +182,7 @@ const previews = [PreviewImage, PreviewImage2, PreviewImage3, PreviewImage4];
               target="_blank">TikTok</a>{" "}und{" "}
             <a
               class="legal-link"
-              href="https://discord.gaming-gilde.org"
+              href={discordUrl}
               target="_blank">Discord</a>.
           </p>
 
