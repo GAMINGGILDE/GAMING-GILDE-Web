@@ -10,7 +10,7 @@ const externalLinks = {
   discord: discordUrl,
   gamingGilde: "https://gaming-gilde.org",
   map: "https://map.gaming-gilde.org",
-  status: "https://stats.uptimerobot.com/OnyzM9GmG2",
+//  status: "https://stats.uptimerobot.com/OnyzM9GmG2",
 } as const;
 
 const communityListings = {
@@ -30,17 +30,17 @@ const communityListings = {
 
 const brandConfig = {
   siteUrl,
-  name: "Minecraft Gilde",
-  alternateName: "Minecraft Gilde - Vanilla SMP (DE)",
+  name: "GAMING GILDE",
+  alternateName: "GAMING GILDE - Vanilla SMP (DE)",
   defaultMetaDescription:
-    "Minecraft Gilde - Langzeitwelt ohne Hauptwelt-Reset. Fair ohne Pay-to-Win. Vanilla+ Komfort.",
+    "GAMING GILDE - Langzeitwelt ohne Hauptwelt-Reset. Fair ohne Pay-to-Win. Vanilla+ Komfort.",
   websiteDescription:
     "Deutscher Minecraft Vanilla SMP Server mit Survival & Freebuild - dauerhafte Hauptwelt ohne Reset, ohne Pay2Win, Community-first.",
   logo: {
     path: logoImage.src,
     width: logoImage.width,
     height: logoImage.height,
-    alt: "Minecraft Gilde",
+    alt: "GAMING GILDE",
   },
   sameAs: [
     externalLinks.discord,
@@ -89,7 +89,7 @@ export const minecraftGilde = {
     gameMode: "Vanilla-SMP, Survival & Freebuild",
     payToWin: false,
     mainWorldReset: false,
-    mainWorldSince: "Februar 2024",
+    mainWorldSince: "Januar 2027",
     longTermWorld: true,
     claims: true,
     resourceWorlds: true,

@@ -17,6 +17,7 @@ import PreviewImage5 from "../assets/gameserver-bg-valheim.webp";
 import PreviewImage6 from "../assets/gameserver-windrose.webp";
 
 const SERVER_IP = "mc.gaming-gilde.org";
+const showValheimAndSevenDays = false;
 const PAUSED_SERVER_IP = "minecraft-gilde.de";
 const serverCardWrapper =
   "relative my-5 before:pointer-events-none before:absolute before:inset-0 before:rounded-[var(--radius)] before:backdrop-blur-[10px]";
@@ -150,6 +151,9 @@ const previews = [
                         : "Gemeinsam statt einsam – Minecraft, wie es sein soll."}
                     </p>
                   </div>
+                  <p class="mt-3 text-left text-xs text-muted">
+                    Inoffizieller Minecraft-Server ohne Genehmigung oder Verbindung zu Mojang/Microsoft.
+                  </p>
                 </Fragment>
               </GameServerCard>
               {minecraftPaused && (
@@ -160,6 +164,8 @@ const previews = [
             </div>
           ))}
 
+        {showValheimAndSevenDays && (
+        <>
         <GameServerCard
           title="Valheim Gilde"
           wrapperClassName={serverCardWrapper}
@@ -304,7 +310,8 @@ const previews = [
             Erlebe Zombie-Survival in einer offenen Welt, die Ego-Shooter, Horror, Tower Defense und Rollenspiel vereint.
           </p>
         </GameServerCard>
-
+        </>
+        )}
         </div>
       </div>
     </div>

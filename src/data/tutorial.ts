@@ -1,4 +1,4 @@
-import { minecraftGilde } from "../config/minecraftGilde";
+import { minecraftGilde } from "@/config/minecraftGilde";
 
 const serverIp = "mc.gaming-gilde.org";
 
@@ -37,7 +37,7 @@ export const isTutorialExternalTarget = (target: TutorialLinkTarget): boolean =>
 export const tutorialHeaderIntro = {
   title: "Tutorial",
   subtitle:
-    "Neu auf der Minecraft Gilde? Hier zeigen wir dir Schritt für Schritt, wie du beitrittst, einen Bauplatz findest, dein Gebiet schützt und dein erstes Zuhause einrichtest.",
+    "Neu auf dem Minecraft der GAMING GILDE? Hier zeigen wir dir Schritt für Schritt, wie du beitrittst, einen Bauplatz findest, dein Gebiet schützt und dein erstes Zuhause einrichtest.",
 } as const;
 
 export const tutorialHeaderActions: readonly TutorialAction[] = [
@@ -106,9 +106,9 @@ export const tutorialHowTo: {
   description: string;
   steps: readonly TutorialHowToStep[];
 } = {
-  name: "Minecraft Gilde beitreten – dein Serverstart",
+  name: "Minecraft Server beitreten – dein Serverstart",
   description:
-    "Starte mit Minecraft Java Edition auf der Minecraft Gilde: verbinden, mit /rtp einen Bauplatz finden, ein Home setzen, einen Claim erstellen und Farmwelten nutzen.",
+    "Starte mit Minecraft Java Edition: verbinden, mit /rtp einen Bauplatz finden, ein Home setzen, einen Claim erstellen und Farmwelten nutzen.",
   steps: [
     {
       name: "Mit Minecraft Java Edition verbinden",

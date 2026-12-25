@@ -6,11 +6,11 @@ import HomeAlertBanner from '../HomeAlertBanner.astro';
 import GameServerCard from '../../Card/GameServerCard.astro';
 import { Image } from 'astro:assets';
 
-import { minecraftGilde } from '../../../config/minecraftGilde';
+import { minecraftGilde } from '@/config/minecraftGilde';
 import { ArrowRight, Check, Download, Map, Users } from '@lucide/astro';
-import headerBackgroundImage from '../../../assets/images/home/header-background.webp';
-import logoBigImage from '../../../assets/images/branding/logo-big.webp';
-import type { HomeAlert } from '../../../data/homeAlert';
+import headerBackgroundImage from '@/assets/images/home/header-background.webp';
+import logoBigImage from '@/assets/images/branding/logo-big.webp';
+import type { HomeAlert } from '@/data/homeAlert';
 
 export interface Props {
   alert?: HomeAlert;
@@ -70,20 +70,17 @@ const heroSpacingClass = hasAlert
         </p>
         <h1
           class="mt-3 -ml-px flex flex-wrap gap-x-3 uppercase text-3xl lg:-ml-1 lg:flex-nowrap lg:text-7xl lg:whitespace-nowrap"
-          style="font-family: var(--font-nova-bold); letter-spacing: 0.1em;"
+          style="font-family: var(--font-nova-bold), sans-serif; letter-spacing: 0.1em;"
           data-motion="reveal"
         >
-          <span>MINECRAFT</span> <span class="linear-text">GILDE</span>
+          <span>MINECRAFT</span>
         </h1>
         <p
           class="text-muted mt-6 max-w-2xl text-base leading-relaxed sm:text-lg"
           data-motion="reveal"
           data-motion-delay="80"
         >
-          Die Minecraft Gilde ist der deutschsprachige Survival-Server der GAMING GILDE.
-          Auf der Vanilla-SMP-Langzeitwelt baust du ohne Weltreset und ohne Pay2Win.
-          Du kannst mit der Java Edition oder über Geyser mit der Bedrock Edition beitreten.
-          Details zu Freebuild und Grundstücksschutz findest du in den{" "}
+          Der Minecraft-Server der GAMING GILDE ist ein deutschsprachiger Survival-Server mit einer langfristigen Vanilla-SMP-Welt ohne Weltreset und ohne Pay2Win. Du kannst sowohl mit der Java Edition als auch über Geyser mit der Bedrock Edition beitreten. Alles rund um Freebuild und Grundstücksschutz findest du in den{" "}
           <a class="text-primary hover:underline" href="/minecraft/serverinfos/">Serverinfos</a>.
         </p>
 
@@ -227,6 +224,9 @@ const heroSpacingClass = hasAlert
           </p>
         </div>
       </div>
+      <p class="mt-6 text-left text-xs text-muted">
+        Inoffizieller Minecraft-Server ohne Genehmigung oder Verbindung zu Mojang/Microsoft.
+      </p>
     </Fragment>
 
     <p class="text-base leading-relaxed text-gray-500">

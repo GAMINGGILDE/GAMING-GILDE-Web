@@ -17,7 +17,7 @@ export function initHomeWorldAge(): void {
     const el = qs<HTMLElement>("#world-age");
     if (!el) return;
 
-    const worldStart = new Date(2024, 1, 26); // 26. Feb 2024
+    const worldStart = new Date(2027, 0, 15); // 15. Januar 2027
     let now = new Date();
 
     try {

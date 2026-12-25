@@ -478,7 +478,7 @@
       0 14px 30px -24px color-mix(in oklab, var(--fg) 36%, transparent);
   }
 
-  /* Projekt-Designsystem-Aliasse ("mg" = Minecraft Gilde). */
+  /* Projekt-Designsystem-Aliasse ("gg" = Gaming Gilde). */
   .mg-container {
     @apply mx-auto max-w-[1280px] px-5 md:px-10 xl:px-0;
   }

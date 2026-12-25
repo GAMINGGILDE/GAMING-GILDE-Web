@@ -8,7 +8,7 @@ Die Website wird auf Deutsch betrieben. Verfügbarkeiten und Serverstatus könne
 
 - [Startseite](https://gaming-gilde.org/): Überblick über Community, Discord und Angebote
 - [Gameserver](https://gaming-gilde.org/gameserver/): Informationen zu Valheim Plus, 7 Days to Die und Minecraft
-- [Minecraft Gilde](https://gaming-gilde.org/minecraft/): Minecraft-Java-Server, Vanilla-SMP, Survival und Freebuild
+- [GAMING GILDE Minecraft](https://gaming-gilde.org/minecraft/): Minecraft-Java-Server, Vanilla-SMP, Survival und Freebuild
 - [Minecraft-Tutorial](https://gaming-gilde.org/minecraft/tutorial/): Einstieg, Serverbeitritt, Bauplatz, Homes, Claims und Farmwelten
 - [Minecraft-Regeln](https://gaming-gilde.org/minecraft/regeln/): Regeln für faires Spielen und die Nutzung des Servers
 - [Minecraft-Statistiken](https://gaming-gilde.org/minecraft/statistiken/): Verfügbarkeit von Spieler- und Serverstatistiken
