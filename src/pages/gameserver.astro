@@ -8,7 +8,7 @@ import { ArrowRight, Check } from "@lucide/astro";
 import "../styles/minecraft-home.css";
 import SevenDays from "../assets/gameserver-7DaysToDie.png";
 import ValheimImage from "../assets/gameserver-valheim.png";
-import logoBigImage from "../assets/images/branding/logo-big.webp";
+import gamingGildeLogo from "../assets/logo.svg";
 import PreviewImage1 from "../assets/gameserver-bg-minecraft.webp";
 import PreviewImage2 from "../assets/gameserver-bg-satisfactory.webp";
 import PreviewImage3 from "../assets/gameserver-bg-corekeeper.webp";
@@ -18,7 +18,6 @@ import PreviewImage6 from "../assets/gameserver-windrose.webp";
 
 const SERVER_IP = "mc.gaming-gilde.org";
 const showValheimAndSevenDays = false;
-const PAUSED_SERVER_IP = "minecraft-gilde.de";
 const serverCardWrapper =
   "relative my-5 before:pointer-events-none before:absolute before:inset-0 before:rounded-[var(--radius)] before:backdrop-blur-[10px]";
 const previews = [
@@ -96,8 +95,9 @@ const previews = [
                 class="pointer-events-none absolute inset-0 rounded-[var(--radius)] backdrop-blur-[10px]"
               ></div>
               <GameServerCard
-                title="Minecraft Gilde"
-                image={logoBigImage}
+                title="MINECRAFT-SERVER"
+                image={gamingGildeLogo}
+                imageClassName="w-36 object-contain lg:w-40"
                 cardClassName="mg-card mg-card--soft mg-card--quick-link mg-card--home-gradient relative px-7 py-1 text-white sm:px-10 sm:py-2"
                 wrapperClassName={minecraftPaused ? "pointer-events-none mb-5 grayscale opacity-70" : "mb-5"}
                 cornerLabel={minecraftPaused ? undefined : "Langzeitserver"}
@@ -108,7 +108,7 @@ const previews = [
                 <Fragment slot="button">
                   <Button
                     disabled={minecraftPaused}
-                    ariaLabel={minecraftPaused ? PAUSED_SERVER_IP : "Server-IP kopieren"}
+                    ariaLabel={minecraftPaused ? SERVER_IP : "Server-IP kopieren"}
                     variant="secondary"
                     size="sm"
                     class="h-9 min-w-0 px-3 font-semibold whitespace-nowrap"
@@ -118,7 +118,7 @@ const previews = [
                   >
                     <span class="relative inline-flex items-center justify-center">
                       <span class="font-mono transition-opacity duration-150" data-copy-ip-inline-label-default>
-                        {minecraftPaused ? PAUSED_SERVER_IP : SERVER_IP}
+                        {SERVER_IP}
                       </span>
                       <span
                         class="pointer-events-none absolute inset-0 inline-flex items-center justify-center gap-1.5 opacity-0 transition-opacity duration-150"

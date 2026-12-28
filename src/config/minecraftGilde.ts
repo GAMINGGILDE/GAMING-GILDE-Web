@@ -77,7 +77,7 @@ const apiOrigin = (envApiOrigin ?? defaultApiOrigin).replace(/\/+$/, "");
 export const minecraftGilde = {
   brand: brandConfig,
   legal: legalConfig,
-  serverIp: "gaming-gilde.org",
+  serverIp: "mc.gaming-gilde.org",
   // Der Statusdienst ignoriert bei der Hauptdomain den Minecraft-SRV-Eintrag.
   statusAddress: "185.207.164.160:21486",
   minecraftVersion: "26.3",
@@ -100,7 +100,7 @@ export const minecraftGilde = {
   apiOrigin,
 
   organization: {
-    name: "Gaming Gilde",
+    name: "GAMING GILDE",
     url: externalLinks.gamingGilde,
   },
 

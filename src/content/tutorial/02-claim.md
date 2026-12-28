@@ -6,8 +6,8 @@ meta: GriefPrevention
 open: false
 ---
 
-Mit **Claims** schützt du dein Baugebiet vor unerlaubten Änderungen. Die Minecraft Gilde nutzt dafür
-den Grundstücksschutz **GriefPrevention**. In deinem Claim können andere nicht ohne deine Freigabe
+Mit **Claims** schützt du dein Baugebiet vor unerlaubten Änderungen. Wir nutzten dafür
+den Grundstücksschutz **GriefPrevention3D**. In deinem Claim können andere nicht ohne deine Freigabe
 bauen, abbauen oder Container öffnen.
 
 ### So erstellst du einen Claim
@@ -22,7 +22,7 @@ bauen, abbauen oder Container öffnen.
 - Nimm einen **Stock** in die Hand.
 - Rechtsklick auf einen Block zeigt dir, ob du in einem Claim stehst und wem er gehört.
 
-Du bekommst automatisch **1.000 Claim-Blöcke pro Stunde** (bis maximal **120.000**).
+Du bekommst automatisch **2.000 Claim-Blöcke pro Stunde** (bis maximal **500.000**).
 
 ### Video: Grundstücks-Verwaltung
 

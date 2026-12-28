@@ -1,6 +1,6 @@
 ---
 import { Check, Copy, Download, Info, X } from '@lucide/astro';
-import { minecraftGilde } from '../../config/minecraftGilde';
+import { minecraftGilde } from '@/config/minecraftGilde';
 import Button from '../ui/Button.astro';
 import IconButton from '../ui/IconButton.astro';
 
@@ -19,7 +19,7 @@ const SERVER_PORT = minecraftGilde.server.port;
   <form method="dialog" class="mg-modal-panel max-h-[calc(100dvh-1rem)] sm:max-h-[calc(100dvh-2rem)]">
     <header class="mg-modal-header">
       <h2 id="join-modal-title" class="mg-modal-title flex items-center gap-3">
-        <Download size={22} class="text-accent" /> Jetzt auf Minecraft Gilde spielen
+        <Download size={22} class="text-accent" /> Jetzt auf dem Minecraft-Server der GAMING GILDE spielen
       </h2>
 
       <IconButton

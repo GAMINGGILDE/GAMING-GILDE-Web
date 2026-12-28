@@ -1,7 +1,7 @@
 ---
 import Button from '../../ui/Button.astro';
 import HomeSection from '../HomeSection.astro';
-import { minecraftGilde } from '../../../config/minecraftGilde';
+import { minecraftGilde } from '@/config/minecraftGilde';
 import { ArrowRight, Cpu, House, Map, Shield, Sparkles, Wand } from '@lucide/astro';
 
 const SERVER_SOFTWARE = minecraftGilde.server.software;
@@ -104,7 +104,7 @@ const SERVER_SOFTWARE = minecraftGilde.server.software;
             <h3 class="text-base font-semibold">Technik mit {SERVER_SOFTWARE}</h3>
             <p class="text-muted mt-1 text-sm">
               Im Hintergrund läuft der Server auf {SERVER_SOFTWARE}. Das technische Setup erklären
-              wir dir ausführlicher in unseren Serverinfos.
+              wir in unseren Serverinfos.
             </p>
           </div>
         </div>

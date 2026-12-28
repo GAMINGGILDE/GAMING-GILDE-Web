@@ -76,7 +76,7 @@ export const tutorialQuickstart = {
     },
     {
       title: "Farmwelt nutzen",
-      text: "Nutze /farmwelt für die Rohstoffbeschaffung in den Farmwelten; die Hauptwelt ist für langfristige Bauprojekte gedacht.",
+      text: "Nutze /farmwelt, /netherfarm und /endfarm für die Rohstoffbeschaffung in den Farmwelten; die Hauptwelt ist für langfristige Bauprojekte gedacht.",
     },
   ],
 } as const;

@@ -9,7 +9,7 @@ import { Image } from 'astro:assets';
 import { minecraftGilde } from '@/config/minecraftGilde';
 import { ArrowRight, Check, Download, Map, Users } from '@lucide/astro';
 import headerBackgroundImage from '@/assets/images/home/header-background.webp';
-import logoBigImage from '@/assets/images/branding/logo-big.webp';
+import gamingGildeLogo from '@/assets/logo.svg';
 import type { HomeAlert } from '@/data/homeAlert';
 
 export interface Props {
@@ -138,10 +138,11 @@ const heroSpacingClass = hasAlert
 <!-- Join-Bar (aus dem Hero ausgelagert, damit der Hero luftiger und weniger überladen wirkt) -->
 <HomeSection size="tight" containerClass="pt-0 pb-0">
   <GameServerCard
-    title="Minecraft Gilde"
-    image={logoBigImage}
+    title="MINECRAFT-SERVER"
+    image={gamingGildeLogo}
+    imageClassName="w-36 object-contain lg:w-40"
     cardClassName="mg-card mg-card--soft mg-card--quick-link mg-card--home-gradient relative px-7 py-1 text-white backdrop-blur-[10px] sm:px-10 sm:py-2"
-    wrapperClassName="mt-0 mb-0 has-[[data-mc-offline]]:grayscale has-[[data-mc-offline]]:opacity-70"
+    wrapperClassName="mt-0 mb-0"
     cornerLabel="Langzeitserver"
     buttonClassName="flex items-center gap-2"
     buttonSpacingClassName="mt-1"
