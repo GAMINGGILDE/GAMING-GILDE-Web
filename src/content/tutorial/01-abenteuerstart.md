@@ -15,7 +15,7 @@ setze mit `/sethome <name>` dein Home. Mit `/home <name>` kommst du später dire
 <aside
   class="mg-tutorial-quickstart mg-tutorial-performance my-4"
   role="note"
-  aria-label="Performance-Hinweis zu Folia"
+  aria-label="Performance-Hinweis"
 >
   <p class="mg-callout__title !m-0 text-sm font-semibold">Performance-Hinweis</p>
   <p class="mg-callout__content !mt-1 !mb-0 text-sm">

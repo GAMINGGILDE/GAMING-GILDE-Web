@@ -9,7 +9,7 @@ const pageNames: Record<string, string> = {
   "/gameserver/": "Gameserver",
   "/impressum/": "Impressum",
   "/datenschutz/": "Datenschutz",
-  "/minecraft/": "Minecraft Gilde",
+  "/minecraft/": "GAMING GILDE Minecraft-Server",
   "/minecraft/serverinfos/": "Serverinfos",
   "/minecraft/befehle/": "Befehle",
   "/minecraft/regeln/": "Regeln",
@@ -139,7 +139,7 @@ export function buildDefaultJsonLdGraph(args?: {
     nodes.push({
       "@type": "GameServer",
       ...server,
-      name: "Minecraft Gilde",
+      name: "Minecraft-Server",
       url: minecraftUrl,
       game: { "@type": "VideoGame", name: "Minecraft" },
       description:

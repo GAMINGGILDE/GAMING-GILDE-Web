@@ -36,10 +36,6 @@
           "description": "Zeigt dir alle Spieler, die aktuell online sind."
         },
         {
-          "command": "/mall",
-          "description": "Teleportiert dich zur Shopping-Mall, wo du Items kaufen und den Super-Ofen nutzen kannst."
-        },
-        {
           "command": "/map",
           "description": "Zeigt dir den Link zur Live-Karte an."
         },
@@ -216,7 +212,15 @@
       "commands": [
         {
           "command": "/farmwelt",
-          "description": "Bringt dich zu den separaten Farmwelten für Rohstoffe und Erkundung."
+          "description": "Bringt dich in die Farmwelt für Rohstoffe und Erkundung."
+        },
+        {
+          "command": "/netherfarm",
+          "description": "Bringt dich in die separate Netherfarm."
+        },
+        {
+          "command": "/endfarm",
+          "description": "Bringt dich in die Endfarm."
         }
       ]
     },
