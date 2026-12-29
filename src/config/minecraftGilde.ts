@@ -10,7 +10,7 @@ const externalLinks = {
   discord: discordUrl,
   gamingGilde: "https://gaming-gilde.org",
   map: "https://map.gaming-gilde.org",
-//  status: "https://stats.uptimerobot.com/OnyzM9GmG2",
+  //  status: "https://stats.uptimerobot.com/OnyzM9GmG2",
 } as const;
 
 const communityListings = {
