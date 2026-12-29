@@ -41,6 +41,10 @@
         "html": "AFK-Farmen sind grundsätzlich erlaubt, solange sie den Server nicht merklich beeinträchtigen. Auto-Klicker, Makros und andere externe Automatisierungen bleiben auch innerhalb solcher Farmen verboten. Wenn eine Farm den Server merklich belastet, kann das Serverteam eingreifen und verlangen, dass sie deaktiviert oder angepasst wird."
       },
       {
+        "title": "Verbot von Chunk-Loadern",
+        "html": "Konstruktionen und Mechanismen, die Chunks unabhängig von der Anwesenheit eines Spielers dauerhaft geladen halten, sind verboten. Dazu zählen insbesondere Netherportal- und Enderperlen-Chunk-Loader. Automatische Farmen und Redstone-Anlagen dürfen nicht durch solche Mechanismen künstlich aktiv gehalten werden."
+      },
+      {
         "title": "Faires Handeln",
         "html": "Betrug oder unfaire Praktiken im Ingame-Handel sind verboten. Handel soll transparent und vertrauensvoll ablaufen."
       },
